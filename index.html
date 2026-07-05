@@ -1,0 +1,2242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mesha Feed Optimiser</title>
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=Cormorant+Garamond:ital,wght@1,600;1,700&family=Source+Serif+4:wght@400;600&display=swap');
+/* MESHA design system — internal tool theme (flat, lightweight, no glass) */
+:root{
+  --bg:#030403;
+  --bg-soft:#070907;
+  --panel:#0A0D09;
+  --panel-2:#0e120d;
+  --panel-3:#121710;
+  --card:#0A0D09;
+  --card-solid:#0A0D09;
+  --surface:#0c100b;
+  --surface-2:#111610;
+  --ink:#F7FFF2;
+  --ink-soft:rgba(247,255,242,.82);
+  --muted:rgba(247,255,242,.56);
+  --muted-2:rgba(247,255,242,.36);
+  --line:rgba(255,255,255,.09);
+  --line-strong:rgba(255,255,255,.16);
+  --accent:#7AC943;
+  --accent-2:#7AC943;
+  --accent-3:#B7A66F;
+  --teal:#B7A66F;
+  --warn:#B7A66F;
+  --bad:#e56a5a;
+  --good:#7AC943;
+  --info:#B7A66F;
+  --input:#0c100b;
+  --input-border:rgba(255,255,255,.14);
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+  --glow:0 1px 0 rgba(255,255,255,.02);
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;max-width:100%;min-height:100%;overflow-x:hidden}
+body{
+  font-family:'Plus Jakarta Sans',ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+button,input,select{font:inherit;min-width:0}
+button{cursor:pointer}
+.app-shell{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+.sidebar{
+  position:sticky;top:0;height:100vh;
+  display:flex;flex-direction:column;gap:18px;
+  padding:24px 18px;
+  border-right:1px solid var(--line);
+  background:
+    radial-gradient(420px 360px at 25% 0%,rgba(34,197,94,.14),transparent 60%),
+    linear-gradient(180deg,rgba(5,17,13,.98),rgba(2,8,6,.98));
+}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.brand-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:15px;background:rgba(34,197,94,.10);border:1px solid rgba(124,245,143,.22);box-shadow:0 0 26px rgba(34,197,94,.12);font-size:1.45rem}
+.brand-name{font-size:1.7rem;font-weight:950;letter-spacing:-.04em;line-height:.95}
+.brand-tag{font-size:.72rem;color:var(--accent);font-weight:800;margin-top:4px}
+.nav{display:grid;gap:8px;margin-top:10px}
+.nav-item{display:flex;align-items:center;gap:13px;padding:13px 14px;border-radius:15px;color:var(--ink-soft);text-decoration:none;font-weight:750;border:1px solid transparent}
+.nav-item .ico{width:22px;text-align:center;opacity:.92}
+.nav-item.active{color:var(--accent);background:linear-gradient(90deg,rgba(34,197,94,.20),rgba(34,197,94,.04));border-color:rgba(124,245,143,.24);box-shadow:inset 4px 0 0 var(--accent-2),0 12px 34px rgba(34,197,94,.08)}
+.nav-spacer{flex:1}
+.help-card,.collapse-card{border:1px solid var(--line);border-radius:16px;padding:14px 14px;background:rgba(8,22,17,.82)}
+.help-card strong{color:#fde68a}
+.help-card div,.collapse-card{font-size:.85rem;color:var(--muted)}
+.collapse-card{display:flex;gap:9px;align-items:center;justify-content:center}
+.app-main{min-width:0}
+.topbar{
+  position:sticky;top:0;z-index:20;
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+  padding:22px 28px 16px;
+  background:linear-gradient(180deg,rgba(3,8,6,.96),rgba(3,8,6,.86) 68%,rgba(3,8,6,.62));
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(167,243,208,.10);
+}
+.page-title{display:flex;align-items:center;gap:13px;min-width:0}
+.page-title .title-icon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:rgba(52,211,153,.10);border:1px solid rgba(52,211,153,.22);font-size:1.4rem;color:var(--accent)}
+h1{font-size:1.55rem;line-height:1.08;margin:0;font-weight:930;letter-spacing:-.035em}
+.subtitle{margin:3px 0 0;color:var(--muted);font-size:.88rem;line-height:1.3}
+.top-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.scenario-select{
+  width:auto;min-width:150px;
+  padding:12px 38px 12px 14px;border:1px solid var(--line-strong);border-radius:12px;
+  background:linear-gradient(180deg,rgba(13,34,27,.92),rgba(7,18,14,.94));
+  color:var(--ink);font-weight:800;outline:none;
+}
+.avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line-strong);background:rgba(9,24,19,.95);font-weight:900;position:relative}
+.avatar::after{content:"";position:absolute;right:3px;bottom:3px;width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px rgba(3,8,6,.9)}
+.workspace{padding:0 28px 30px;display:grid;gap:14px;min-width:0}
+.card,.hero-strip,.panel-card{
+  background:linear-gradient(180deg,rgba(12,32,25,.88),rgba(6,18,14,.90));
+  border:1px solid var(--line);
+  border-radius:20px;
+  box-shadow:var(--glow);
+  min-width:0;
+}
+.card{padding:18px}
+.card h2,.card h3{margin:0;color:var(--ink);letter-spacing:-.025em}
+.card h2{font-size:1.18rem;font-weight:900}
+.card h3{font-size:.98rem;font-weight:900}
+.help,.tiny,.section-note{color:var(--muted);line-height:1.45}
+.help{font-size:.88rem;margin:8px 0 0}
+.tiny{font-size:.76rem}
+.section-note{font-size:.84rem;padding:12px 14px;background:rgba(34,197,94,.06);border:1px solid rgba(124,245,143,.12);border-radius:14px}
+.hero-strip{
+  display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;
+  padding:16px 18px;
+  background:
+    linear-gradient(90deg,rgba(34,197,94,.16),rgba(6,22,18,.78) 38%,rgba(6,22,18,.93)),
+    radial-gradient(520px 120px at 45% 0%,rgba(124,245,143,.10),transparent 70%);
+}
+.hero-title{display:flex;align-items:center;gap:12px;min-width:210px}
+.hero-title .gear{width:42px;height:42px;border-radius:15px;display:grid;place-items:center;background:rgba(124,245,143,.11);border:1px solid rgba(124,245,143,.25);font-size:1.25rem}
+.hero-title strong{display:block;font-size:.96rem}
+.hero-title span{display:block;color:var(--accent);font-size:.78rem;font-weight:800;margin-top:2px}
+.assumption-grid{display:flex;flex-wrap:wrap;gap:14px 18px}
+.assumption-grid .control{flex:0 1 130px;min-width:0}
+.assumption-grid .control:has(select){flex:1.7 1 230px}
+.assumption-chip,.control-chip{
+  display:flex;flex-direction:column;gap:5px;min-width:0;
+  padding:10px 12px;border-left:1px solid rgba(167,243,208,.14);
+}
+.assumption-chip label,.control-chip label,label{font-size:.72rem;color:var(--accent);font-weight:900;letter-spacing:.03em;text-transform:none}
+.assumption-chip strong{font-size:.9rem;color:var(--ink)}
+.controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.control{display:flex;flex-direction:column;gap:6px;min-width:0}
+input[type="number"],input[disabled],select,.search-input{
+  width:100%;padding:10px 12px;border:1px solid var(--input-border);border-radius:11px;
+  background:linear-gradient(180deg,rgba(13,34,27,.96),rgba(6,18,14,.98));
+  color:var(--ink);outline:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.03);
+}
+input[type="number"]:focus,select:focus,.search-input:focus{border-color:rgba(124,245,143,.75);box-shadow:0 0 0 3px rgba(34,197,94,.15)}
+input[disabled]{opacity:.9;color:#a8c5b9}
+
+input[type="number"]{-moz-appearance:textfield;appearance:textfield}
+input[type="number"]::-webkit-outer-spin-button,input[type="number"]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+input[type="checkbox"]{accent-color:var(--accent-2)}
+.primary,.secondary,.ghost,.icon-btn{
+  border:1px solid var(--line-strong);border-radius:12px;padding:11px 15px;color:var(--ink);font-weight:900;
+  background:rgba(11,29,23,.88);
+}
+.primary{background:linear-gradient(135deg,#bafc83,#40dc78 55%,#20c76d);color:#052112;border-color:rgba(186,252,131,.5);box-shadow:0 14px 34px rgba(64,220,120,.18)}
+.secondary{background:rgba(12,32,25,.92)}
+.ghost{background:transparent}
+.primary:hover,.secondary:hover,.ghost:hover,.icon-btn:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.runbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.status{color:var(--muted);font-size:.86rem}
+.workspace-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(360px,.82fr);gap:14px;align-items:start}
+.triple-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr);gap:14px;align-items:start}
+.card-head,.collapsible-head{display:flex;align-items:start;justify-content:space-between;gap:12px;margin-bottom:12px}
+.card-title{display:flex;align-items:center;gap:10px}
+.title-emoji{width:30px;height:30px;border-radius:11px;display:grid;place-items:center;background:rgba(124,245,143,.10);border:1px solid rgba(124,245,143,.18);color:var(--accent)}
+.head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.search-input{height:38px;min-width:200px}
+.table-wrap{overflow:auto;max-width:100%;border:1px solid var(--line);border-radius:16px;background:rgba(3,8,6,.27);-webkit-overflow-scrolling:touch;scrollbar-gutter:stable}
+table{width:100%;border-collapse:separate;border-spacing:0;min-width:850px}
+th,td{padding:10px 12px;border-bottom:1px solid rgba(116,255,196,.13);text-align:left;vertical-align:middle;font-size:.84rem;color:var(--ink)}
+th{background:rgba(13,43,32,.80);color:var(--accent-2);font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;position:sticky;top:0;z-index:1;font-weight:950}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:rgba(124,245,143,.035)}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.center{text-align:center}
+.nowrap{white-space:nowrap}
+.mono{font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.small-input{max-width:110px}
+/* v20: DM and MAX columns match current CP column width */
+#ingredientTable{width:100%;min-width:1910px;table-layout:fixed}
+#ingredientTable th:nth-child(1),#ingredientTable td:nth-child(1){width:76px}
+#ingredientTable th:nth-child(2),#ingredientTable td:nth-child(2){width:230px}
+#ingredientTable th:nth-child(3),#ingredientTable td:nth-child(3){width:185px}
+#ingredientTable th:nth-child(4),#ingredientTable td:nth-child(4){width:150px}
+#ingredientTable th:nth-child(5),#ingredientTable td:nth-child(5){width:150px}
+#ingredientTable th:nth-child(6),#ingredientTable td:nth-child(6){width:215px}
+#ingredientTable th:nth-child(7),#ingredientTable td:nth-child(7){width:170px}
+#ingredientTable th:nth-child(8),#ingredientTable td:nth-child(8){width:140px}
+#ingredientTable th:nth-child(9),#ingredientTable td:nth-child(9){width:150px}
+#ingredientTable th:nth-child(10),#ingredientTable td:nth-child(10){width:449px}
+#ingredientTable input.small-input{
+  width:100%!important;
+  max-width:none!important;
+  min-width:104px!important;
+  height:44px;
+  text-align:center;
+  padding-left:6px!important;
+  padding-right:6px!important;
+  font-size:.92rem;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:-.01em;
+  overflow:visible;
+}
+#ingredientTable .ing-me{min-width:155px!important}
+#ingredientTable .ing-price{min-width:120px!important}
+#ingredientTable .ing-min,#ingredientTable .ing-cp{min-width:108px!important}
+#ingredientTable .ing-dm{min-width:108px!important}
+#ingredientTable .ing-max{min-width:108px!important}
+.ingredient-name{display:flex;align-items:center;gap:8px;font-weight:900}
+.feed-icon{width:24px;height:24px;border-radius:9px;display:grid;place-items:center;background:rgba(124,245,143,.12);border:1px solid rgba(124,245,143,.14);font-size:.95rem}
+.badge,.pill,.category-pill{
+  display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:4px 8px;font-size:.72rem;font-weight:950;line-height:1;border:1px solid transparent;white-space:nowrap;
+}
+.badge.good,.category-concentrate{background:rgba(96,232,120,.14);color:#a8ffb7;border-color:rgba(96,232,120,.18)}
+.badge.warn{background:rgba(250,204,21,.13);color:#fde68a;border-color:rgba(250,204,21,.18)}
+.badge.bad{background:rgba(255,107,107,.14);color:#ffadad;border-color:rgba(255,107,107,.20)}
+.badge.info,.category-roughage{background:rgba(45,212,191,.14);color:#99f6e4;border-color:rgba(45,212,191,.18)}
+.badge.neutral{background:rgba(148,163,184,.14);color:#cbd5e1;border-color:rgba(148,163,184,.18)}
+.category-green{background:rgba(124,245,143,.18);color:#cfff9f;border-color:rgba(124,245,143,.25)}
+.formula{display:flex;gap:6px;flex-wrap:wrap}
+.pill{background:rgba(124,245,143,.10);color:#dfffe8;border-color:rgba(124,245,143,.15);padding:5px 8px}
+.alert{padding:12px 14px;border-radius:15px;border:1px solid var(--line);font-size:.88rem;line-height:1.45;margin:10px 0;background:rgba(8,22,17,.72)}
+.alert.good{border-color:rgba(96,232,120,.28);background:rgba(96,232,120,.08)}
+.alert.warn{border-color:rgba(250,204,21,.28);background:rgba(250,204,21,.08)}
+.alert.bad{border-color:rgba(255,107,107,.30);background:rgba(255,107,107,.08)}
+.alert.info{border-color:rgba(103,232,249,.24);background:rgba(103,232,249,.07)}
+.alert.neutral{border-color:rgba(148,163,184,.18);background:rgba(148,163,184,.06)}
+.mix-picker{display:grid;grid-template-columns:1fr;gap:10px}
+.mix-group{padding:0;background:transparent;border:0}
+.mix-group h3{display:flex;align-items:center;gap:8px;margin:0 0 4px}
+.mix-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.feed-toggle{
+  position:relative;display:inline-flex;align-items:center;gap:8px;
+  border:1px solid var(--line);border-radius:13px;
+  padding:9px 11px;background:rgba(9,24,19,.88);
+  user-select:none;min-width:0;
+}
+.feed-toggle input{accent-color:var(--accent);margin:0}
+.feed-toggle span{font-size:.83rem;font-weight:850}
+.feed-toggle small{display:none}
+.feed-toggle:has(input:checked){background:linear-gradient(180deg,rgba(34,197,94,.16),rgba(34,197,94,.07));border-color:rgba(124,245,143,.28)}
+.collapse-toggle{border:1px solid var(--line);border-radius:10px;background:rgba(9,24,19,.88);color:var(--accent);padding:8px 11px;font-weight:900}
+.mobile-collapsed-hint{display:none;color:var(--muted);font-size:.82rem;margin:6px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:10px 0}
+.kpi{
+  position:relative;overflow:hidden;min-height:94px;padding:15px;border-radius:16px;
+  background:linear-gradient(180deg,rgba(13,34,27,.92),rgba(7,18,14,.94));
+  border:1px solid var(--line);box-shadow:0 12px 30px rgba(0,0,0,.20);
+}
+.kpi::before{content:"";position:absolute;left:0;top:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent-2),transparent)}
+.kpi .label{color:var(--muted);font-size:.74rem;font-weight:850}
+.kpi .value{font-size:1.45rem;font-weight:950;margin-top:8px;letter-spacing:-.03em;color:var(--ink)}
+.kpi.good::before{background:linear-gradient(90deg,var(--good),transparent)}
+.kpi.warn::before{background:linear-gradient(90deg,var(--warn),transparent)}
+.kpi.info::before{background:linear-gradient(90deg,var(--info),transparent)}
+.results-layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(360px,.7fr);gap:14px}
+.results-card{padding:0;overflow:hidden}
+.results-card .card-head{padding:18px 18px 0}
+.results-card .table-wrap{border-radius:0 0 16px 16px;border-left:0;border-right:0;border-bottom:0}
+#rankTable{min-width:1320px}
+#detailTable{min-width:1200px}
+#usageTable,#sensitivityTable{min-width:900px}
+.diagnostic-panel{position:sticky;top:92px}
+.diagnostic-panel #diagnostics h3{font-size:.98rem;margin:8px 0 10px}
+.diagnostic-summary{display:grid;gap:10px;margin:8px 0 12px}
+.summary-box{padding:12px;border-radius:14px;background:rgba(124,245,143,.06);border:1px solid rgba(124,245,143,.14)}
+.pass-cell ul,.reason-cell ul{margin:7px 0 0 18px;padding:0}
+.pass-cell li,.reason-cell li{margin:4px 0}
+.reason-cell{max-width:400px;color:var(--muted)}
+.bar{width:100%;min-width:80px;height:9px;border-radius:999px;background:rgba(148,163,184,.18);overflow:hidden}
+.bar span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--good),var(--accent))}
+.bar span.warn{background:linear-gradient(90deg,var(--warn),#f97316)}
+.bar span.bad{background:linear-gradient(90deg,var(--bad),#be123c)}
+.snapshot-card .snapshot-empty{color:var(--muted);font-size:.86rem}
+.report-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.footer-note{
+  margin-top:6px;padding:15px 18px;border-radius:18px;border:1px solid rgba(148,163,184,.13);
+  background:rgba(148,163,184,.05);color:var(--muted);font-size:.82rem
+}
+kbd{font-family:inherit;padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.10)}
+.mobile-top-brand{display:none}
+@media(max-width:1320px){
+  .app-shell{grid-template-columns:220px minmax(0,1fr)}
+  .assumption-grid{grid-template-columns:repeat(3,minmax(120px,1fr))}
+  .workspace-grid,.results-layout{grid-template-columns:1fr}
+  .diagnostic-panel{position:relative;top:auto}
+  .triple-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:1180px){
+  .app-shell{display:block}
+  .sidebar{display:none}
+  .topbar{position:relative;padding:16px}
+  .mobile-top-brand{display:flex;align-items:center;gap:10px;margin-right:auto}
+  .workspace{padding:0 14px 22px}
+  .hero-strip{grid-template-columns:1fr}
+  .assumption-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .triple-grid,.report-grid{grid-template-columns:1fr}
+  .card,.hero-strip{border-radius:18px;padding:15px}
+  .mobile-collapsible.is-collapsed .collapsible-body{display:none}
+  .mobile-collapsible.is-collapsed .mobile-collapsed-hint{display:block}
+  .table-wrap{overflow:visible;border:0;background:transparent;border-radius:0}
+  .responsive-table{min-width:0!important;width:100%;display:block;table-layout:auto!important}
+  .responsive-table thead{display:none}
+  .responsive-table tbody{display:block}
+  .responsive-table tr{
+    display:block;margin:0 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:16px;
+    background:linear-gradient(180deg,rgba(12,32,25,.92),rgba(6,18,14,.96));
+  }
+  .responsive-table td{
+    display:grid;grid-template-columns:minmax(112px,40%) minmax(0,1fr);gap:10px;align-items:center;
+    border:0!important;padding:8px 0;text-align:left!important;word-break:break-word;width:auto!important;
+  }
+  .responsive-table td::before{content:attr(data-label);font-size:.66rem;text-transform:uppercase;letter-spacing:.07em;color:var(--accent);font-weight:950;line-height:1.2}
+  .responsive-table td.center{justify-items:start}
+  .responsive-table td.num{text-align:left}
+  .responsive-table td input,.responsive-table td select{width:100%!important;max-width:100%!important}
+  .small-input{max-width:100%!important}
+  #ingredientTable th,#ingredientTable td{width:auto!important}
+  #ingredientTable input.small-input{min-width:0!important}
+}
+@media(max-width:760px){
+  body{font-size:15px}
+  .topbar{align-items:flex-start;flex-direction:column}
+  .page-title{width:100%}
+  .top-actions{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .top-actions .primary{grid-column:1/-1}
+  .avatar{display:none}
+  .scenario-select{width:100%}
+  .assumption-grid,.controls{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr}
+  .results-layout{grid-template-columns:1fr}
+  .workspace{padding-left:10px;padding-right:10px}
+  .card-head,.collapsible-head{align-items:flex-start}
+  .head-actions{width:100%;display:grid;grid-template-columns:1fr 1fr;margin-top:8px}
+  .search-input{grid-column:1/-1;min-width:0}
+  .responsive-table td{grid-template-columns:1fr}
+  .responsive-table td::before{margin-bottom:2px}
+  .formula{justify-content:flex-start}
+  .pill,.badge{white-space:normal}
+}
+
+
+/* v13 functional snapshot + matrix refinements */
+.matrix-table{min-width:520px}
+.status-dot{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-size:.72rem;font-weight:950;border:1px solid transparent}
+.status-dot.ok{background:rgba(96,232,120,.16);color:#b8ffc4;border-color:rgba(96,232,120,.22)}
+.status-dot.warn{background:rgba(250,204,21,.15);color:#fde68a;border-color:rgba(250,204,21,.22)}
+.status-dot.bad{background:rgba(255,107,107,.14);color:#ffb4b4;border-color:rgba(255,107,107,.22)}
+.snapshot-block{display:grid;gap:12px;margin-top:12px}
+.snapshot-section{padding:12px;border:1px solid rgba(124,245,143,.14);border-radius:15px;background:rgba(124,245,143,.055)}
+.snapshot-label{font-size:.72rem;color:var(--muted);font-weight:900;margin-bottom:8px;text-transform:uppercase;letter-spacing:.05em}
+.metric-bars{display:grid;gap:11px}
+.metric-row{display:grid;grid-template-columns:88px minmax(0,1fr) 72px;gap:10px;align-items:center;font-size:.8rem;color:var(--muted)}
+.metric-row strong{color:var(--ink)}
+.metric-track{height:9px;border-radius:999px;background:rgba(148,163,184,.18);overflow:hidden}
+.metric-track span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--accent-2),var(--accent))}
+.metric-track span.warn{background:linear-gradient(90deg,var(--warn),#fb923c)}
+.metric-track span.bad{background:linear-gradient(90deg,var(--bad),#f43f5e)}
+.details-table{margin-top:12px}
+.details-table summary{cursor:pointer;color:var(--accent);font-weight:900;margin-bottom:10px}
+button:disabled,input:disabled{cursor:not-allowed;opacity:.65}
+#ingredientSearch:not(:disabled){min-width:220px}
+@media(max-width:1180px){.matrix-table{min-width:0}.metric-row{grid-template-columns:1fr}.details-table[open] .table-wrap{margin-top:8px}}
+
+
+/* v22: corrected selector — actual table id is ingredientTable; DM, CP, and MAX now use the same width */
+#ingredientTable{
+  min-width:1933px!important;
+  table-layout:fixed!important;
+}
+#ingredientTable col.col-active{width:76px!important}
+#ingredientTable col.col-ingredient{width:230px!important}
+#ingredientTable col.col-category{width:185px!important}
+#ingredientTable col.col-dm,
+#ingredientTable col.col-cp,
+#ingredientTable col.col-max{width:156px!important}
+#ingredientTable col.col-me{width:215px!important}
+#ingredientTable col.col-price{width:170px!important}
+#ingredientTable col.col-min{width:140px!important}
+#ingredientTable col.col-notes{width:449px!important}
+
+#ingredientTable th:nth-child(4),#ingredientTable td:nth-child(4),
+#ingredientTable th:nth-child(5),#ingredientTable td:nth-child(5),
+#ingredientTable th:nth-child(9),#ingredientTable td:nth-child(9){
+  width:156px!important;
+  min-width:156px!important;
+  max-width:156px!important;
+}
+
+#ingredientTable td:nth-child(4) input,
+#ingredientTable td:nth-child(5) input,
+#ingredientTable td:nth-child(9) input{
+  width:116px!important;
+  min-width:116px!important;
+  max-width:116px!important;
+  display:block!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  text-align:center!important;
+  padding-left:6px!important;
+  padding-right:6px!important;
+}
+
+@media(max-width:1180px){
+  #ingredientTable{min-width:0!important}
+  #ingredientTable col{width:auto!important}
+  #ingredientTable th:nth-child(4),#ingredientTable td:nth-child(4),
+  #ingredientTable th:nth-child(5),#ingredientTable td:nth-child(5),
+  #ingredientTable th:nth-child(9),#ingredientTable td:nth-child(9){
+    width:auto!important;
+    min-width:0!important;
+    max-width:none!important;
+  }
+  #ingredientTable td:nth-child(4) input,
+  #ingredientTable td:nth-child(5) input,
+  #ingredientTable td:nth-child(9) input{
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+  }
+}
+
+
+/* v23: fit Ingredient Master to visible width — no horizontal scroll, no clipped values */
+#ingredientMasterCard .table-wrap{
+  overflow-x:hidden!important;
+  overflow-y:visible!important;
+}
+
+#ingredientTable{
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  table-layout:fixed!important;
+}
+
+/* Percentage-based colgroup so the table fits the card exactly */
+#ingredientTable col.col-active{width:7%!important}
+#ingredientTable col.col-ingredient{width:15%!important}
+#ingredientTable col.col-category{width:12%!important}
+#ingredientTable col.col-dm{width:7%!important}
+#ingredientTable col.col-cp{width:7%!important}
+#ingredientTable col.col-me{width:11%!important}
+#ingredientTable col.col-price{width:8%!important}
+#ingredientTable col.col-min{width:6%!important}
+#ingredientTable col.col-max{width:7%!important}
+#ingredientTable col.col-notes{width:20%!important}
+
+#ingredientTable th,
+#ingredientTable td{
+  width:auto!important;
+  min-width:0!important;
+  max-width:none!important;
+  padding-left:8px!important;
+  padding-right:8px!important;
+  overflow:hidden!important;
+}
+
+#ingredientTable th{
+  font-size:.66rem!important;
+  line-height:1.1!important;
+  white-space:normal!important;
+}
+
+#ingredientTable td:nth-child(4) input,
+#ingredientTable td:nth-child(5) input,
+#ingredientTable td:nth-child(6) input,
+#ingredientTable td:nth-child(7) input,
+#ingredientTable td:nth-child(8) input,
+#ingredientTable td:nth-child(9) input,
+#ingredientTable input.small-input{
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:42px!important;
+  box-sizing:border-box!important;
+  display:block!important;
+  margin:0!important;
+  padding-left:4px!important;
+  padding-right:4px!important;
+  text-align:center!important;
+  font-size:.88rem!important;
+  line-height:1!important;
+  letter-spacing:-.015em!important;
+  font-variant-numeric:tabular-nums!important;
+}
+
+#ingredientTable .ing-dm,
+#ingredientTable .ing-cp,
+#ingredientTable .ing-me,
+#ingredientTable .ing-price,
+#ingredientTable .ing-min,
+#ingredientTable .ing-max{
+  min-width:0!important;
+  max-width:100%!important;
+}
+
+#ingredientTable .ingredient-name{
+  gap:6px!important;
+}
+
+#ingredientTable .feed-icon{
+  width:22px!important;
+  height:22px!important;
+  flex:0 0 22px!important;
+}
+
+#ingredientTable .category-pill{
+  max-width:100%!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+}
+
+#ingredientTable td:nth-child(10){
+  font-size:.76rem!important;
+  line-height:1.35!important;
+  color:var(--muted)!important;
+}
+
+/* Keep mobile stacked cards full width */
+@media(max-width:1180px){
+  #ingredientMasterCard .table-wrap{
+    overflow:visible!important;
+  }
+  #ingredientTable,
+  #ingredientTable tbody,
+  #ingredientTable tr,
+  #ingredientTable td{
+    width:100%!important;
+    max-width:100%!important;
+    overflow:visible!important;
+  }
+  #ingredientTable col{width:auto!important}
+  #ingredientTable td input{
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+  }
+}
+
+
+/* v24: real sidebar screens */
+.sidebar .nav-item{
+  width:100%;
+  appearance:none;
+  border:1px solid transparent;
+  background:transparent;
+  font:inherit;
+  text-align:left;
+}
+.screen{display:none;min-width:0}
+.screen.active{display:block}
+.mobile-screen-tabs{
+  display:none;
+  gap:8px;
+  overflow-x:auto;
+  padding:2px 0 4px;
+  scrollbar-width:thin;
+}
+.screen-tab{
+  border:1px solid var(--line);
+  background:rgba(9,24,19,.88);
+  color:var(--ink-soft);
+  border-radius:999px;
+  padding:9px 12px;
+  font-weight:900;
+  white-space:nowrap;
+}
+.screen-tab.active{
+  color:var(--accent);
+  border-color:rgba(124,245,143,.32);
+  background:linear-gradient(180deg,rgba(34,197,94,.18),rgba(34,197,94,.06));
+}
+.overview-card{margin-top:14px}
+@media(max-width:1180px){
+  .mobile-screen-tabs{display:flex}
+}
+
+
+/* v25: mobile/tablet uses the sidebar as an off-canvas screen navigator, not cramped top tabs */
+.mobile-nav-toggle{
+  display:none;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  border:1px solid var(--line-strong);
+  border-radius:13px;
+  background:linear-gradient(180deg,rgba(13,34,27,.95),rgba(7,18,14,.95));
+  color:var(--accent);
+  padding:10px 13px;
+  font-weight:950;
+  box-shadow:0 10px 26px rgba(0,0,0,.24);
+}
+.mobile-nav-backdrop{
+  display:none;
+}
+@media(max-width:1180px){
+  .mobile-screen-tabs{display:none!important}
+  .mobile-nav-toggle{display:inline-flex}
+  .topbar{
+    position:sticky;
+    top:0;
+    z-index:60;
+  }
+  .sidebar{
+    display:flex!important;
+    position:fixed!important;
+    z-index:120;
+    top:0;
+    left:0;
+    width:min(86vw,320px);
+    max-width:320px;
+    height:100dvh;
+    padding:22px 16px;
+    transform:translateX(-110%);
+    transition:transform .22s ease;
+    box-shadow:32px 0 80px rgba(0,0,0,.46);
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  body.mobile-nav-open .sidebar{
+    transform:translateX(0);
+  }
+  .mobile-nav-backdrop{
+    display:block;
+    position:fixed;
+    inset:0;
+    z-index:110;
+    background:rgba(0,0,0,.56);
+    backdrop-filter:blur(4px);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .18s ease;
+  }
+  body.mobile-nav-open .mobile-nav-backdrop{
+    opacity:1;
+    pointer-events:auto;
+  }
+  body.mobile-nav-open{
+    overflow:hidden;
+  }
+  .sidebar .nav-item{
+    min-height:48px;
+    border-radius:14px;
+  }
+  .sidebar .brand{
+    padding-right:34px;
+  }
+}
+@media(max-width:760px){
+  .topbar{
+    align-items:stretch;
+  }
+  .mobile-nav-toggle{
+    align-self:flex-start;
+  }
+  .top-actions{
+    grid-template-columns:1fr 1fr;
+  }
+}
+
+
+/* v28: smart ranking controls */
+.ranking-controls{
+  display:grid;
+  grid-template-columns:minmax(260px,.8fr) minmax(420px,2.3fr) minmax(135px,.55fr) minmax(90px,.35fr);
+  gap:10px;
+  align-items:stretch;
+  padding:0 18px 14px;
+}
+.ranking-filter-panel{
+  min-width:0;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:10px 11px;
+  background:rgba(9,24,19,.82);
+}
+.ranking-filter-head{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:9px;
+}
+.ranking-feed-filters{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+}
+
+.ranking-filter-subhead{
+  margin:10px 0 7px;
+  color:var(--accent);
+  font-size:.72rem;
+  font-weight:950;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+}
+.ranking-filter-subhead:first-of-type{margin-top:0}
+
+.ranking-check,.ranking-feed-chip{
+  min-height:38px;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:8px 10px;
+  background:rgba(9,24,19,.82);
+  color:var(--ink-soft);
+  font-size:.8rem;
+  font-weight:900;
+}
+.ranking-check{
+  border-radius:13px;
+  min-height:100%;
+}
+.ranking-check input,.ranking-feed-chip input{
+  margin:0;
+  accent-color:var(--accent);
+}
+.ranking-feed-chip.require:has(input:checked){
+  color:#bbf7d0;
+  border-color:rgba(96,232,120,.45);
+  background:rgba(34,197,94,.16);
+}
+.ranking-feed-chip.exclude:has(input:checked){
+  color:#fecaca;
+  border-color:rgba(255,107,107,.42);
+  background:rgba(255,107,107,.12);
+}
+.ranking-feed-chip .mode{
+  color:var(--muted);
+  font-size:.68rem;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+}
+.small-control input{height:42px}
+#rankingModeNote{margin:0 18px 14px}
+@media(max-width:1180px){
+  .ranking-controls{grid-template-columns:1fr;padding:0 0 14px}
+  #rankingModeNote{margin:0 0 14px}
+  .ranking-filter-head{align-items:flex-start;flex-direction:column}
+}
+
+/* v31: 5% formula builders and ranking modes */
+.combo-builder-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  padding:0 18px 14px;
+}
+.combo-builder-card{
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:11px;
+  background:rgba(9,24,19,.76);
+}
+.combo-builder{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+}
+.combo-builder-row{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 74px;
+  align-items:center;
+  gap:8px;
+  border:1px solid rgba(116,255,196,.12);
+  border-radius:12px;
+  padding:8px 9px;
+  background:rgba(3,8,6,.20);
+}
+.combo-builder-row label{
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.combo-builder-row input{
+  height:36px!important;
+  padding:6px!important;
+  text-align:center;
+}
+.combo-total{
+  margin-top:9px;
+  font-size:.82rem;
+  color:var(--muted);
+  font-weight:900;
+}
+.combo-total.ok{color:var(--good)}
+.combo-total.bad{color:var(--bad)}
+body.builder-concentrate-only #roughageBuilderCard,
+body.builder-roughage-only #concentrateBuilderCard,
+body.builder-none #comboBuilderGrid{
+  display:none;
+}
+body.builder-both #comboBuilderGrid{display:grid}
+@media(max-width:1180px){
+  .combo-builder-grid{grid-template-columns:1fr;padding:0 0 14px}
+  .combo-builder{grid-template-columns:1fr}
+}
+
+
+.primary:disabled,.secondary:disabled,.ghost:disabled{
+  opacity:.65;
+  cursor:progress;
+  transform:none!important;
+  filter:none!important;
+}
+
+/* ============================================================
+   MESHA flat override layer — no glass, no backdrop-filter, no heavy gradients
+   ============================================================ */
+.sidebar,.topbar,.card,.hero-strip,.panel-card,.kpi,
+.results-card,.diagnostic-panel,.ranking-filter-panel,
+.combo-builder-card,.summary-box,.snapshot-section,
+.footer-note,.help-card,.collapse-card,.feed-toggle,
+.screen-tab,.ranking-check,.ranking-feed-chip,.scenario-select,
+.mobile-nav-toggle{
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+.sidebar{
+  background:var(--panel)!important;
+  border-right:1px solid var(--line);
+}
+.topbar{
+  background:var(--bg)!important;
+  border-bottom:1px solid var(--line);
+}
+.card,.hero-strip,.panel-card,.results-card{
+  background:var(--panel)!important;
+  border:1px solid var(--line);
+  box-shadow:none;
+  border-radius:16px;
+}
+.hero-strip{
+  background:linear-gradient(90deg,rgba(122,201,67,.06),var(--panel) 46%)!important;
+  border:1px solid var(--line);
+}
+.kpi{
+  background:var(--surface)!important;
+  border:1px solid var(--line);
+  box-shadow:none;
+  border-radius:14px;
+}
+.kpi::before{background:var(--accent)!important;opacity:.9}
+.kpi.good::before{background:var(--good)!important}
+.kpi.warn::before{background:var(--accent-3)!important}
+.kpi.info::before{background:var(--accent-3)!important}
+
+/* Brand + display type: Cormorant italic for the flagship headings */
+.brand-name,h1,.hero-title strong{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-style:italic;font-weight:700;letter-spacing:-.01em;
+}
+.brand-name{font-size:1.5rem;font-weight:700}
+h1{font-size:1.7rem;font-weight:700;letter-spacing:0}
+.card h2,h2{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-style:italic;font-weight:700;letter-spacing:0;
+}
+.card h2,h2{font-size:1.4rem}
+.card h3{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700}
+
+/* Kickers / eyebrows: uppercase wide-tracked green (page-level only) */
+.brand-tag,.kpi .label,.snapshot-label,.ranking-filter-subhead{
+  text-transform:uppercase!important;
+  letter-spacing:.14em!important;
+  font-weight:700!important;
+  color:var(--accent);
+  font-size:.66rem;
+}
+/* Field labels: lighter uppercase treatment so they don't wrap in dense grids */
+.assumption-chip label,.control-chip label,label{
+  text-transform:uppercase!important;
+  letter-spacing:.04em!important;
+  font-weight:700!important;
+  color:var(--accent);
+  font-size:.66rem;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  display:block;
+}
+.nav-item{
+  font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:.72rem;
+  border-radius:0!important;
+  background:transparent!important;
+  border:0!important;
+  border-left:2px solid transparent!important;
+  padding-left:16px!important;
+  color:var(--muted)!important;
+  box-shadow:none!important;
+  transition:color .18s ease,border-color .18s ease;
+}
+.nav-item:hover{color:var(--ink-soft)!important}
+.nav-item .ico{transition:color .18s ease}
+.nav-item.active{
+  color:var(--ink)!important;
+  border-left:2px solid var(--accent)!important;
+}
+.nav-item.active .ico{color:var(--accent)}
+
+/* Brand mark: MESHA Devanagari glyph pill */
+.brand-mark{
+  background:rgba(122,201,67,.08)!important;
+  border:1px solid rgba(122,201,67,.30)!important;
+  box-shadow:0 0 28px rgba(122,201,67,.14)!important;
+  font-family:'Source Serif 4',Georgia,serif;
+  color:var(--accent);border-radius:9999px;
+}
+.title-icon,.title-emoji,.hero-title .gear,.feed-icon,
+.page-title .title-icon,.status-dot{
+  background:rgba(122,201,67,.08)!important;
+  border:1px solid rgba(122,201,67,.20)!important;
+  color:var(--accent);
+}
+
+/* Inputs: flat, single-color */
+input[type="number"],input[disabled],select,.search-input,.scenario-select{
+  background:var(--input)!important;
+  border:1px solid var(--input-border)!important;
+  box-shadow:none!important;
+  border-radius:10px;
+}
+select{
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  overflow:hidden;
+  padding-right:30px!important;
+}
+.assumption-chip,.control-chip{min-width:0}
+.assumption-chip select,.assumption-chip input,
+.control-chip select,.control-chip input{width:100%;min-width:0}
+input[type="number"]:focus,select:focus,.search-input:focus,.scenario-select:focus{
+  border-color:var(--accent)!important;
+  box-shadow:0 0 0 3px rgba(122,201,67,.16)!important;
+}
+
+/* Buttons: green primary → white on hover (MESHA invest button behaviour) */
+.primary,.secondary,.ghost,.icon-btn{
+  border-radius:9999px;
+  border:1px solid var(--line-strong);
+  background:transparent;
+  color:var(--ink);
+  font-weight:600;
+  box-shadow:none;
+  transition:background .18s ease,color .18s ease,border-color .18s ease;
+}
+.primary{
+  background:var(--accent)!important;
+  color:#06210a!important;
+  border-color:var(--accent)!important;
+  box-shadow:none!important;
+}
+.primary:hover{background:#fff!important;color:#0a1f06!important;filter:none!important;transform:none!important}
+.secondary:hover,.ghost:hover,.icon-btn:hover{
+  border-color:rgba(122,201,67,.5)!important;
+  color:#fff!important;filter:none!important;transform:none!important;
+}
+
+/* Tables: flat */
+.table-wrap{background:var(--surface)!important;border:1px solid var(--line)}
+th{background:var(--surface-2)!important;color:var(--accent)!important;letter-spacing:.1em!important}
+tbody tr:hover{background:rgba(122,201,67,.05)!important}
+
+/* Toggles / chips: flat surfaces */
+.feed-toggle,.screen-tab,.ranking-check,.ranking-feed-chip,
+.ranking-filter-panel,.combo-builder-card,.combo-builder-row,
+.help-card,.collapse-card,.footer-note,.alert,.section-note,
+.summary-box,.snapshot-section{
+  background:var(--surface)!important;
+  border:1px solid var(--line);
+  box-shadow:none;
+}
+.feed-toggle:has(input:checked),.screen-tab.active,
+.feed-toggle input:checked ~ span{
+  background:rgba(122,201,67,.10)!important;
+  border-color:rgba(122,201,67,.28)!important;
+}
+.screen-tab.active{color:var(--accent)!important}
+input[type="checkbox"]{accent-color:var(--accent)}
+
+/* Badges / pills — flat green/brass/neutral, no neon */
+.badge.good,.category-concentrate,.category-green{background:rgba(122,201,67,.12)!important;color:#cdeeb0!important;border-color:rgba(122,201,67,.24)!important}
+.badge.info,.category-roughage{background:rgba(183,166,111,.14)!important;color:#e6dcbd!important;border-color:rgba(183,166,111,.26)!important}
+.badge.warn{background:rgba(183,166,111,.14)!important;color:#e6dcbd!important;border-color:rgba(183,166,111,.26)!important}
+.badge.bad{background:rgba(229,106,90,.14)!important;color:#f4c3ba!important;border-color:rgba(229,106,90,.26)!important}
+.pill{background:rgba(122,201,67,.08)!important;color:#dbf3c6!important;border-color:rgba(122,201,67,.18)!important}
+.bar span,.metric-track span{background:var(--accent)!important}
+.bar span.warn,.metric-track span.warn{background:var(--accent-3)!important}
+.bar span.bad,.metric-track span.bad{background:var(--bad)!important}
+.avatar::after{background:var(--accent)!important}
+
+/* Alerts: flat tinted */
+.alert.good{border-color:rgba(122,201,67,.28)!important;background:rgba(122,201,67,.07)!important}
+.alert.warn,.alert.info{border-color:rgba(183,166,111,.26)!important;background:rgba(183,166,111,.06)!important}
+.alert.bad{border-color:rgba(229,106,90,.28)!important;background:rgba(229,106,90,.07)!important}
+</style>
+</head>
+
+
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">मे</div>
+      <div>
+        <div class="brand-name">Mesha</div>
+        <div class="brand-tag">Feed Smarter<br>Raise Better</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <button class="nav-item active" type="button" data-screen-target="overview"><span class="ico">▦</span><span>Overview</span></button>
+      <button class="nav-item" type="button" data-screen-target="ingredients"><span class="ico">☘</span><span>Ingredients</span></button>
+      <button class="nav-item" type="button" data-screen-target="rules"><span class="ico">⚖</span><span>Ration Rules</span></button>
+      <button class="nav-item" type="button" data-screen-target="headcounts"><span class="ico">♙</span><span>Head Counts</span></button>
+      <button class="nav-item" type="button" data-screen-target="allowedfeeds"><span class="ico">✓</span><span>Allowed Feeds</span></button>
+      <button class="nav-item" type="button" data-screen-target="feasibility"><span class="ico">☑</span><span>Feasibility</span></button>
+      <button class="nav-item" type="button" data-screen-target="ranked"><span class="ico">▤</span><span>Ranked Systems</span></button>
+      <button class="nav-item" type="button" data-screen-target="reports"><span class="ico">🌾</span><span>Crop Reports</span></button>
+      <button class="nav-item" type="button" data-screen-target="benchmark"><span class="ico">∑</span><span>LP Benchmark</span></button>
+    </nav>
+    <div class="nav-spacer"></div>
+  </aside>
+  <div class="mobile-nav-backdrop" id="mobileNavBackdrop" aria-hidden="true"></div>
+
+  <div class="app-main">
+    <header class="topbar">
+      <button class="mobile-nav-toggle" id="mobileNavBtn" type="button" aria-label="Open screen navigation" aria-expanded="false">☰ Screens</button>
+      <div class="page-title">
+        <div class="mobile-top-brand"><div class="brand-mark">मे</div><strong>Mesha</strong></div>
+        <div class="title-icon">▥</div>
+        <div>
+          <h1 id="screenTitle">Feed Optimiser</h1>
+          <p class="subtitle" id="screenSubtitle">Move between setup, ingredients, rules, feasibility, ranked systems, and crop reports.</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="secondary" id="exportBtn">Save / Export CSV</button>
+        <button class="ghost" id="resetBtn">Reset</button>
+        <button class="primary" id="runBtn">Run Optimization ›</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <div class="mobile-screen-tabs" aria-label="Screen navigation">
+        <button class="screen-tab active" type="button" data-screen-target="overview">Overview</button>
+        <button class="screen-tab" type="button" data-screen-target="ingredients">Ingredients</button>
+        <button class="screen-tab" type="button" data-screen-target="rules">Rules</button>
+        <button class="screen-tab" type="button" data-screen-target="headcounts">Heads</button>
+        <button class="screen-tab" type="button" data-screen-target="allowedfeeds">Feeds</button>
+        <button class="screen-tab" type="button" data-screen-target="feasibility">Feasibility</button>
+        <button class="screen-tab" type="button" data-screen-target="ranked">Ranked</button>
+        <button class="screen-tab" type="button" data-screen-target="reports">Reports</button>
+        <button class="screen-tab" type="button" data-screen-target="benchmark">LP</button>
+      </div>
+
+      <div class="runbar">
+        <div class="status" id="status">Ready.</div>
+      </div>
+
+      <section class="screen active" data-screen="overview">
+        <section class="hero-strip" id="scenarioControls">
+          <div class="hero-title">
+            <div class="gear">⚙</div>
+            <div><strong>Key Assumptions</strong><span>Edit scenario levers, then run optimization</span></div>
+          </div>
+          <div class="assumption-grid">
+            <div class="control"><label>Roughage mode</label><select id="roughageMode"><option value="noMix">One roughage</option><option value="mixAllowed">Mixed roughage</option></select></div>
+            <div class="control"><label>Growing male type</label><select id="growerType"><option>Dairy</option><option>Boer</option><option>Indigenous Local</option></select></div>
+            <div class="control"><label>Grower ADG selection</label><select id="growerMode"><option value="strict">250g if row exists; else 200g</option><option value="autoFallback">Auto-fallback if infeasible</option></select></div>
+            <div class="control"><label>DMI relaxation %</label><input id="growerRelaxPct" type="number" min="0" max="30" step="1" value="10"></div>
+            <div class="control"><label>Green feed cap kg AF/day</label><input id="greenMaxKg" type="number" min="0" max="25" step="0.1" value="2.5"></div>
+            <div class="control"><label>Milk target kg/day</label><input id="milkTarget" type="number" step="0.05" min="0" value="1.5"></div>
+            <div class="control"><label>Lactation method</label><select id="lactationMode"><option value="twinRow">NRC twin row near 1.5 kg/day</option><option value="closestMilk">Closest NRC row to milk target</option><option value="milkEstimate">Interpolate/extrapolate milk target</option></select></div>
+            <div class="control"><label>Concentrate formula step %</label><input id="concStep" type="number" value="5" disabled></div>
+            <div class="control"><label>Roughage formula step %</label><input id="roughStep" type="number" value="5" disabled></div>
+            <div class="control"><label>Price / ME sensitivity %</label><input id="sensitivityPct" type="number" step="1" min="0" max="50" value="15"></div>
+            <div class="control"><label>CP basis</label><input disabled value="CP @20% UIP"></div>
+            <div class="control"><label>System type</label><input disabled value="1 common concentrate + roughage system"></div>
+          </div>
+        </section>
+
+        <section class="card overview-card">
+          <div class="card-title"><span class="title-emoji">◎</span><h2>Scenario Overview</h2><span class="badge good">Live</span></div>
+          <p class="help">This screen keeps the main levers and high-level outcome together. Use the sidebar for detailed screens.</p>
+          <div id="summary"></div>
+          <div class="alert neutral"><strong>Reading feasibility:</strong> <span class="badge good">Strict pass</span> means CP and ME are met within NRC DMI. <span class="badge warn">Relaxed pass</span> means CP and ME are met within NRC DMI plus selected relaxation. <span class="badge bad">Infeasible</span> means at least one selected class cannot pass under current fixed concentrate / ratio / DMI / green-cap rules.</div>
+        </section>
+      </section>
+
+      <section class="screen" data-screen="ingredients">
+        <section class="card mobile-collapsible" id="ingredientMasterCard">
+          <div class="collapsible-head">
+            <div>
+              <div class="card-title"><span class="title-emoji">☘</span><h2>Ingredient Master</h2><span class="badge good">8 feeds</span></div>
+              <p class="help">Maintain feed nutrition, prices, active status, and practical min/max inclusion limits.</p>
+            </div>
+            <div class="head-actions">
+              <input class="search-input" id="ingredientSearch" placeholder="Search ingredients…" aria-label="Search ingredients">
+              <button type="button" class="icon-btn" disabled title="Advanced filters coming later">Filters</button>
+              <button type="button" class="icon-btn" disabled title="Column chooser coming later">Columns</button>
+              <button type="button" class="collapse-toggle" aria-controls="ingredientMasterBody" aria-expanded="true">Hide</button>
+            </div>
+          </div>
+          <p class="mobile-collapsed-hint">Collapsed on mobile to save space. Tap Show to edit ingredient prices and nutrition.</p>
+          <div class="collapsible-body" id="ingredientMasterBody">
+            <div class="table-wrap">
+              <table id="ingredientTable">
+                <colgroup>
+                  <col class="col-active">
+                  <col class="col-ingredient">
+                  <col class="col-category">
+                  <col class="col-dm">
+                  <col class="col-cp">
+                  <col class="col-me">
+                  <col class="col-price">
+                  <col class="col-min">
+                  <col class="col-max">
+                  <col class="col-notes">
+                </colgroup>
+                <thead><tr><th>Active</th><th>Ingredient</th><th>Category</th><th>DM %</th><th>CP % DM</th><th>ME kcal/kg DM</th><th>INR/kg AF</th><th>Min %</th><th>Max %</th><th>Notes</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <div class="section-note">Tip: Set min/max limits to guide the optimizer and avoid impractical mixes. All values are editable.</div>
+          </div>
+        </section>
+      </section>
+
+      <section class="screen" data-screen="rules">
+        <section class="card">
+          <div class="card-title"><span class="title-emoji">⚖</span><h2>Ration Rules & Constraints</h2></div>
+          <p class="help">Set exact mature concentrate quantities, fixed lactation/grower ratios, and green-feed limits.</p>
+          <div class="table-wrap">
+            <table id="rulesTable">
+              <thead><tr><th>Class</th><th>Rule</th><th class="num">Value</th></tr></thead>
+              <tbody>
+                <tr><td>Maintenance mature doe</td><td>Exact concentrate, g as-fed/day</td><td><input id="maintConcG" class="small-input" type="number" value="250" step="10"></td></tr>
+                <tr><td>Breeding mature doe</td><td>Exact concentrate, g as-fed/day</td><td><input id="breedConcG" class="small-input" type="number" value="350" step="10"></td></tr>
+                <tr><td>Early + late gestation</td><td>Exact concentrate, g as-fed/day</td><td><input id="gestConcG" class="small-input" type="number" value="600" step="10"></td></tr>
+                <tr><td>Early lactation</td><td>Concentrate share of DM, %</td><td><input id="lactConcRatio" class="small-input" type="number" value="60" min="1" max="99" step="1"></td></tr>
+                <tr><td>Growing males</td><td>Concentrate share of DM, %</td><td><input id="growerConcRatio" class="small-input" type="number" value="80" min="1" max="99" step="1"></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <section class="screen" data-screen="headcounts">
+        <section class="card mobile-collapsible" id="headCountsCard">
+          <div class="collapsible-head">
+            <div>
+              <div class="card-title"><span class="title-emoji">♙</span><h2>Head Counts / Weights</h2></div>
+              <p class="help">Economic weights for average cost and ingredient tonnage.</p>
+            </div>
+            <button type="button" class="collapse-toggle" aria-controls="headCountsBody" aria-expanded="true">Hide</button>
+          </div>
+          <p class="mobile-collapsed-hint">Collapsed on mobile to save space. Tap Show to change class head counts.</p>
+          <div class="collapsible-body" id="headCountsBody">
+            <div class="table-wrap">
+              <table id="weightsTable">
+                <thead><tr><th>Class</th><th class="num">Head count / weight</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="screen" data-screen="allowedfeeds">
+        <section class="card">
+          <div class="card-title"><span class="title-emoji">☘</span><h2>Allowed Feeds in Mix</h2></div>
+          <p class="help">Choose exactly which feeds can be used in optimization without deleting their nutrition data.</p>
+          <div id="mixPicker" class="mix-picker"></div>
+        </section>
+      </section>
+
+      <section class="screen" data-screen="feasibility">
+        <section class="card diagnostic-panel">
+          <div class="card-title"><span class="title-emoji">☑</span><h2>Feasibility Diagnosis</h2></div>
+          <p class="help">Pass/fail summaries and theoretical blockers update after every optimization. Blockers now state whether the issue is protein, energy, or both.</p>
+          <div id="diagnostics"></div>
+        </section>
+      </section>
+
+      <section class="screen" data-screen="ranked">
+        <section class="card results-card" id="resultsCard">
+          <div class="card-head">
+            <div>
+              <div class="card-title"><span class="title-emoji">▤</span><h2>Ranked Production Systems</h2><span class="badge good">Live scenario</span></div>
+              <p class="help">Choose a ranking view: cheapest overall, cheapest concentrate spend, cheapest roughage spend, or lock/edit exact 5% formulas and evaluate them.</p>
+            </div>
+          </div>
+          <div class="ranking-controls">
+            <div class="control"><label>Ranking view</label><select id="rankingViewMode"><option value="cheapestOverall">Cheapest overall — top systems</option><option value="cheapestConcentrate">Cheapest concentrate spend</option><option value="cheapestRoughage">Cheapest roughage spend</option><option value="lockRoughage">Lock roughage → optimize concentrate</option><option value="lockConcentrate">Lock concentrate → optimize roughage</option><option value="lockBoth">Lock both → evaluate formula</option><option value="infeasible">Closest infeasible systems</option></select></div>
+            <div class="ranking-filter-panel">
+              <div class="ranking-filter-head">
+                <label>Smart feed filters</label>
+                <span class="tiny">Generated from active + allowed feeds</span>
+              </div>
+              <div class="ranking-filter-subhead">Concentrates</div>
+              <div id="rankingConcentrateFilters" class="ranking-feed-filters"><span class="tiny">Run optimization to load concentrate filters.</span></div>
+              <div class="ranking-filter-subhead">Roughages / green feeds</div>
+              <div id="rankingRoughageFilters" class="ranking-feed-filters"><span class="tiny">Run optimization to load roughage filters.</span></div>
+            </div>
+            <label class="ranking-check"><input id="rankShowInfeasible" type="checkbox" checked> Show infeasible</label>
+            <div class="control small-control"><label>Rows</label><input id="rankMaxRows" type="number" min="5" max="500" step="5" value="50"></div>
+          </div>
+          <div class="combo-builder-grid" id="comboBuilderGrid">
+            <div class="combo-builder-card" id="concentrateBuilderCard">
+              <div class="ranking-filter-head"><label>Concentrate combo builder</label><span class="tiny">5% steps · total must be 100%</span></div>
+              <div id="concentrateComboBuilder" class="combo-builder"></div>
+              <div class="combo-total" id="concentrateComboTotal">Total: —</div>
+            </div>
+            <div class="combo-builder-card" id="roughageBuilderCard">
+              <div class="ranking-filter-head"><label>Roughage combo builder</label><span class="tiny">5% steps · total must be 100%</span></div>
+              <div id="roughageComboBuilder" class="combo-builder"></div>
+              <div class="combo-total" id="roughageComboTotal">Total: —</div>
+            </div>
+          </div>
+          <div class="section-note" id="rankingModeNote">All ranking and builder formulas use locked 5% composition steps. Cheapest concentrate/roughage views still only show full systems that satisfy all constraints.</div>
+          <div class="results-layout">
+            <section class="card" style="box-shadow:none;background:transparent;border:0;padding:0 0 0 18px">
+              <div class="table-wrap">
+                <table id="rankTable">
+                  <thead><tr><th>Rank</th><th>Option</th><th>Mode</th><th>Roughage system</th><th>Concentrate formula</th><th class="num">Conc ₹/head</th><th class="num">Rough ₹/head</th><th class="num">Total ₹/head</th><th class="num">Worst strict DMI</th><th class="num">Worst relaxed DMI</th><th>Status</th><th>Pass / fail summary</th><th>Remarks</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </section>
+            <section class="card snapshot-card" style="margin:0 18px 18px 0">
+              <div class="card-title"><span class="title-emoji">★</span><h2>Best System Snapshot</h2></div>
+              <p class="help">Formula, nutrient safety, DMI pressure, and green-feed capacity for the current best system.</p>
+              <div id="bestSnapshot" class="snapshot-empty">Run optimization to see the best formula snapshot.</div>
+              <details class="details-table">
+                <summary>Class-level ration details</summary>
+                <div class="table-wrap">
+                  <table id="detailTable">
+                    <thead><tr><th>Class</th><th class="num">Req CP g</th><th class="num">Sup CP g</th><th class="num">Req ME</th><th class="num">Sup ME</th><th class="num">NRC DMI</th><th class="num">Allowed DMI</th><th class="num">Diet DM</th><th>DMI use</th><th class="num">Conc kg AF</th><th class="num">Rough kg AF</th><th class="num">Green kg AF</th><th class="num">Cost</th><th>Status</th></tr></thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+              </details>
+            </section>
+          </div>
+        </section>
+      </section>
+
+      <section class="screen" data-screen="reports">
+        <div class="report-grid" id="reports">
+          <section class="card">
+            <div class="card-title"><span class="title-emoji">🌾</span><h2>Crop Focus & Ingredient Usage</h2></div>
+            <div id="cropFocus"></div>
+            <div class="table-wrap">
+              <table id="usageTable">
+                <thead><tr><th>Ingredient</th><th>Class</th><th class="num">kg AF/day</th><th class="num">tonnes/year</th><th class="num">INR/day</th><th class="num">Cost share</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-title"><span class="title-emoji">◈</span><h2>Crop Robustness Sensitivity</h2></div>
+            <p class="help">Sole-roughage systems are re-tested with selected price increase and ME reduction.</p>
+            <div class="table-wrap">
+              <table id="sensitivityTable">
+                <thead><tr><th>Roughage</th><th>Current status</th><th class="num">Current INR/head</th><th>Price +%</th><th class="num">Price INR/head</th><th>ME -%</th><th class="num">ME INR/head</th><th>Signal</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="benchmark">
+        <section class="card">
+          <div class="card-title"><span class="title-emoji">∑</span><h2>HiGHS LP Benchmark</h2></div>
+          <p class="help">Class-specific LP lower bound for diagnostic comparison against the universal production formula.</p>
+          <div id="highsBox"></div>
+        </section>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<script src="vendor/highs/highs.js"></script>
+<script>
+const DATA = {"mature":{"maintenance":{"type":"Nondairy","stage":"Maintenance","phase":null,"kidClass":null,"bw":50,"milk":null,"adg":null,"dmi":0.99,"me":1.9,"cp20":71,"energyConc":1.91,"ca":1.9,"p":1.5},"breeding":{"type":"Nondairy","stage":"Breeding","phase":null,"kidClass":null,"bw":50,"milk":null,"adg":null,"dmi":1.09,"me":2.09,"cp20":79,"energyConc":1.91,"ca":2,"p":1.6},"earlyGestationTwins":{"type":"Nondairy","stage":"Gestation","phase":"Early","kidClass":"Twin kids","bw":50,"milk":null,"adg":31,"dmi":1.25,"me":2.4,"cp20":124,"energyConc":1.91,"ca":5.7,"p":3.2},"lateGestationTwins":{"type":"Nondairy","stage":"Gestation","phase":"Late","kidClass":"Twin kids","bw":50,"milk":null,"adg":125,"dmi":1.34,"me":3.21,"cp20":183,"energyConc":2.39,"ca":5.9,"p":3.3}},"lactationRows":[{"type":"Nondairy","stage":"Lactation","phase":"Early","kidClass":"Single kid","bw":50,"milk":0.9,"adg":-25,"dmi":1.36,"me":2.6,"cp20":153,"energyConc":1.91,"ca":5.5,"p":3.5},{"type":"Nondairy","stage":"Lactation","phase":"Early","kidClass":"Twin kids","bw":50,"milk":1.51,"adg":-50,"dmi":1.54,"me":2.94,"cp20":202,"energyConc":1.91,"ca":8.9,"p":5.3},{"type":"Nondairy","stage":"Lactation","phase":"Early","kidClass":"Three or more kids","bw":50,"milk":1.96,"adg":-75,"dmi":1.61,"me":3.08,"cp20":233,"energyConc":1.91,"ca":12.1,"p":6.9}],"growerRows":[{"type":"Dairy","bw":15,"adg":0,"dmi":0.47,"me":1.14,"cp20":35,"energyConc":2.39,"ca":1.2,"p":0.8},{"type":"Dairy","bw":15,"adg":25,"dmi":0.53,"me":1.27,"cp20":46,"energyConc":2.39,"ca":1.8,"p":1.1},{"type":"Dairy","bw":15,"adg":100,"dmi":0.54,"me":1.69,"cp20":78,"energyConc":2.87,"ca":3.7,"p":1.8},{"type":"Dairy","bw":15,"adg":150,"dmi":0.62,"me":1.96,"cp20":100,"energyConc":2.87,"ca":5,"p":2.4},{"type":"Dairy","bw":15,"adg":200,"dmi":0.7,"me":2.24,"cp20":121,"energyConc":2.87,"ca":6.4,"p":2.9},{"type":"Dairy","bw":20,"adg":0,"dmi":0.79,"me":1.41,"cp20":43,"energyConc":1.91,"ca":1.6,"p":1.2},{"type":"Dairy","bw":20,"adg":25,"dmi":0.64,"me":1.55,"cp20":54,"energyConc":2.39,"ca":2,"p":1.2},{"type":"Dairy","bw":20,"adg":100,"dmi":0.63,"me":1.96,"cp20":86,"energyConc":2.87,"ca":3.8,"p":1.9},{"type":"Dairy","bw":20,"adg":150,"dmi":0.71,"me":2.24,"cp20":108,"energyConc":2.87,"ca":5.2,"p":2.5},{"type":"Dairy","bw":20,"adg":200,"dmi":0.79,"me":2.51,"cp20":130,"energyConc":2.87,"ca":6.5,"p":3},{"type":"Dairy","bw":20,"adg":250,"dmi":0.87,"me":2.79,"cp20":151,"energyConc":2.87,"ca":7.8,"p":3.6},{"type":"Dairy","bw":25,"adg":0,"dmi":0.93,"me":1.67,"cp20":51,"energyConc":1.91,"ca":1.8,"p":1.4},{"type":"Dairy","bw":25,"adg":25,"dmi":0.74,"me":1.8,"cp20":62,"energyConc":2.39,"ca":2.1,"p":1.4},{"type":"Dairy","bw":25,"adg":100,"dmi":0.92,"me":2.22,"cp20":94,"energyConc":2.39,"ca":4.2,"p":2.3},{"type":"Dairy","bw":25,"adg":150,"dmi":0.8,"me":2.49,"cp20":116,"energyConc":2.87,"ca":5.3,"p":2.6},{"type":"Dairy","bw":25,"adg":200,"dmi":0.88,"me":2.77,"cp20":137,"energyConc":2.87,"ca":6.6,"p":3.2},{"type":"Dairy","bw":25,"adg":250,"dmi":0.96,"me":3.05,"cp20":159,"energyConc":2.87,"ca":7.9,"p":3.7},{"type":"Dairy","bw":30,"adg":0,"dmi":1.07,"me":1.91,"cp20":59,"energyConc":1.91,"ca":2,"p":1.6},{"type":"Dairy","bw":30,"adg":25,"dmi":1.15,"me":2.05,"cp20":69,"energyConc":1.91,"ca":2.7,"p":1.9},{"type":"Dairy","bw":30,"adg":100,"dmi":1.02,"me":2.46,"cp20":102,"energyConc":2.39,"ca":4.4,"p":2.4},{"type":"Dairy","bw":30,"adg":150,"dmi":1.13,"me":2.74,"cp20":123,"energyConc":2.39,"ca":5.7,"p":3},{"type":"Dairy","bw":30,"adg":200,"dmi":0.96,"me":3.01,"cp20":145,"energyConc":2.87,"ca":6.7,"p":3.3},{"type":"Dairy","bw":30,"adg":250,"dmi":1.04,"me":3.29,"cp20":166,"energyConc":2.87,"ca":8.1,"p":3.8},{"type":"Dairy","bw":30,"adg":300,"dmi":1.12,"me":3.57,"cp20":188,"energyConc":2.87,"ca":9.4,"p":4.4},{"type":"Dairy","bw":35,"adg":0,"dmi":1.2,"me":2.14,"cp20":66,"energyConc":1.91,"ca":2.2,"p":1.7},{"type":"Dairy","bw":35,"adg":25,"dmi":1.28,"me":2.28,"cp20":77,"energyConc":1.91,"ca":2.9,"p":2.1},{"type":"Dairy","bw":35,"adg":100,"dmi":1.12,"me":2.7,"cp20":109,"energyConc":2.39,"ca":4.5,"p":2.6},{"type":"Dairy","bw":35,"adg":150,"dmi":1.23,"me":2.97,"cp20":130,"energyConc":2.39,"ca":5.9,"p":3.2},{"type":"Dairy","bw":35,"adg":200,"dmi":1.35,"me":3.25,"cp20":152,"energyConc":2.39,"ca":7.3,"p":3.8},{"type":"Dairy","bw":35,"adg":250,"dmi":1.12,"me":3.52,"cp20":174,"energyConc":2.87,"ca":8.2,"p":4},{"type":"Dairy","bw":35,"adg":300,"dmi":1.2,"me":3.8,"cp20":195,"energyConc":2.87,"ca":9.5,"p":4.5},{"type":"Dairy","bw":40,"adg":0,"dmi":1.32,"me":2.37,"cp20":73,"energyConc":1.91,"ca":2.3,"p":1.9},{"type":"Dairy","bw":40,"adg":25,"dmi":1.41,"me":2.51,"cp20":83,"energyConc":1.91,"ca":3.1,"p":2.3},{"type":"Dairy","bw":40,"adg":100,"dmi":1.21,"me":2.92,"cp20":116,"energyConc":2.39,"ca":4.6,"p":2.7},{"type":"Dairy","bw":40,"adg":150,"dmi":1.32,"me":3.2,"cp20":137,"energyConc":2.39,"ca":6,"p":3.3},{"type":"Dairy","bw":40,"adg":200,"dmi":1.44,"me":3.47,"cp20":159,"energyConc":2.39,"ca":7.4,"p":3.9},{"type":"Dairy","bw":40,"adg":250,"dmi":1.56,"me":3.75,"cp20":181,"energyConc":2.39,"ca":8.8,"p":4.5},{"type":"Dairy","bw":40,"adg":300,"dmi":1.28,"me":4.03,"cp20":202,"energyConc":2.87,"ca":9.6,"p":4.6},{"type":"Boer","bw":15,"adg":0,"dmi":0.54,"me":0.96,"cp20":35,"energyConc":1.91,"ca":1.2,"p":0.9},{"type":"Boer","bw":15,"adg":25,"dmi":0.45,"me":1.1,"cp20":50,"energyConc":2.39,"ca":1.7,"p":1},{"type":"Boer","bw":15,"adg":100,"dmi":0.48,"me":1.51,"cp20":95,"energyConc":2.87,"ca":3.6,"p":1.7},{"type":"Boer","bw":15,"adg":150,"dmi":0.56,"me":1.79,"cp20":125,"energyConc":2.87,"ca":5,"p":2.3},{"type":"Boer","bw":15,"adg":200,"dmi":0.64,"me":2.06,"cp20":155,"energyConc":2.87,"ca":6.3,"p":2.8},{"type":"Boer","bw":20,"adg":0,"dmi":0.67,"me":1.19,"cp20":43,"energyConc":1.91,"ca":1.4,"p":1},{"type":"Boer","bw":20,"adg":25,"dmi":0.75,"me":1.33,"cp20":58,"energyConc":1.91,"ca":2.2,"p":1.4},{"type":"Boer","bw":20,"adg":100,"dmi":0.72,"me":1.74,"cp20":103,"energyConc":2.39,"ca":4,"p":2},{"type":"Boer","bw":20,"adg":150,"dmi":0.64,"me":2.02,"cp20":133,"energyConc":2.87,"ca":5.1,"p":2.4},{"type":"Boer","bw":20,"adg":200,"dmi":0.72,"me":2.3,"cp20":163,"energyConc":2.87,"ca":6.4,"p":2.9},{"type":"Boer","bw":20,"adg":250,"dmi":0.8,"me":2.57,"cp20":194,"energyConc":2.87,"ca":7.7,"p":3.5},{"type":"Boer","bw":25,"adg":0,"dmi":0.79,"me":1.41,"cp20":51,"energyConc":1.91,"ca":1.6,"p":1.2},{"type":"Boer","bw":25,"adg":25,"dmi":0.87,"me":1.55,"cp20":66,"energyConc":1.91,"ca":2.3,"p":1.5},{"type":"Boer","bw":25,"adg":100,"dmi":0.81,"me":1.96,"cp20":111,"energyConc":2.39,"ca":4.1,"p":2.1},{"type":"Boer","bw":25,"adg":150,"dmi":0.93,"me":2.24,"cp20":141,"energyConc":2.39,"ca":5.5,"p":2.8},{"type":"Boer","bw":25,"adg":200,"dmi":0.79,"me":2.51,"cp20":171,"energyConc":2.87,"ca":6.5,"p":3},{"type":"Boer","bw":25,"adg":250,"dmi":0.87,"me":2.79,"cp20":201,"energyConc":2.87,"ca":7.8,"p":3.6},{"type":"Boer","bw":30,"adg":0,"dmi":0.9,"me":1.62,"cp20":59,"energyConc":1.91,"ca":1.8,"p":1.3},{"type":"Boer","bw":30,"adg":25,"dmi":0.98,"me":1.75,"cp20":74,"energyConc":1.91,"ca":2.5,"p":1.7},{"type":"Boer","bw":30,"adg":100,"dmi":0.9,"me":2.17,"cp20":119,"energyConc":2.39,"ca":4.2,"p":2.3},{"type":"Boer","bw":30,"adg":150,"dmi":1.01,"me":2.44,"cp20":149,"energyConc":2.39,"ca":5.6,"p":2.9},{"type":"Boer","bw":30,"adg":200,"dmi":1.13,"me":2.72,"cp20":179,"energyConc":2.39,"ca":7,"p":3.5},{"type":"Boer","bw":30,"adg":250,"dmi":0.94,"me":3,"cp20":209,"energyConc":2.87,"ca":7.9,"p":3.7},{"type":"Boer","bw":30,"adg":300,"dmi":1.02,"me":3.27,"cp20":239,"energyConc":2.87,"ca":9.3,"p":4.3},{"type":"Boer","bw":35,"adg":0,"dmi":1.01,"me":1.81,"cp20":66,"energyConc":1.91,"ca":1.9,"p":1.5},{"type":"Boer","bw":35,"adg":25,"dmi":1.09,"me":1.95,"cp20":81,"energyConc":1.91,"ca":2.6,"p":1.8},{"type":"Boer","bw":35,"adg":100,"dmi":1.34,"me":2.37,"cp20":126,"energyConc":1.91,"ca":4.8,"p":2.9},{"type":"Boer","bw":35,"adg":150,"dmi":1.09,"me":2.64,"cp20":156,"energyConc":2.39,"ca":5.7,"p":3},{"type":"Boer","bw":35,"adg":200,"dmi":1.21,"me":2.92,"cp20":186,"energyConc":2.39,"ca":7.1,"p":3.6},{"type":"Boer","bw":35,"adg":250,"dmi":1.33,"me":3.19,"cp20":216,"energyConc":2.39,"ca":8.5,"p":4.2},{"type":"Boer","bw":35,"adg":300,"dmi":1.09,"me":3.47,"cp20":246,"energyConc":2.87,"ca":9.3,"p":4.4},{"type":"Boer","bw":40,"adg":0,"dmi":1.12,"me":2,"cp20":73,"energyConc":1.91,"ca":2.1,"p":1.6},{"type":"Boer","bw":40,"adg":25,"dmi":1.2,"me":2.14,"cp20":88,"energyConc":1.91,"ca":2.8,"p":2},{"type":"Boer","bw":40,"adg":100,"dmi":1.45,"me":2.56,"cp20":133,"energyConc":1.91,"ca":5,"p":3},{"type":"Boer","bw":40,"adg":150,"dmi":1.17,"me":2.83,"cp20":163,"energyConc":2.39,"ca":5.8,"p":3.1},{"type":"Boer","bw":40,"adg":200,"dmi":1.29,"me":3.11,"cp20":193,"energyConc":2.39,"ca":7.2,"p":3.7},{"type":"Boer","bw":40,"adg":250,"dmi":1.41,"me":3.38,"cp20":223,"energyConc":2.39,"ca":8.6,"p":4.3},{"type":"Boer","bw":40,"adg":300,"dmi":1.52,"me":3.66,"cp20":253,"energyConc":2.39,"ca":9.9,"p":5},{"type":"Indigenous Local","bw":15,"adg":0,"dmi":0.54,"me":0.96,"cp20":35,"energyConc":1.91,"ca":1.2,"p":0.9},{"type":"Indigenous Local","bw":15,"adg":25,"dmi":0.45,"me":1.08,"cp20":46,"energyConc":2.39,"ca":1.7,"p":1},{"type":"Indigenous Local","bw":15,"adg":100,"dmi":0.59,"me":1.43,"cp20":78,"energyConc":2.39,"ca":3.8,"p":1.9},{"type":"Indigenous Local","bw":15,"adg":150,"dmi":0.53,"me":1.67,"cp20":100,"energyConc":2.87,"ca":4.9,"p":2.2},{"type":"Indigenous Local","bw":15,"adg":200,"dmi":0.6,"me":1.91,"cp20":121,"energyConc":2.87,"ca":6.2,"p":2.8},{"type":"Indigenous Local","bw":20,"adg":0,"dmi":0.67,"me":1.19,"cp20":43,"energyConc":1.91,"ca":1.4,"p":1},{"type":"Indigenous Local","bw":20,"adg":25,"dmi":0.74,"me":1.31,"cp20":54,"energyConc":1.91,"ca":2.1,"p":1.4},{"type":"Indigenous Local","bw":20,"adg":100,"dmi":0.69,"me":1.66,"cp20":86,"energyConc":2.39,"ca":3.9,"p":2},{"type":"Indigenous Local","bw":20,"adg":150,"dmi":0.79,"me":1.9,"cp20":108,"energyConc":2.39,"ca":5.3,"p":2.6},{"type":"Indigenous Local","bw":20,"adg":200,"dmi":0.68,"me":2.14,"cp20":130,"energyConc":2.87,"ca":6.3,"p":2.9},{"type":"Indigenous Local","bw":20,"adg":250,"dmi":0.74,"me":2.37,"cp20":151,"energyConc":2.87,"ca":7.6,"p":3.4},{"type":"Indigenous Local","bw":25,"adg":0,"dmi":0.79,"me":1.41,"cp20":51,"energyConc":1.91,"ca":1.6,"p":1.2},{"type":"Indigenous Local","bw":25,"adg":25,"dmi":0.86,"me":1.53,"cp20":62,"energyConc":1.91,"ca":2.3,"p":1.5},{"type":"Indigenous Local","bw":25,"adg":100,"dmi":0.78,"me":1.88,"cp20":94,"energyConc":2.39,"ca":4,"p":2.1},{"type":"Indigenous Local","bw":25,"adg":150,"dmi":0.88,"me":2.12,"cp20":116,"energyConc":2.39,"ca":5.4,"p":2.7},{"type":"Indigenous Local","bw":25,"adg":200,"dmi":0.98,"me":2.35,"cp20":137,"energyConc":2.39,"ca":6.7,"p":3.3},{"type":"Indigenous Local","bw":25,"adg":250,"dmi":0.82,"me":2.59,"cp20":159,"energyConc":2.87,"ca":7.7,"p":3.5},{"type":"Indigenous Local","bw":30,"adg":0,"dmi":0.9,"me":1.62,"cp20":59,"energyConc":1.91,"ca":1.8,"p":1.3},{"type":"Indigenous Local","bw":30,"adg":25,"dmi":0.97,"me":1.73,"cp20":69,"energyConc":1.91,"ca":2.5,"p":1.7},{"type":"Indigenous Local","bw":30,"adg":100,"dmi":1.19,"me":2.09,"cp20":102,"energyConc":1.91,"ca":4.6,"p":2.7},{"type":"Indigenous Local","bw":30,"adg":150,"dmi":0.96,"me":2.32,"cp20":123,"energyConc":2.39,"ca":5.5,"p":2.8},{"type":"Indigenous Local","bw":30,"adg":200,"dmi":1.06,"me":2.56,"cp20":145,"energyConc":2.39,"ca":6.9,"p":3.4},{"type":"Indigenous Local","bw":30,"adg":250,"dmi":1.16,"me":2.8,"cp20":166,"energyConc":2.39,"ca":8.2,"p":4},{"type":"Indigenous Local","bw":30,"adg":300,"dmi":0.96,"me":3.03,"cp20":188,"energyConc":2.87,"ca":9.2,"p":4.2},{"type":"Indigenous Local","bw":35,"adg":0,"dmi":1.01,"me":1.81,"cp20":66,"energyConc":1.91,"ca":1.9,"p":1.5},{"type":"Indigenous Local","bw":35,"adg":25,"dmi":1.08,"me":1.93,"cp20":77,"energyConc":1.91,"ca":2.6,"p":1.8},{"type":"Indigenous Local","bw":35,"adg":100,"dmi":1.3,"me":2.29,"cp20":109,"energyConc":1.91,"ca":4.7,"p":2.8},{"type":"Indigenous Local","bw":35,"adg":150,"dmi":1.05,"me":2.52,"cp20":130,"energyConc":2.39,"ca":5.6,"p":2.9},{"type":"Indigenous Local","bw":35,"adg":200,"dmi":1.14,"me":2.76,"cp20":152,"energyConc":2.39,"ca":7,"p":3.5},{"type":"Indigenous Local","bw":35,"adg":250,"dmi":1.24,"me":3,"cp20":174,"energyConc":2.39,"ca":8.3,"p":4.1},{"type":"Indigenous Local","bw":35,"adg":300,"dmi":1.34,"me":3.23,"cp20":195,"energyConc":2.39,"ca":9.7,"p":4.7},{"type":"Indigenous Local","bw":40,"adg":0,"dmi":1.12,"me":2,"cp20":73,"energyConc":1.91,"ca":2.1,"p":1.6},{"type":"Indigenous Local","bw":40,"adg":25,"dmi":1.19,"me":2.12,"cp20":83,"energyConc":1.91,"ca":2.8,"p":2},{"type":"Indigenous Local","bw":40,"adg":100,"dmi":1.4,"me":2.48,"cp20":116,"energyConc":1.91,"ca":4.9,"p":2.9},{"type":"Indigenous Local","bw":40,"adg":150,"dmi":1.55,"me":2.71,"cp20":137,"energyConc":1.91,"ca":6.3,"p":3.6},{"type":"Indigenous Local","bw":40,"adg":200,"dmi":1.22,"me":2.95,"cp20":159,"energyConc":2.39,"ca":7.1,"p":3.6},{"type":"Indigenous Local","bw":40,"adg":250,"dmi":1.32,"me":3.19,"cp20":181,"energyConc":2.39,"ca":8.4,"p":4.2},{"type":"Indigenous Local","bw":40,"adg":300,"dmi":1.42,"me":3.42,"cp20":202,"energyConc":2.39,"ca":9.8,"p":4.8}],"defaultIngredients":[{"id":"maize","name":"Maize","category":"concentrate","dm":90,"cp":9,"me":3200,"price":23,"active":true,"min":0,"max":100,"note":"README CP/ME; DM overridden to 90% per current assumption"},{"id":"soya_doc","name":"Soya DOC","category":"concentrate","dm":90,"cp":47,"me":3300,"price":68,"active":true,"min":0,"max":100,"note":"README CP/ME; DM overridden to 90% per current assumption"},{"id":"gn_doc","name":"GN DOC","category":"concentrate","dm":90,"cp":48,"me":2900,"price":52,"active":true,"min":0,"max":100,"note":"User override: 48% CP, 2900 kcal ME/kg DM"},{"id":"masoor_bhusa","name":"Masoor Bhusa","category":"roughage","dm":90,"cp":5.5,"me":1220,"price":17,"active":true,"min":0,"max":100,"note":"README CP/ME; DM overridden to 90% per current assumption"},{"id":"groundnut_hay","name":"Groundnut Hay","category":"roughage","dm":90,"cp":12,"me":1900,"price":20,"active":true,"min":0,"max":100,"note":"User-supplied CP/ME on DM basis"},{"id":"hedge_lucerne","name":"Hedge Lucerne","category":"roughage","dm":90,"cp":18,"me":1500,"price":13,"active":true,"min":0,"max":100,"note":"User-supplied CP/ME on DM basis"},{"id":"alfalfa","name":"Alfalfa","category":"roughage","dm":90,"cp":18,"me":1900,"price":15,"active":true,"min":0,"max":100,"note":"User-supplied CP/ME on DM basis"},{"id":"maize_silage","name":"Maize Silage","category":"roughage","isGreen":true,"dm":25,"cp":8,"me":2200,"price":6,"active":true,"min":0,"max":100,"note":"Green feed: 25% DM, 8% CP DM, 2200 kcal ME/kg DM, ₹6/kg as-fed; subject to green-feed kg/day cap"}],"defaults":{"roughageMode":"mixAllowed","growerType":"Indigenous Local","growerMode":"strict","milkTarget":1.5,"lactationMode":"twinRow","concStep":5,"roughStep":5,"growerRelaxPct":10,"greenMaxKg":2.5,"sensitivityPct":15,"rules":{"maintConcG":250,"breedConcG":350,"gestConcG":600,"lactConcRatio":60,"growerConcRatio":80},"weights":{"maintenance":1,"breeding":1,"earlyGestation":1,"lateGestation":1,"lactation":1,"grower15":1,"grower20":1,"grower25":1,"grower30":1,"grower35":1,"grower40":1}}};
+const $ = id => document.getElementById(id);
+const fmt = (x,d=2)=>Number.isFinite(+x)?(+x).toFixed(d):'—';
+const pct = (x,d=0)=>Number.isFinite(+x)?((+x)*100).toFixed(d)+'%':'—';
+const money = x => '₹'+fmt(x,2);
+let lastResult=null;
+let highsPromise=null;
+function badge(status){
+  if(status==='strict') return '<span class="badge good">Strict pass</span>';
+  if(status==='relaxed') return '<span class="badge warn">Relaxed pass</span>';
+  if(status==='skipped') return '<span class="badge neutral">Weight zero</span>';
+  if(status==='benchmark') return '<span class="badge info">LP benchmark</span>';
+  return '<span class="badge bad">Fail</span>';
+}
+function clamp(v,lo,hi){return Math.min(hi,Math.max(lo,v));}
+function applyResponsiveTableLabels(root=document){
+  root.querySelectorAll('table').forEach(table=>{
+    table.classList.add('responsive-table');
+    const headers=[...table.querySelectorAll('thead th')].map(th=>th.textContent.trim());
+    table.querySelectorAll('tbody tr').forEach(tr=>[...tr.children].forEach((td,i)=>td.setAttribute('data-label',headers[i]||'')));
+  });
+}
+function feedIcon(id){
+  return {maize:'🌽',soya_doc:'🫘',gn_doc:'🟡',masoor_bhusa:'🟤',groundnut_hay:'🌾',hedge_lucerne:'🌿',alfalfa:'☘️',maize_silage:'🌽'}[id]||'🌱';
+}
+function categoryPill(it){
+  const cls=it.isGreen?'category-green':(it.category==='concentrate'?'category-concentrate':'category-roughage');
+  const text=it.isGreen?'Green feed':(it.category==='concentrate'?'Concentrate':'Roughage');
+  return `<span class="category-pill ${cls}">${text}</span>`;
+}
+function renderMixPicker(items){
+  const box=$('mixPicker'); if(!box) return;
+  const group=(title,items,desc)=>`<div class="mix-group"><h3>${title}</h3><p class="tiny">${desc}</p><div class="mix-grid">${items.map(it=>`<label class="feed-toggle"><input type="checkbox" class="mix-allowed" data-id="${it.id}" checked><span>${feedIcon(it.id)} ${it.name}<small>${it.category}${it.isGreen?' · green':''}</small></span></label>`).join('')}</div></div>`;
+  box.innerHTML=group('Concentrates',items.filter(x=>x.category==='concentrate'),'Allowed in the common concentrate formula.')+group('Roughages / green feeds',items.filter(x=>x.category==='roughage'),'Allowed as sole roughage or mixed roughage candidates.');
+}
+function ingredientAllowed(id){const el=document.querySelector(`.mix-allowed[data-id="${id}"]`); return el?el.checked:true;}
+function setDefaults(){
+  const d=DATA.defaults;
+  $('roughageMode').value=d.roughageMode; $('growerType').value=d.growerType; $('growerMode').value=d.growerMode;
+  $('milkTarget').value=d.milkTarget; $('lactationMode').value=d.lactationMode; $('concStep').value=d.concStep; $('roughStep').value=d.roughStep;
+  $('growerRelaxPct').value=d.growerRelaxPct; $('greenMaxKg').value=d.greenMaxKg ?? 2.5; $('sensitivityPct').value=d.sensitivityPct;
+  for(const [k,v] of Object.entries(d.rules)) $(k).value=v;
+  renderMixPicker(DATA.defaultIngredients); renderIngredientTable(DATA.defaultIngredients); renderWeightsTable(d.weights); applyResponsiveTableLabels();
+}
+function renderIngredientTable(items){
+  const tbody=$('ingredientTable').querySelector('tbody'); tbody.innerHTML='';
+  for(const it of items){
+    const tr=document.createElement('tr'); tr.dataset.id=it.id;
+    tr.innerHTML=`<td class="center"><input type="checkbox" class="ing-active" ${it.active?'checked':''}></td><td><div class="ingredient-name"><span class="feed-icon">${feedIcon(it.id)}</span><span>${it.name}</span></div></td><td>${categoryPill(it)}</td><td><input class="ing-dm small-input" type="number" min="1" max="100" step="0.1" value="${it.dm}"></td><td><input class="ing-cp small-input" type="number" min="0" step="0.1" value="${it.cp}"></td><td><input class="ing-me small-input" type="number" min="0" step="10" value="${it.me}"></td><td><input class="ing-price small-input" type="number" min="0" step="0.1" value="${it.price}"></td><td><input class="ing-min small-input" type="number" min="0" max="100" step="1" value="${it.min||0}"></td><td><input class="ing-max small-input" type="number" min="0" max="100" step="1" value="${it.max??100}"></td><td class="tiny">${it.note||''}</td>`;
+    tbody.appendChild(tr);
+  }
+  applyResponsiveTableLabels($('ingredientTable').closest('.card'));
+}
+function renderWeightsTable(weights){
+  const labels=[['maintenance','Mature doe — maintenance'],['breeding','Mature doe — breeding'],['earlyGestation','Mature doe — early gestation'],['lateGestation','Mature doe — late gestation'],['lactation','Mature doe — early lactation'],['grower15','Growing male — 15 kg'],['grower20','Growing male — 20 kg'],['grower25','Growing male — 25 kg'],['grower30','Growing male — 30 kg'],['grower35','Growing male — 35 kg'],['grower40','Growing male — 40 kg']];
+  const tbody=$('weightsTable').querySelector('tbody'); tbody.innerHTML='';
+  for(const [id,label] of labels){const tr=document.createElement('tr'); tr.innerHTML=`<td>${label}</td><td class="num"><input class="class-weight small-input" id="w_${id}" type="number" min="0" step="1" value="${weights[id]??1}"></td>`; tbody.appendChild(tr);}
+  applyResponsiveTableLabels($('weightsTable').closest('.card'));
+}
+function numVal(el,fallback=0){const v=parseFloat(el && el.value); return Number.isFinite(v)?v:fallback;}
+function readIngredients(){
+  const baseById=Object.fromEntries(DATA.defaultIngredients.map(x=>[x.id,x])); const items=[];
+  document.querySelectorAll('#ingredientTable tbody tr').forEach(tr=>{
+    const base=baseById[tr.dataset.id]; if(!base) return;
+    const dmPct=clamp(numVal(tr.querySelector('.ing-dm'),90),1,100);
+    const minRaw=clamp(numVal(tr.querySelector('.ing-min'),0),0,100);
+    const maxRaw=clamp(numVal(tr.querySelector('.ing-max'),100),0,100);
+    const limitError=minRaw>maxRaw;
+    const masterActive=tr.querySelector('.ing-active').checked; const allowed=ingredientAllowed(base.id);
+    items.push({id:base.id,name:base.name,category:base.category,isGreen:!!base.isGreen,active:masterActive&&allowed,allowed,masterActive,dmPct,dm:dmPct/100,cp:Math.max(0,numVal(tr.querySelector('.ing-cp'),0)),me:Math.max(0,numVal(tr.querySelector('.ing-me'),0)),price:Math.max(0,numVal(tr.querySelector('.ing-price'),0)),min:minRaw/100,max:maxRaw/100,limitError,note:base.note});
+  });
+  return items;
+}
+function readRules(){
+  const relax=clamp(numVal($('growerRelaxPct'),10),0,100);
+  return {maintConcG:Math.max(0,numVal($('maintConcG'),250)),breedConcG:Math.max(0,numVal($('breedConcG'),350)),gestConcG:Math.max(0,numVal($('gestConcG'),600)),lactConcRatio:clamp(numVal($('lactConcRatio'),60),0,100)/100,growerConcRatio:clamp(numVal($('growerConcRatio'),80),0,100)/100,growerRelaxPct:relax,greenMaxKg:clamp(numVal($('greenMaxKg'),2.5),0,100),sensitivityPct:clamp(numVal($('sensitivityPct'),15),0,90)};
+}
+function weightOf(id){const el=$('w_'+id); return el?Math.max(0,+el.value||0):1;}
+function reqFrom(row, extra={}){return {dmi:+row.dmi,me:+row.me,cp:+row.cp20,ca:+row.ca,p:+row.p,source:row,...extra};}
+function interpolateByMilk(rows,milk){
+  const sorted=[...rows].sort((a,b)=>a.milk-b.milk);
+  if(milk<=sorted[0].milk) return {...sorted[0],label:`estimated ${milk} kg/d from NRC early-lactation rows`};
+  for(let i=0;i<sorted.length-1;i++){const a=sorted[i], b=sorted[i+1]; if(milk>=a.milk && milk<=b.milk){const t=(milk-a.milk)/(b.milk-a.milk); return {type:'Nondairy',stage:'Lactation',phase:'Early',kidClass:'Target milk estimate',bw:50,milk,adg:null,dmi:a.dmi+t*(b.dmi-a.dmi),me:a.me+t*(b.me-a.me),cp20:a.cp20+t*(b.cp20-a.cp20),ca:a.ca+t*(b.ca-a.ca),p:a.p+t*(b.p-a.p),label:`estimated ${milk} kg/d from NRC rows`};}}
+  const a=sorted[sorted.length-2], b=sorted[sorted.length-1]; const t=(milk-a.milk)/(b.milk-a.milk); return {type:'Nondairy',stage:'Lactation',phase:'Early',kidClass:'Target milk estimate',bw:50,milk,adg:null,dmi:a.dmi+t*(b.dmi-a.dmi),me:a.me+t*(b.me-a.me),cp20:a.cp20+t*(b.cp20-a.cp20),ca:a.ca+t*(b.ca-a.ca),p:a.p+t*(b.p-a.p),label:`estimated ${milk} kg/d from NRC rows`};
+}
+function selectLactationRow(){const mode=$('lactationMode').value, milk=+$('milkTarget').value, rows=DATA.lactationRows; if(mode==='twinRow') return {...rows.find(r=>r.kidClass==='Twin kids'),label:'NRC nondairy early-lactation twin row, 1.51 kg milk/d'}; if(mode==='closestMilk') return rows.reduce((best,r)=>Math.abs(r.milk-milk)<Math.abs(best.milk-milk)?r:best,rows[0]); return interpolateByMilk(rows,milk);}
+function maxTheoreticalDensities(ingredients, ratio){const concs=ingredients.filter(x=>x.active&&x.category==='concentrate'); const roughs=ingredients.filter(x=>x.active&&x.category==='roughage'); return {me:ratio*Math.max(...concs.map(x=>x.me/1000))+(1-ratio)*Math.max(...roughs.map(x=>x.me/1000)),cp:ratio*Math.max(...concs.map(x=>x.cp*10))+(1-ratio)*Math.max(...roughs.map(x=>x.cp*10))};}
+function selectGrowerRow(type,bw,mode,ingredients,growerRatio,relaxPct){
+  const rows=DATA.growerRows.filter(r=>r.type===type && r.bw===bw && r.adg<=250).sort((a,b)=>b.adg-a.adg); if(!rows.length) return null;
+  if(mode==='strict'){let row=rows.find(r=>r.adg===250)||rows.find(r=>r.adg===200)||rows[0]; return {...row,selectionNote:'strict'};}
+  const dens=maxTheoreticalDensities(ingredients,growerRatio); const relax=1+relaxPct/100;
+  let row=rows.find(r => (r.me/(r.dmi*relax)<=dens.me+1e-9) && (r.cp20/(r.dmi*relax)<=dens.cp+1e-9)); if(!row) row=rows[rows.length-1]; return {...row,selectionNote:'auto-fallback'};
+}
+function buildClasses(ingredients){
+  const rules=readRules(); const growerType=$('growerType').value; const gmode=$('growerMode').value; const lact=selectLactationRow();
+  const classes=[{...reqFrom(DATA.mature.maintenance),id:'maintenance',group:'mature',label:'Mature doe — maintenance',rule:'fixed_conc',concAsFed:rules.maintConcG/1000,ratio:null,weight:weightOf('maintenance')},{...reqFrom(DATA.mature.breeding),id:'breeding',group:'mature',label:'Mature doe — breeding',rule:'fixed_conc',concAsFed:rules.breedConcG/1000,ratio:null,weight:weightOf('breeding')},{...reqFrom(DATA.mature.earlyGestationTwins),id:'earlyGestation',group:'mature',label:'Mature doe — early gestation, twins',rule:'fixed_conc',concAsFed:rules.gestConcG/1000,ratio:null,weight:weightOf('earlyGestation')},{...reqFrom(DATA.mature.lateGestationTwins),id:'lateGestation',group:'mature',label:'Mature doe — late gestation, twins',rule:'fixed_conc',concAsFed:rules.gestConcG/1000,ratio:null,weight:weightOf('lateGestation')},{...reqFrom(lact),id:'lactation',group:'mature',label:`Mature doe — early lactation (${lact.label||lact.kidClass+', '+lact.milk+' kg milk/d'})`,rule:'fixed_ratio',ratio:rules.lactConcRatio,weight:weightOf('lactation')}];
+  for(const bw of [15,20,25,30,35,40]){const row=selectGrowerRow(growerType,bw,gmode,ingredients,rules.growerConcRatio,rules.growerRelaxPct); classes.push({...reqFrom(row),id:'grower'+bw,group:'grower',label:`Growing male — ${bw} kg, ${row.adg} g/d ADG (${growerType})`,rule:'fixed_ratio',ratio:rules.growerConcRatio,weight:weightOf('grower'+bw),selectionNote:row.selectionNote});}
+  return classes;
+}
+function generateFractions(n,stepPct,items){
+  const units=Math.round(100/stepPct); const out=[];
+  function rec(prefix,left,slots){if(slots===1){const f=[...prefix,left/units]; if(!items || f.every((x,i)=>x+1e-9>=items[i].min && x<=items[i].max+1e-9)) out.push(f); return;} for(let i=0;i<=left;i++) rec([...prefix,i/units],left-i,slots-1);} rec([],units,n); return out;
+}
+function mixProps(items,fracs){
+  let cp=0,me=0,cost=0,invDm=0; for(let i=0;i<items.length;i++){const f=fracs[i],it=items[i]; cp+=f*it.cp*10; me+=f*it.me/1000; cost+=f*it.price/it.dm; invDm+=f/it.dm;}
+  const effDm=invDm>0?1/invDm:0; const asFedDenom=fracs.reduce((s,f,i)=>s+f/items[i].dm,0);
+  const formula=items.map((it,i)=>({id:it.id,name:it.name,category:it.category,dmFrac:fracs[i],asFedFrac:asFedDenom>0?(fracs[i]/it.dm)/asFedDenom:0,price:it.price,dm:it.dm,cp:it.cp,me:it.me,isGreen:!!it.isGreen,min:it.min,max:it.max}));
+  return {cp,me,cost,effDm,formula};
+}
+function formulaLabel(formula,basis='dm'){const rows=formula.filter(x=>x.dmFrac>1e-9).map(x=>`<span class="pill"><strong>${x.name}</strong> ${fmt((basis==='asfed'?x.asFedFrac:x.dmFrac)*100, basis==='asfed'?1:0)}%</span>`); return `<div class="formula">${rows.join('')}</div>`;}
+function formulaPlain(formula,basis='dm'){return formula.filter(x=>x.dmFrac>1e-9).map(x=>`${x.name} ${fmt((basis==='asfed'?x.asFedFrac:x.dmFrac)*100,basis==='asfed'?1:0)}%`).join(' + ') || '—';}
+function formatReason(reason){const parts=String(reason||'').split(' | ').filter(Boolean); if(parts.length<=1) return reason||'No allowed formula met the selected constraints.'; return '<ul>'+parts.map(x=>`<li>${x}</li>`).join('')+'</ul>';}
+function shortClassName(label){return String(label||'').replace('Mature doe — ','').replace('Growing male — ','').replace('NRC nondairy early-lactation twin row, ','').replace(/\s*\([^)]*\)/g,'').trim();}
+function classCounts(details,classes){
+  const active=classes.map((cls,i)=>({cls,d:details[i]})).filter(x=>x.cls&&x.d&&x.cls.weight>0&&!x.d.skipped);
+  const by={mature:{total:0,strict:0,relaxed:0,fail:0,pass:[]},grower:{total:0,strict:0,relaxed:0,fail:0,pass:[]},allFail:[]};
+  for(const x of active){const g=x.cls.group==='grower'?'grower':'mature'; by[g].total++; if(x.d.status==='fail'){by[g].fail++; by.allFail.push(x);} else {if(x.d.status==='relaxed') by[g].relaxed++; else by[g].strict++; by[g].pass.push(x);}}
+  return by;
+}
+function passFailSummaryHtml(details,classes,compact=false){
+  if(!details||!details.length||!classes||!classes.length) return '<span class="tiny">No class-level scan available.</span>';
+  const c=classCounts(details,classes);
+  const maturePass=c.mature.strict+c.mature.relaxed, growerPass=c.grower.strict+c.grower.relaxed;
+  const chips=[`<span class="badge ${c.mature.fail?'warn':'good'}">Mature ${maturePass}/${c.mature.total} pass</span>`,`<span class="badge ${c.grower.fail?'warn':'good'}">Growers ${growerPass}/${c.grower.total} pass</span>`];
+  if(c.mature.relaxed) chips.push(`<span class="badge warn">${c.mature.relaxed} mature relaxed</span>`);
+  if(c.grower.relaxed) chips.push(`<span class="badge warn">${c.grower.relaxed} grower relaxed</span>`);
+  if(c.allFail.length) chips.push(`<span class="badge bad">${c.allFail.length} fail</span>`); else chips.push('<span class="badge good">0 fail</span>');
+  let html=`<div class="class-summary">${chips.join('')}</div>`;
+  if(compact) return html;
+  const maturePassNames=c.mature.pass.map(x=>shortClassName(x.cls.label));
+  const growerPassNames=c.grower.pass.map(x=>`${shortClassName(x.cls.label)}${x.d.status==='relaxed'?' (relaxed)':''}`);
+  const failNames=c.allFail.map(x=>`${shortClassName(x.cls.label)} — ${x.d.reason}`);
+  html += '<ul class="status-list">';
+  html += `<li><strong>Mature pass:</strong> ${maturePassNames.length?maturePassNames.join(', '):'none'}</li>`;
+  html += `<li><strong>Grower pass:</strong> ${growerPassNames.length?growerPassNames.join(', '):'none'}</li>`;
+  html += `<li><strong>Failing:</strong> ${failNames.length?failNames.join('; '):'none'}</li>`;
+  html += '</ul>';
+  return html;
+}
+function passFailSummaryPlain(details,classes){
+  if(!details||!details.length||!classes||!classes.length) return 'No class-level scan available';
+  const c=classCounts(details,classes); const maturePass=c.mature.strict+c.mature.relaxed, growerPass=c.grower.strict+c.grower.relaxed;
+  const failNames=c.allFail.map(x=>`${shortClassName(x.cls.label)} - ${x.d.reason}`);
+  return `Mature ${maturePass}/${c.mature.total} pass${c.mature.relaxed?`; ${c.mature.relaxed} mature relaxed`:''}; Growers ${growerPass}/${c.grower.total} pass${c.grower.relaxed?`; ${c.grower.relaxed} grower relaxed`:''}; Failing: ${failNames.length?failNames.join('; '):'none'}`;
+}
+function greenAsFedFromRough(roughDm,rough){return (rough&&rough.formula?rough.formula:[]).filter(f=>f.isGreen).reduce((s,f)=>s+(roughDm*f.dmFrac/(f.dm||1)),0);}
+function dmiAllowed(cls,rules){return cls.dmi*(1+(rules.growerRelaxPct||0)/100);}
+function classStatus(cls,totalDm,rules){if(cls.weight===0) return 'skipped'; if(totalDm<=cls.dmi+1e-9) return 'strict'; if(totalDm<=dmiAllowed(cls,rules)+1e-9) return 'relaxed'; return 'fail';}
+function evaluateClass(cls,conc,rough,rules){
+  if(cls.weight===0) return {feasible:true,skipped:true,status:'skipped',cost:0,totalDm:0,concDm:0,roughDm:0,cpSup:0,meSup:0,concAsFed:0,roughAsFed:0,greenAsFed:0,dmiUse:0,allowedUse:0,reason:'weight zero'};
+  const greenCap=Number.isFinite(+rules.greenMaxKg)?+rules.greenMaxKg:2.5;
+  const makeReason=(status,totalDm,greenAsFed,limiting)=>{
+    if(status!=='fail') return 'OK';
+    const bits=[];
+    if(totalDm>dmiAllowed(cls,rules)+1e-9) bits.push(`needs ${fmt(totalDm,3)} kg DM; strict NRC ${fmt(cls.dmi,3)} kg; relaxed allowed ${fmt(dmiAllowed(cls,rules),3)} kg; exceeds relaxed cap by ${fmt(Math.max(0,totalDm-dmiAllowed(cls,rules)),3)} kg; limiting ${limiting}`);
+    if(greenAsFed>greenCap+1e-9) bits.push(`green feed needed ${fmt(greenAsFed,3)} kg as-fed/day > max green capacity ${fmt(greenCap,3)} kg/day`);
+    return bits.join('; ') || `failed selected constraints; limiting ${limiting}`;
+  };
+  if(cls.rule==='fixed_conc'){
+    const concDm=cls.concAsFed*conc.effDm; const cpFromConc=concDm*conc.cp, meFromConc=concDm*conc.me; const needRoughCp=Math.max(0,(cls.cp-cpFromConc)/rough.cp); const needRoughMe=Math.max(0,(cls.me-meFromConc)/rough.me); const roughDm=Math.max(needRoughCp,needRoughMe); const totalDm=concDm+roughDm; const limiting=needRoughMe>=needRoughCp?'ME':'CP'; const greenAsFed=greenAsFedFromRough(roughDm,rough); const dmiStatus=classStatus(cls,totalDm,rules); const status=(greenAsFed>greenCap+1e-9)?'fail':dmiStatus; return {feasible:status!=='fail',status,cost:concDm*conc.cost+roughDm*rough.cost,concDm,roughDm,totalDm,cpSup:cpFromConc+roughDm*rough.cp,meSup:meFromConc+roughDm*rough.me,concAsFed:cls.concAsFed,roughAsFed:rough.effDm>0?roughDm/rough.effDm:Infinity,greenAsFed,dmiUse:totalDm/cls.dmi,allowedUse:totalDm/dmiAllowed(cls,rules),limiting,reason:makeReason(status,totalDm,greenAsFed,limiting)};
+  }
+  const a=cls.ratio; const dietCp=a*conc.cp+(1-a)*rough.cp; const dietMe=a*conc.me+(1-a)*rough.me; const needByCp=cls.cp/dietCp, needByMe=cls.me/dietMe; const totalDm=Math.max(needByCp,needByMe); const concDm=a*totalDm, roughDm=(1-a)*totalDm; const limiting=needByMe>=needByCp?'ME':'CP'; const greenAsFed=greenAsFedFromRough(roughDm,rough); const dmiStatus=classStatus(cls,totalDm,rules); const status=(greenAsFed>greenCap+1e-9)?'fail':dmiStatus; return {feasible:status!=='fail',status,cost:totalDm*(a*conc.cost+(1-a)*rough.cost),concDm,roughDm,totalDm,cpSup:totalDm*dietCp,meSup:totalDm*dietMe,concAsFed:conc.effDm>0?concDm/conc.effDm:Infinity,roughAsFed:rough.effDm>0?roughDm/rough.effDm:Infinity,greenAsFed,dmiUse:totalDm/cls.dmi,allowedUse:totalDm/dmiAllowed(cls,rules),limiting,reason:makeReason(status,totalDm,greenAsFed,limiting)};
+}
+function candidateStatus(details){if(details.some(d=>d.status==='fail')) return 'fail'; if(details.some(d=>d.status==='relaxed')) return 'relaxed'; return 'strict';}
+
+function formulaShareOf(formula,id){
+  const row=(formula||[]).find(x=>x.id===id);
+  return row?row.dmFrac||0:0;
+}
+function formulaHas(formula,id,minShare=1e-9){
+  return formulaShareOf(formula,id)>minShare;
+}
+function formulaKey(formula){
+  return (formula||[]).filter(x=>x.dmFrac>1e-9).map(x=>`${x.id}:${fmt(x.dmFrac*100,3)}`).join('|') || 'none';
+}
+function resultKey(r){
+  return `${r.roughMode||''}|${r.roughLabel||''}|${formulaKey(r.conc&&r.conc.formula)}|${r.status||'fail'}|${r.avgCost===undefined?'fail':'ok'}`;
+}
+function cloneCandidate(obj){
+  return {...obj};
+}
+function candidateVariantLabel(cand){
+  if(cand.variantLabel) return cand.variantLabel;
+  const hasS=formulaHas(cand.conc&&cand.conc.formula,'soya_doc');
+  const hasG=formulaHas(cand.conc&&cand.conc.formula,'gn_doc');
+  if(hasS&&hasG) return 'Soya + GN';
+  if(hasS) return 'Soya option';
+  if(hasG) return 'GN option';
+  return 'Cheapest';
+}
+function pushTop(list,cand,limit=30){
+  list.push(cand);
+  list.sort((a,b)=>{
+    if(a.avgCost===undefined&&b.avgCost===undefined) return (a.penalty||999999)-(b.penalty||999999);
+    if(a.avgCost===undefined) return 1;
+    if(b.avgCost===undefined) return -1;
+    return a.avgCost-b.avgCost;
+  });
+  if(list.length>limit) list.length=limit;
+}
+function addBestVariant(map,key,label,cand){
+  if(!cand || cand.avgCost===undefined) return;
+  const row={...cand,variantKey:key,variantLabel:label};
+  if(!map[key] || row.avgCost<map[key].avgCost) map[key]=row;
+}
+function uniqueResults(rows){
+  const seen=new Set(), out=[];
+  for(const r of rows||[]){
+    const k=resultKey(r);
+    if(seen.has(k)) continue;
+    seen.add(k);
+    out.push(r);
+  }
+  return out;
+}
+
+
+function FORMULA_STEP(){return 5;}
+function pushTopBy(list,cand,compare,limit=50){
+  list.push(cand);
+  list.sort(compare);
+  if(list.length>limit) list.length=limit;
+}
+function compareByCost(a,b){
+  if(a.avgCost===undefined&&b.avgCost===undefined) return (a.penalty||999999)-(b.penalty||999999);
+  if(a.avgCost===undefined) return 1;
+  if(b.avgCost===undefined) return -1;
+  return a.avgCost-b.avgCost;
+}
+function compareByConcCost(a,b){
+  const ax=Number.isFinite(a.avgConcCost)?a.avgConcCost:Infinity, bx=Number.isFinite(b.avgConcCost)?b.avgConcCost:Infinity;
+  if(ax!==bx) return ax-bx;
+  return compareByCost(a,b);
+}
+function compareByRoughCost(a,b){
+  const ax=Number.isFinite(a.avgRoughCost)?a.avgRoughCost:Infinity, bx=Number.isFinite(b.avgRoughCost)?b.avgRoughCost:Infinity;
+  if(ax!==bx) return ax-bx;
+  return compareByCost(a,b);
+}
+function compareInfeasible(a,b){return (a.penalty||999999)-(b.penalty||999999);}
+function evaluateCandidateSystem(classes,conc,rough,rules,roughLabel,roughMode,variantLabel='Candidate'){
+  const totalWeight=classes.reduce((s,c)=>s+c.weight,0)||1;
+  const details=[]; let feasible=true,totalCost=0,concCost=0,roughCost=0,worstDmi=0,worstAllowed=0,penalty=0;
+  const failReasons=[];
+  for(const cls of classes){
+    const ev=evaluateClass(cls,conc,rough,rules);
+    details.push(ev);
+    if(cls.weight>0){
+      worstDmi=Math.max(worstDmi,ev.dmiUse||0);
+      worstAllowed=Math.max(worstAllowed,ev.allowedUse||0);
+      totalCost+=ev.cost*cls.weight;
+      concCost+=(ev.concDm||0)*(conc.cost||0)*cls.weight;
+      roughCost+=(ev.roughDm||0)*(rough.cost||0)*cls.weight;
+    }
+    if(!ev.feasible){
+      feasible=false;
+      failReasons.push(`${cls.label}: ${ev.reason}`);
+      penalty+=10+Math.max(0,(ev.allowedUse||0)-1)*100+Math.max(0,(ev.dmiUse||0)-1)*20+Math.max(0,(ev.greenAsFed||0)-(rules.greenMaxKg||0))*30;
+    }
+  }
+  const avgCost=totalCost/totalWeight, avgConcCost=concCost/totalWeight, avgRoughCost=roughCost/totalWeight;
+  const status=feasible?candidateStatus(details):'fail';
+  return {avgCost,totalCost,avgConcCost,avgRoughCost,concCost,roughCost,worstDmi,worstAllowed,status,conc,rough,roughLabel,roughMode,details,classes,feasible,penalty,variantLabel,reason:feasible?(status==='relaxed'?'One or more selected classes need the allowed extra DMI.':'All selected classes meet CP, ME, ratio/fixed-concentrate, and DMI rules.'):(failReasons.join(' | ')||'No formula met selected constraints')};
+}
+function validStepValue(v){return Math.abs(v/FORMULA_STEP()-Math.round(v/FORMULA_STEP()))<1e-9;}
+function builderInputs(category){
+  return [...document.querySelectorAll(`.combo-builder-input[data-category="${category}"]`)];
+}
+function renderComboBuilders(items){
+  const render=(category,boxId,totalId)=>{
+    const box=$(boxId); if(!box) return;
+    const old={};
+    box.querySelectorAll('.combo-builder-input').forEach(inp=>old[inp.dataset.id]=inp.value);
+    const feeds=activeAllowedByCategory(items,category);
+    if(!feeds.length){box.innerHTML='<span class="tiny">No active + allowed feeds for this builder.</span>'; updateComboTotal(category,totalId); return;}
+    box.innerHTML=feeds.map((it,i)=>{
+      const val=old[it.id]!==undefined?old[it.id]:(i===0?100:0);
+      const green=it.isGreen?' · green':'';
+      return `<div class="combo-builder-row"><label title="${it.name}">${it.name}${green}</label><input class="combo-builder-input" data-category="${category}" data-id="${it.id}" type="number" min="0" max="100" step="5" value="${val}"></div>`;
+    }).join('');
+    updateComboTotal(category,totalId);
+  };
+  render('concentrate','concentrateComboBuilder','concentrateComboTotal');
+  render('roughage','roughageComboBuilder','roughageComboTotal');
+}
+function updateComboTotal(category,totalId){
+  const total=builderInputs(category).reduce((s,inp)=>s+(parseFloat(inp.value)||0),0);
+  const badStep=builderInputs(category).some(inp=>!validStepValue(parseFloat(inp.value)||0));
+  const el=$(totalId); if(!el) return;
+  el.classList.toggle('ok',Math.abs(total-100)<1e-9&&!badStep);
+  el.classList.toggle('bad',Math.abs(total-100)>1e-9||badStep);
+  el.textContent=`Total: ${fmt(total,0)}%${badStep?' · use 5% steps':''}${Math.abs(total-100)>1e-9?' · must equal 100%':''}`;
+}
+function readBuilderMix(category,items){
+  const feeds=activeAllowedByCategory(items,category);
+  const byId=Object.fromEntries(feeds.map(x=>[x.id,x]));
+  const inputs=builderInputs(category);
+  const used=[]; const fracs=[]; let total=0; const issues=[];
+  for(const inp of inputs){
+    const it=byId[inp.dataset.id]; if(!it) continue;
+    const raw=clamp(parseFloat(inp.value)||0,0,100);
+    if(!validStepValue(raw)) issues.push(`${it.name} is ${raw}% but must be a multiple of 5%.`);
+    total+=raw; used.push(it); fracs.push(raw/100);
+  }
+  if(!used.length) issues.push(`No active + allowed ${category} feeds for the builder.`);
+  if(Math.abs(total-100)>1e-9) issues.push(`${category} builder total is ${fmt(total,0)}%, but must equal 100%.`);
+  for(let i=0;i<used.length;i++){
+    if(fracs[i]+1e-9<used[i].min || fracs[i]>used[i].max+1e-9) issues.push(`${used[i].name} is ${fmt(fracs[i]*100,0)}%, outside its min/max inclusion limits.`);
+  }
+  return {valid:issues.length===0,issues,items:used,fracs,total,props:issues.length?null:mixProps(used,fracs),label:issues.length?'Invalid builder mix':formulaPlain(mixProps(used,fracs).formula)};
+}
+function topRowsForFixedRoughage(classes,concItems,roughProps,roughLabel,rules,maxRows=50){
+  const rows=[]; const concFracs=generateFractions(concItems.length,FORMULA_STEP(),concItems);
+  for(const cf of concFracs){
+    const conc=mixProps(concItems,cf);
+    const cand=evaluateCandidateSystem(classes,conc,roughProps,rules,roughLabel,'Locked roughage','Concentrate option');
+    if(cand.feasible) pushTopBy(rows,cand,compareByCost,maxRows);
+  }
+  return rows;
+}
+function topRowsForFixedConcentrate(classes,roughItems,concProps,rules,maxRows=50){
+  const rows=[]; const roughCands=roughageCandidates(roughItems,'mixAllowed',FORMULA_STEP());
+  for(const rc of roughCands){
+    const cand=evaluateCandidateSystem(classes,concProps,rc.props,rules,rc.label,'Locked concentrate','Roughage option');
+    if(cand.feasible) pushTopBy(rows,cand,compareByCost,maxRows);
+  }
+  return rows;
+}
+function rowForLockedBoth(classes,concProps,roughProps,roughLabel,rules){
+  return evaluateCandidateSystem(classes,concProps,roughProps,rules,roughLabel,'Locked both','Locked formula');
+}
+function updateBuilderVisibility(){
+  const view=$('rankingViewMode')?$('rankingViewMode').value:'cheapestOverall';
+  document.body.classList.remove('builder-none','builder-concentrate-only','builder-roughage-only','builder-both');
+  if(view==='lockRoughage') document.body.classList.add('builder-roughage-only');
+  else if(view==='lockConcentrate') document.body.classList.add('builder-concentrate-only');
+  else if(view==='lockBoth') document.body.classList.add('builder-both');
+  else document.body.classList.add('builder-none');
+}
+
+function optimizeCandidateSet(classes,concItems,roughCandidates,concStep,rules){
+  concStep=FORMULA_STEP();
+  const concFracs=generateFractions(concItems.length,concStep,concItems);
+  const results=[];
+  const globalTopOverall=[], globalTopConcentrate=[], globalTopRoughage=[], globalInfeasible=[];
+
+  for(const rc of roughCandidates){
+    let best=null;
+    let bestFail=null;
+    const topFeasible=[];
+    const variantMap={};
+
+    for(const cf of concFracs){
+      const conc=mixProps(concItems,cf);
+      const cand=evaluateCandidateSystem(classes,conc,rc.props,rules,rc.label,rc.mode,'Candidate');
+
+      if(cand.feasible){
+        if(!best || cand.avgCost<best.avgCost) best={...cand,variantLabel:'Cheapest for roughage'};
+        pushTop(topFeasible,{...cand,variantLabel:'Top alternative'},12);
+        pushTopBy(globalTopOverall,{...cand,variantLabel:'Cheapest overall'},compareByCost,200);
+        pushTopBy(globalTopConcentrate,{...cand,variantLabel:'Cheapest concentrate'},compareByConcCost,200);
+        pushTopBy(globalTopRoughage,{...cand,variantLabel:'Cheapest roughage'},compareByRoughCost,200);
+
+        // Smart variants: generated from whatever concentrate feeds are actually active + allowed.
+        for(const it of concItems){
+          const hasFeed=formulaHas(conc.formula,it.id);
+          if(hasFeed) addBestVariant(variantMap,`require_${it.id}`,`Best with ${it.name}`,cand);
+          else addBestVariant(variantMap,`exclude_${it.id}`,`Best without ${it.name}`,cand);
+        }
+      }else{
+        const failCand={...cand,avgCost:undefined,variantLabel:'Closest infeasible'};
+        if(!bestFail || (failCand.penalty||999999)<(bestFail.penalty||999999)) bestFail=failCand;
+        pushTopBy(globalInfeasible,failCand,compareInfeasible,200);
+      }
+    }
+
+    const result=best||bestFail||{roughLabel:rc.label,roughMode:rc.mode,feasible:false,reason:'No formula met min/max inclusion or nutrient constraints',details:[],classes,variantLabel:'No candidate'};
+    const alternatives=uniqueResults([
+      ...(best?[best]:[]),
+      ...Object.values(variantMap),
+      ...topFeasible,
+      ...(bestFail?[bestFail]:[])
+    ]);
+    result.alternatives=alternatives;
+    result.variantMap=variantMap;
+    result.bestFail=bestFail;
+    results.push(result);
+  }
+  results.topOverall=uniqueResults(globalTopOverall).sort(compareByCost);
+  results.topConcentrate=uniqueResults(globalTopConcentrate).sort(compareByConcCost);
+  results.topRoughage=uniqueResults(globalTopRoughage).sort(compareByRoughCost);
+  results.topInfeasible=uniqueResults(globalInfeasible).sort(compareInfeasible);
+  return results;
+}
+
+function roughageCandidates(roughItems,mode,step){if(mode==='noMix') return roughItems.filter(it=>1<=it.max+1e-9 && 1+1e-9>=it.min).map(it=>({label:it.name,mode:'No mix',props:mixProps([it],[1])})); const fracs=generateFractions(roughItems.length,step,roughItems); return fracs.map(f=>{const props=mixProps(roughItems,f); return {label:formulaPlain(props.formula),mode:'Mixed roughage',props};});}
+function categoryLimitSummary(items,category){
+  const active=items.filter(x=>x.active&&x.category===category);
+  const minSum=active.reduce((s,x)=>s+x.min,0), maxSum=active.reduce((s,x)=>s+x.max,0);
+  return {active,minSum,maxSum,ok:active.length>0 && minSum<=1+1e-9 && maxSum+1e-9>=1};
+}
+function validateSetup(ingredients,classes,roughCands,concFracs){
+  const issues=[];
+  const conc=categoryLimitSummary(ingredients,'concentrate'), rough=categoryLimitSummary(ingredients,'roughage');
+  const badLimits=ingredients.filter(x=>x.active&&x.limitError).map(x=>x.name);
+  if(badLimits.length) issues.push(`Min inclusion is greater than max inclusion for: ${badLimits.join(', ')}.`);
+  if(!conc.active.length) issues.push('Select at least one active/allowed concentrate.');
+  if(!rough.active.length) issues.push('Select at least one active/allowed roughage.');
+  if(conc.active.length && !conc.ok) issues.push(`Concentrate min/max limits cannot sum to 100%: min total ${fmt(conc.minSum*100,0)}%, max total ${fmt(conc.maxSum*100,0)}%.`);
+  if(rough.active.length && !rough.ok) issues.push(`Roughage min/max limits cannot sum to 100%: min total ${fmt(rough.minSum*100,0)}%, max total ${fmt(rough.maxSum*100,0)}%.`);
+  if(conc.active.some(x=>x.dm<=0||x.dm>1)) issues.push('One or more concentrate DM% values are outside the valid 1–100% range.');
+  if(rough.active.some(x=>x.dm<=0||x.dm>1)) issues.push('One or more roughage DM% values are outside the valid 1–100% range.');
+  if(conc.active.every(x=>x.cp<=0) && classes.some(c=>c.weight>0&&c.cp>0)) issues.push('All active concentrates have zero CP, so CP requirements cannot be met.');
+  if(rough.active.every(x=>x.me<=0) && classes.some(c=>c.weight>0&&c.me>0)) issues.push('All active roughages have zero ME, so ME requirements cannot be met.');
+  if(!classes.some(c=>c.weight>0)) issues.push('All class head-counts are zero. Enter at least one selected animal class.');
+  if(rough.active.length && (!roughCands||!roughCands.length)) issues.push('No roughage candidate can be created under the current roughage mode and min/max limits.');
+  if(conc.active.length && (!concFracs||!concFracs.length)) issues.push('No concentrate formula can be created under the current concentrate min/max limits and step size.');
+  return issues;
+}
+function diagnose(classes,ingredients,rules){
+  const concs=ingredients.filter(x=>x.active&&x.category==='concentrate');
+  const roughs=ingredients.filter(x=>x.active&&x.category==='roughage');
+  const maxConcME=Math.max(...concs.map(x=>x.me/1000)), maxRoughME=Math.max(...roughs.map(x=>x.me/1000));
+  const maxConcCP=Math.max(...concs.map(x=>x.cp*10)), maxRoughCP=Math.max(...roughs.map(x=>x.cp*10));
+  const maxEffDm=Math.max(...concs.map(x=>x.dm));
+  const out=[];
+  for(const cls of classes){
+    if(cls.weight===0) continue;
+    const cap=dmiAllowed(cls,rules);
+    if(cls.rule==='fixed_ratio'){
+      const maxDietME=cls.ratio*maxConcME+(1-cls.ratio)*maxRoughME;
+      const maxDietCP=cls.ratio*maxConcCP+(1-cls.ratio)*maxRoughCP;
+      const reqMeDensity=cls.me/cap, reqCpDensity=cls.cp/cap;
+      const meBlocked=reqMeDensity>maxDietME+1e-9;
+      const cpBlocked=reqCpDensity>maxDietCP+1e-9;
+      if(meBlocked || cpBlocked){
+        const issue=cpBlocked&&meBlocked?'protein + energy density blocker':cpBlocked?'protein density blocker':'energy density blocker';
+        const parts=[];
+        if(cpBlocked) parts.push(`Protein short: requires ${fmt(reqCpDensity,0)} g CP/kg DM, but current active/allowed feeds can theoretically provide only ${fmt(maxDietCP,0)} g CP/kg DM at the fixed ${fmt(cls.ratio*100,0)}:${fmt((1-cls.ratio)*100,0)} ratio.`);
+        else parts.push(`Protein OK: requires ${fmt(reqCpDensity,0)} g CP/kg DM; theoretical maximum is ${fmt(maxDietCP,0)} g CP/kg DM.`);
+        if(meBlocked) parts.push(`Energy short: requires ${fmt(reqMeDensity,2)} Mcal ME/kg DM, but current active/allowed feeds can theoretically provide only ${fmt(maxDietME,2)} Mcal ME/kg DM.`);
+        else parts.push(`Energy OK: requires ${fmt(reqMeDensity,2)} Mcal ME/kg DM; theoretical maximum is ${fmt(maxDietME,2)} Mcal ME/kg DM.`);
+        out.push({class:cls.label,issue,detail:parts.join(' ')});
+      }
+    }
+    else{
+      const concDm=cls.concAsFed*maxEffDm;
+      const remaining=Math.max(0,cap-concDm);
+      const maxME=concDm*maxConcME+remaining*maxRoughME;
+      const maxCP=concDm*maxConcCP+remaining*maxRoughCP;
+      const meBlocked=cls.me>maxME+1e-9;
+      const cpBlocked=cls.cp>maxCP+1e-9;
+      if(meBlocked || cpBlocked){
+        const issue=cpBlocked&&meBlocked?'protein + energy capacity blocker':cpBlocked?'protein capacity blocker':'energy capacity blocker';
+        const parts=[`With exact ${fmt(cls.concAsFed*1000,0)} g concentrate and allowed DMI, maximum possible supply is ${fmt(maxCP,0)} g CP and ${fmt(maxME,2)} Mcal ME.`];
+        if(cpBlocked) parts.push(`Protein requirement is ${fmt(cls.cp,0)} g CP.`);
+        if(meBlocked) parts.push(`Energy requirement is ${fmt(cls.me,2)} Mcal ME.`);
+        out.push({class:cls.label,issue,detail:parts.join(' ')});
+      }
+    }
+  }
+  return out;
+}
+function collectUsage(best){const usage={}; function add(it,kg,cost){if(!usage[it.id]) usage[it.id]={name:it.name,category:it.category+(it.isGreen?' / green':''),kg:0,cost:0}; usage[it.id].kg+=kg; usage[it.id].cost+=cost;} best.classes.forEach((cls,idx)=>{const d=best.details[idx]; if(cls.weight===0) return; for(const f of best.conc.formula){const kgAf=(d.concDm*f.dmFrac/f.dm)*cls.weight; add(f,kgAf,kgAf*f.price);} for(const f of best.rough.formula){const kgAf=(d.roughDm*f.dmFrac/f.dm)*cls.weight; add(f,kgAf,kgAf*f.price);}}); return Object.values(usage).sort((a,b)=>b.kg-a.kg);}
+function focusSignal(results){const feasible=results.filter(r=>r.avgCost!==undefined).sort((a,b)=>a.avgCost-b.avgCost); if(!feasible.length) return '<div class="alert warn"><strong>No selected roughage system passes the constraints.</strong> “Infeasible” means CP + ME could not both be met for every chosen class within the fixed rules and allowed DMI. Check diagnostics, use mixed roughage, allow more feeds, add energy, or use the DMI relaxation.</div>'; const best=feasible[0]; const strict=feasible.filter(r=>r.status==='strict').length; const relaxed=feasible.filter(r=>r.status==='relaxed').length; return `<div class="alert good"><strong>Current crop focus signal:</strong> ${best.roughLabel} is the cheapest passing production system at ${money(best.avgCost)}/head/day. ${strict} system(s) are strict NRC passes; ${relaxed} system(s) need DMI relaxation.</div>`;}
+
+function statusDot(type){
+  if(type==='ok') return '<span class="status-dot ok">✓</span>';
+  if(type==='warn') return '<span class="status-dot warn">~</span>';
+  return '<span class="status-dot bad">×</span>';
+}
+function constraintMatrixHtml(candidate,classes){
+  if(!candidate || !candidate.details || !candidate.details.length) return '<div class="section-note">Run optimization to see the constraint matrix.</div>';
+  const rules=readRules();
+  const rows=(candidate.classes||classes).map((cls,i)=>{
+    const d=candidate.details[i]; if(!d || cls.weight===0) return '';
+    const cpOk=d.cpSup+1e-6>=cls.cp, meOk=d.meSup+1e-6>=cls.me;
+    const dmiStrict=d.totalDm<=cls.dmi+1e-9, dmiRelax=d.totalDm<=dmiAllowed(cls,rules)+1e-9;
+    const greenOk=(d.greenAsFed||0)<=rules.greenMaxKg+1e-9;
+    const dmiType=dmiStrict?'ok':(dmiRelax?'warn':'bad');
+    return `<tr><td>${shortClassName(cls.label)}</td><td>${statusDot(cpOk?'ok':'bad')}</td><td>${statusDot(meOk?'ok':'bad')}</td><td>${statusDot(dmiType)}</td><td>${statusDot(greenOk?'ok':'bad')}</td><td>${badge(d.status)}</td></tr>`;
+  }).join('');
+  return `<div class="table-wrap"><table class="matrix-table"><thead><tr><th>Class</th><th>CP</th><th>ME</th><th>DMI</th><th>Green cap</th><th>Overall</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+function bestSnapshotHtml(best){
+  if(!best) return '<div class="section-note">No feasible best system yet. Fix bottlenecks or relax constraints to see a system snapshot.</div>';
+  const rules=readRules();
+  const active=best.classes.map((cls,i)=>({cls,d:best.details[i]})).filter(x=>x.cls.weight>0&&x.d&&!x.d.skipped);
+  const wt=active.reduce((s,x)=>s+x.cls.weight,0)||1;
+  const avgGreen=active.reduce((s,x)=>s+(x.d.greenAsFed||0)*x.cls.weight,0)/wt;
+  const avgDmiUse=active.reduce((s,x)=>s+x.d.dmiUse*x.cls.weight,0)/wt;
+  const cpAdeq=active.reduce((s,x)=>s+(x.d.cpSup/(x.cls.cp||1))*x.cls.weight,0)/wt;
+  const meAdeq=active.reduce((s,x)=>s+(x.d.meSup/(x.cls.me||1))*x.cls.weight,0)/wt;
+  const greenUse=rules.greenMaxKg>0?avgGreen/rules.greenMaxKg:0;
+  const bar=(label,val,text)=>`<div class="metric-row"><strong>${label}</strong><div class="metric-track"><span class="${val>1.05?'warn':''}" style="width:${Math.min(100,Math.max(0,val*100))}%"></span></div><span>${text}</span></div>`;
+  return `<div class="snapshot-block">
+    <div class="snapshot-section"><div class="snapshot-label">Concentrate formula (DM %)</div>${formulaLabel(best.conc.formula)}</div>
+    <div class="snapshot-section"><div class="snapshot-label">Roughage / green feed formula (DM %)</div>${formulaLabel(best.rough.formula)}</div>
+    <div class="snapshot-section metric-bars">
+      ${bar('Avg DMI',avgDmiUse,pct(avgDmiUse,0))}
+      ${bar('CP',cpAdeq,pct(cpAdeq,0))}
+      ${bar('ME',meAdeq,pct(meAdeq,0))}
+      ${bar('Green',greenUse,`${fmt(avgGreen,2)} kg AF`)}
+    </div>
+    <div>${badge(best.status)} <span class="tiny"> ${best.roughLabel} · ${money(best.avgCost)}/head/day</span></div>
+  </div>`;
+}
+function setupIngredientSearch(){
+  const search=$('ingredientSearch'); if(!search || search.dataset.bound==='true') return;
+  search.dataset.bound='true';
+  search.addEventListener('input',()=>{
+    const q=search.value.trim().toLowerCase();
+    document.querySelectorAll('#ingredientTable tbody tr').forEach(tr=>{
+      tr.style.display=tr.textContent.toLowerCase().includes(q)?'':'none';
+    });
+  });
+}
+
+
+function feedNameById(id){
+  const row=(DATA.defaultIngredients||[]).find(x=>x.id===id);
+  return row?row.name:String(id||'').replace(/_/g,' ');
+}
+function activeAllowedByCategory(items,category){
+  return (items||[]).filter(x=>x.active&&x.category===category);
+}
+function renderRankingFeedFilters(items){
+  const boxes=[
+    {id:'rankingConcentrateFilters', category:'concentrate', label:'concentrate'},
+    {id:'rankingRoughageFilters', category:'roughage', label:'roughage'}
+  ];
+
+  for(const cfg of boxes){
+    const box=$(cfg.id); if(!box) continue;
+    const previous={};
+    box.querySelectorAll('.rank-feed-filter').forEach(el=>{
+      previous[`${el.dataset.mode}:${el.dataset.category}:${el.dataset.id}`]=el.checked;
+    });
+
+    const feeds=activeAllowedByCategory(items,cfg.category);
+    if(!feeds.length){
+      box.innerHTML=`<span class="tiny">No active + allowed ${cfg.label} feeds.</span>`;
+      continue;
+    }
+
+    box.innerHTML=feeds.map(it=>{
+      const reqChecked=previous[`require:${cfg.category}:${it.id}`]?'checked':'';
+      const excChecked=previous[`exclude:${cfg.category}:${it.id}`]?'checked':'';
+      const greenLabel=it.isGreen?' · green':'';
+      return `<label class="ranking-feed-chip require"><input class="rank-feed-filter" data-mode="require" data-category="${cfg.category}" data-id="${it.id}" type="checkbox" ${reqChecked}><span class="mode">Require</span> ${it.name}${greenLabel}</label><label class="ranking-feed-chip exclude"><input class="rank-feed-filter" data-mode="exclude" data-category="${cfg.category}" data-id="${it.id}" type="checkbox" ${excChecked}><span class="mode">Exclude</span> ${it.name}${greenLabel}</label>`;
+    }).join('');
+  }
+}
+function selectedRankingFilters(category,mode){
+  return [...document.querySelectorAll(`.rank-feed-filter:checked[data-category="${category}"][data-mode="${mode}"]`)].map(x=>x.dataset.id);
+}
+function rankingControls(){
+  return {
+    view:$('rankingViewMode')?$('rankingViewMode').value:'cheapestOverall',
+    requireConcIds:selectedRankingFilters('concentrate','require'),
+    excludeConcIds:selectedRankingFilters('concentrate','exclude'),
+    requireRoughIds:selectedRankingFilters('roughage','require'),
+    excludeRoughIds:selectedRankingFilters('roughage','exclude'),
+    showInfeasible:!$('rankShowInfeasible') || $('rankShowInfeasible').checked,
+    maxRows:clamp(numVal($('rankMaxRows'),50),5,500)
+  };
+}
+function formulaMatchesIds(formula,requireIds,excludeIds){
+  if(!formula) return false;
+  for(const id of requireIds||[]){ if(!formulaHas(formula,id)) return false; }
+  for(const id of excludeIds||[]){ if(formulaHas(formula,id)) return false; }
+  return true;
+}
+function rowMatchesRankingFilters(r,cfg){
+  const concFormula=r.conc&&r.conc.formula;
+  const roughFormula=r.rough&&r.rough.formula;
+  if(!concFormula || !roughFormula) return cfg.showInfeasible;
+  if(!formulaMatchesIds(concFormula,cfg.requireConcIds,cfg.excludeConcIds)) return false;
+  if(!formulaMatchesIds(roughFormula,cfg.requireRoughIds,cfg.excludeRoughIds)) return false;
+  if(!cfg.showInfeasible && (r.avgCost===undefined || r.status==='fail')) return false;
+  return true;
+}
+function builderInvalidRows(message){
+  return [{variantLabel:'Builder issue',roughLabel:'—',roughMode:'Builder',reason:message,details:[],classes:lastResult?lastResult.classes:[],avgCost:undefined}];
+}
+function rankedRowsForDisplay(allResults){
+  const cfg=rankingControls();
+  const meta=(lastResult&&lastResult.meta)||{};
+  const maxRows=cfg.maxRows||50;
+  let rows=[];
+  if(cfg.view==='cheapestOverall'){
+    rows=allResults.topOverall||[];
+    rows=rows.sort(compareByCost);
+  }else if(cfg.view==='cheapestConcentrate'){
+    rows=allResults.topConcentrate||[];
+    rows=rows.sort(compareByConcCost);
+  }else if(cfg.view==='cheapestRoughage'){
+    rows=allResults.topRoughage||[];
+    rows=rows.sort(compareByRoughCost);
+  }else if(cfg.view==='lockRoughage'){
+    const mix=readBuilderMix('roughage',meta.roughItems||[]);
+    if(!mix.valid) rows=builderInvalidRows(mix.issues.join(' '));
+    else rows=topRowsForFixedRoughage(meta.classes||[],meta.concItems||[],mix.props,mix.label,meta.rules||readRules(),maxRows);
+  }else if(cfg.view==='lockConcentrate'){
+    const mix=readBuilderMix('concentrate',meta.concItems||[]);
+    if(!mix.valid) rows=builderInvalidRows(mix.issues.join(' '));
+    else rows=topRowsForFixedConcentrate(meta.classes||[],meta.roughItems||[],mix.props,meta.rules||readRules(),maxRows);
+  }else if(cfg.view==='lockBoth'){
+    const conc=readBuilderMix('concentrate',meta.concItems||[]);
+    const rough=readBuilderMix('roughage',meta.roughItems||[]);
+    if(!conc.valid || !rough.valid) rows=builderInvalidRows([...conc.issues,...rough.issues].join(' '));
+    else rows=[rowForLockedBoth(meta.classes||[],conc.props,rough.props,rough.label,meta.rules||readRules())];
+  }else if(cfg.view==='infeasible'){
+    rows=allResults.topInfeasible||[];
+    rows=rows.sort(compareInfeasible);
+  }else{
+    rows=allResults.topOverall||[];
+  }
+  rows=uniqueResults(rows).filter(r=>rowMatchesRankingFilters(r,cfg));
+  // View-specific sorting after filters.
+  if(cfg.view==='cheapestConcentrate') rows.sort(compareByConcCost);
+  else if(cfg.view==='cheapestRoughage') rows.sort(compareByRoughCost);
+  else if(cfg.view==='infeasible') rows.sort(compareInfeasible);
+  else rows.sort(compareByCost);
+  return rows.slice(0,maxRows);
+}
+function updateRankingModeNote(allResults){
+  const box=$('rankingModeNote'); if(!box) return;
+  const cfg=rankingControls();
+  const rows=rankedRowsForDisplay(allResults);
+  const names={
+    cheapestOverall:'cheapest feasible full systems by total average cost',
+    cheapestConcentrate:'feasible systems ranked by average concentrate cost/head/day',
+    cheapestRoughage:'feasible systems ranked by average roughage cost/head/day',
+    lockRoughage:'roughage builder is locked; app optimizes concentrate in 5% steps',
+    lockConcentrate:'concentrate builder is locked; app optimizes roughage in 5% steps',
+    lockBoth:'both builders are locked; app only evaluates the exact formula',
+    infeasible:'closest infeasible systems by bottleneck severity'
+  };
+  const filterBits=[
+    ...cfg.requireConcIds.map(id=>`requires concentrate ${feedNameById(id)}`),
+    ...cfg.excludeConcIds.map(id=>`excludes concentrate ${feedNameById(id)}`),
+    ...cfg.requireRoughIds.map(id=>`requires roughage ${feedNameById(id)}`),
+    ...cfg.excludeRoughIds.map(id=>`excludes roughage ${feedNameById(id)}`)
+  ];
+  if(!cfg.showInfeasible) filterBits.push('hides infeasible');
+  box.innerHTML=`Showing <strong>${rows.length}</strong> row(s): ${names[cfg.view]||names.cheapestOverall}. All formulas are multiples of <strong>5%</strong>${filterBits.length?' · '+filterBits.join(' · '):''}.`;
+}
+function renderRankRows(allResults,classes){
+  const rankBody=$('rankTable').querySelector('tbody');
+  rankBody.innerHTML='';
+  updateBuilderVisibility();
+  const rows=rankedRowsForDisplay(allResults);
+  rows.forEach((r,i)=>{
+    const tr=document.createElement('tr');
+    const summaryHtml=passFailSummaryHtml(r.details,r.classes||classes,false);
+    const option=candidateVariantLabel(r);
+    const roughHtml=r.rough&&r.rough.formula?formulaLabel(r.rough.formula):(r.roughLabel||'—');
+    const concHtml=r.conc&&r.conc.formula?formulaLabel(r.conc.formula):'—';
+    if(r.avgCost===undefined){
+      tr.innerHTML=`<td>${i+1}</td><td><span class="badge neutral">${option}</span></td><td>${r.roughMode||'—'}</td><td>${roughHtml}</td><td>${concHtml}</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">${r.worstDmi?pct(r.worstDmi,0):'—'}</td><td class="num">${r.worstAllowed?pct(r.worstAllowed,0):'—'}</td><td><span class="badge bad">Infeasible</span></td><td class="pass-cell">${summaryHtml}</td><td class="reason-cell">${formatReason(r.reason)}</td>`;
+    } else {
+      const why=r.status==='fail'?formatReason(r.reason):(r.status==='relaxed'?'Passes nutrients and ratios, but at least one selected class needs the allowed extra DMI.':'Passes CP, ME, fixed ratio/concentrate, and DMI rules for all selected classes.');
+      tr.innerHTML=`<td>${i+1}</td><td><span class="badge ${option.includes('Cheapest')?'good':(option.includes('Locked')?'warn':'info')}">${option}</span></td><td>${r.roughMode}</td><td>${roughHtml}</td><td>${concHtml}</td><td class="num">${fmt(r.avgConcCost,2)}</td><td class="num">${fmt(r.avgRoughCost,2)}</td><td class="num">${fmt(r.avgCost,2)}</td><td class="num">${pct(r.worstDmi,0)}</td><td class="num">${pct(r.worstAllowed,0)}</td><td>${badge(r.status)}</td><td class="pass-cell">${summaryHtml}</td><td class="reason-cell">${why}</td>`;
+    }
+    rankBody.appendChild(tr);
+  });
+  if(!rows.length){
+    rankBody.innerHTML='<tr><td colspan="13">No ranked rows match the current view and smart feed filters. Clear filters, allow more feeds, or check builder totals.</td></tr>';
+  }
+  updateRankingModeNote(allResults);
+  applyResponsiveTableLabels($('rankTable').closest('.card'));
+}
+function setupRankingControls(){
+  ['rankingViewMode','rankShowInfeasible','rankMaxRows'].forEach(id=>{
+    const el=$(id); if(!el || el.dataset.bound==='true') return;
+    el.dataset.bound='true';
+    const eventName=(el.type==='number')?'input':'change';
+    el.addEventListener(eventName,()=>{ updateBuilderVisibility(); if(lastResult) renderRankRows(lastResult.allResults,lastResult.classes); });
+  });
+
+  ['rankingConcentrateFilters','rankingRoughageFilters'].forEach(boxId=>{
+    const box=$(boxId);
+    if(box && box.dataset.bound!=='true'){
+      box.dataset.bound='true';
+      box.addEventListener('change',e=>{
+        const el=e.target;
+        if(!el.classList || !el.classList.contains('rank-feed-filter')) return;
+        if(el.checked){
+          const opposite=el.dataset.mode==='require'?'exclude':'require';
+          const other=box.querySelector(`.rank-feed-filter[data-category="${el.dataset.category}"][data-id="${el.dataset.id}"][data-mode="${opposite}"]`);
+          if(other) other.checked=false;
+        }
+        if(lastResult) renderRankRows(lastResult.allResults,lastResult.classes);
+      });
+    }
+  });
+
+  ['concentrateComboBuilder','roughageComboBuilder'].forEach(boxId=>{
+    const box=$(boxId);
+    if(box && box.dataset.bound!=='true'){
+      box.dataset.bound='true';
+      box.addEventListener('input',e=>{
+        const el=e.target;
+        if(!el.classList || !el.classList.contains('combo-builder-input')) return;
+        // Keep direct user control but make the total/status react immediately.
+        updateComboTotal('concentrate','concentrateComboTotal');
+        updateComboTotal('roughage','roughageComboTotal');
+        if(lastResult) renderRankRows(lastResult.allResults,lastResult.classes);
+      });
+    }
+  });
+
+  const mix=$('mixPicker');
+  if(mix && mix.dataset.rankBound!=='true'){
+    mix.dataset.rankBound='true';
+    mix.addEventListener('change',()=>{
+      const items=readIngredients();
+      renderRankingFeedFilters(items);
+      renderComboBuilders(items);
+      if(lastResult) {
+        $('status').textContent='Allowed feeds changed. Run optimization to refresh ranked systems.';
+        renderRankRows(lastResult.allResults,lastResult.classes);
+      }
+    });
+  }
+
+  const ingredientTable=$('ingredientTable');
+  if(ingredientTable && ingredientTable.dataset.rankBound!=='true'){
+    ingredientTable.dataset.rankBound='true';
+    ingredientTable.addEventListener('change',()=>{
+      const items=readIngredients();
+      renderRankingFeedFilters(items);
+      renderComboBuilders(items);
+      if(lastResult) $('status').textContent='Ingredient settings changed. Run optimization to refresh ranked systems.';
+    });
+  }
+
+  const items=readIngredients();
+  renderRankingFeedFilters(items);
+  renderComboBuilders(items);
+  updateBuilderVisibility();
+}
+
+function renderResults(allResults,best,classes,diagnostics,meta){
+  lastResult={allResults,best,classes,diagnostics,meta}; const summary=$('summary'),diag=$('diagnostics'),snapshot=$('bestSnapshot'),detailBody=$('detailTable').querySelector('tbody'),usageBody=$('usageTable').querySelector('tbody'),crop=$('cropFocus'); detailBody.innerHTML=''; usageBody.innerHTML=''; crop.innerHTML=''; if(snapshot) snapshot.innerHTML='';
+  const feasibleResults=allResults.filter(r=>r&&r.avgCost!==undefined).sort((a,b)=>a.avgCost-b.avgCost); const strictCount=feasibleResults.filter(r=>r.status==='strict').length; const relaxedCount=feasibleResults.filter(r=>r.status==='relaxed').length;
+  const sortedRows=[...allResults].sort((a,b)=>{if(a.avgCost===undefined&&b.avgCost===undefined)return (a.penalty||999999)-(b.penalty||999999); if(a.avgCost===undefined)return 1; if(b.avgCost===undefined)return -1; return a.avgCost-b.avgCost;});
+  const diagnosticCandidate=best || sortedRows.find(r=>r&&r.details&&r.details.length) || null;
+  if(best){summary.innerHTML=`<div class="kpis"><div class="kpi good"><div class="label">Best avg cost</div><div class="value">${money(best.avgCost)}</div></div><div class="kpi ${best.status==='relaxed'?'warn':'good'}"><div class="label">Best status</div><div class="value" style="font-size:1.05rem">${best.status==='relaxed'?'Relaxed pass':'Strict pass'}</div></div><div class="kpi info"><div class="label">Feasible systems</div><div class="value">${feasibleResults.length}</div></div></div><div class="alert ${best.status==='relaxed'?'warn':'good'}">Best system uses <strong>${best.roughLabel}</strong> roughage and concentrate formula ${formulaPlain(best.conc.formula)} on a DM basis. ${best.status==='relaxed'?'At least one selected class uses the allowed extra DMI.':'All classes pass strict NRC DMI.'}</div>`;} else {summary.innerHTML='<div class="alert bad"><strong>No feasible universal production system found.</strong> The most likely reason is that one or more classes need more nutrient density than the fixed ratio and active ingredients can provide inside the allowed DMI.</div>';}
+  if(snapshot) snapshot.innerHTML=bestSnapshotHtml(best);
+  const diagSummary=diagnosticCandidate?`<h3>Constraint matrix</h3>${constraintMatrixHtml(diagnosticCandidate,classes)}<h3>Pass / fail summary</h3><div class="diagnostic-summary"><div class="summary-box"><strong>${best?'Best feasible system':'Closest infeasible system scanned'}</strong><div class="tiny">${diagnosticCandidate.roughLabel||'—'} ${diagnosticCandidate.conc?`with ${formulaPlain(diagnosticCandidate.conc.formula)}`:''}</div></div><div class="summary-box">${passFailSummaryHtml(diagnosticCandidate.details,diagnosticCandidate.classes||classes,false)}</div></div>`:'';
+  const blockerTable=diagnostics.length?`<h3>Feasibility diagnostics: theoretical blockers</h3><div class="table-wrap"><table><thead><tr><th>Class</th><th>Issue</th><th>Explanation</th></tr></thead><tbody>${diagnostics.map(d=>`<tr><td>${d.class}</td><td><span class="badge bad">${d.issue}</span></td><td>${d.detail}</td></tr>`).join('')}</tbody></table></div>`:'<div class="section-note">No theoretical class-level density blocker was detected using the currently allowed feeds. Any remaining infeasibility is coming from the shared formula, ingredient min/max limits, price-driven choice, or fixed ratio/fixed concentrate rules.</div>';
+  diag.innerHTML=diagSummary+blockerTable;
+  renderRankRows(allResults,classes);
+  if(best){best.classes.forEach((cls,idx)=>{const d=best.details[idx]; const tr=document.createElement('tr'); const barClass=d.status==='fail'?'bad':d.status==='relaxed'?'warn':''; tr.innerHTML=`<td>${cls.label}</td><td class="num">${fmt(cls.cp,0)}</td><td class="num">${fmt(d.cpSup,0)}</td><td class="num">${fmt(cls.me,2)}</td><td class="num">${fmt(d.meSup,2)}</td><td class="num">${fmt(cls.dmi,2)}</td><td class="num">${fmt(dmiAllowed(cls,readRules()),2)}</td><td class="num">${fmt(d.totalDm,3)}</td><td><div class="bar"><span class="${barClass}" style="width:${Math.min(100,Math.max(0,d.dmiUse*100))}%"></span></div><div class="tiny num">${pct(d.dmiUse,0)}</div></td><td class="num">${fmt(d.concAsFed,3)}</td><td class="num">${fmt(d.roughAsFed,3)}</td><td class="num">${fmt(d.greenAsFed||0,3)}</td><td class="num">${fmt(d.cost,2)}</td><td>${badge(d.status)}</td>`; detailBody.appendChild(tr);}); const usage=collectUsage(best); const totalCost=usage.reduce((s,u)=>s+u.cost,0); const roughageUse=usage.filter(u=>String(u.category).startsWith('roughage')).sort((a,b)=>b.kg-a.kg); const concentrateUse=usage.filter(u=>String(u.category).startsWith('concentrate')).sort((a,b)=>b.kg-a.kg); crop.innerHTML=`${focusSignal(allResults)}<div class="section-note"><strong>Annual tonnage at current head-counts:</strong> roughage: ${roughageUse.map(u=>`${u.name} ${fmt(u.kg*365/1000,2)} t/yr`).join(', ')||'none'}; concentrate ingredients: ${concentrateUse.map(u=>`${u.name} ${fmt(u.kg*365/1000,2)} t/yr`).join(', ')||'none'}.</div>`; usage.forEach(u=>{const tr=document.createElement('tr'); tr.innerHTML=`<td><strong>${u.name}</strong></td><td>${u.category}</td><td class="num">${fmt(u.kg,3)}</td><td class="num">${fmt(u.kg*365/1000,2)}</td><td class="num">${fmt(u.cost,2)}</td><td class="num">${pct(u.cost/(totalCost||1),0)}</td>`; usageBody.appendChild(tr);});} else {detailBody.innerHTML='<tr><td colspan="14">No feasible selected system. Try mixed roughage, allow different feeds in the mix selector, more DMI relaxation, lower grower ADG, a higher-energy ingredient, or changed fixed ratios.</td></tr>'; crop.innerHTML='<div class="alert warn">Crop decision is blocked under current constraints. Diagnostics above identify which mature/grower classes pass, which fail, and whether the issue is energy density, protein density, fixed ratio, DMI cap, or green-feed capacity.</div>';}
+  applyResponsiveTableLabels($('resultsCard'));
+  applyResponsiveTableLabels(document);
+}
+function cloneIngredients(items){return items.map(x=>({...x}));}
+function rerunForSingleRoughage(classes,ingredients,roughageId,mutator){const cloned=cloneIngredients(ingredients); if(mutator) mutator(cloned.find(x=>x.id===roughageId)); const rules=readRules(); const concItems=cloned.filter(x=>x.active&&x.category==='concentrate'); const r=cloned.find(x=>x.id===roughageId&&x.active); if(!r)return null; return optimizeCandidateSet(classes,concItems,roughageCandidates([r],'noMix',10),Math.max(.5,+$('concStep').value||1),rules)[0];}
+function setupMobileCollapsibles(){
+  const mq=window.matchMedia('(max-width:1180px)');
+  const cards=[...document.querySelectorAll('.mobile-collapsible')];
+  const sync=()=>{
+    const mobile=mq.matches;
+    cards.forEach(card=>{
+      const body=card.querySelector('.collapsible-body');
+      const btn=card.querySelector('.collapse-toggle');
+      if(!body||!btn) return;
+      if(mobile){
+        if(card.dataset.userToggled!=='true') card.classList.add('is-collapsed');
+        const collapsed=card.classList.contains('is-collapsed');
+        btn.textContent=collapsed?'Show':'Hide';
+        btn.setAttribute('aria-expanded', collapsed?'false':'true');
+      }else{
+        card.classList.remove('is-collapsed');
+        btn.textContent='Hide';
+        btn.setAttribute('aria-expanded','true');
+        card.dataset.userToggled='false';
+      }
+    });
+  };
+  cards.forEach(card=>{
+    const btn=card.querySelector('.collapse-toggle');
+    if(!btn || btn.dataset.bound==='true') return;
+    btn.dataset.bound='true';
+    btn.addEventListener('click',()=>{
+      card.dataset.userToggled='true';
+      card.classList.toggle('is-collapsed');
+      sync();
+    });
+  });
+  if(mq.addEventListener) mq.addEventListener('change',sync); else mq.addListener(sync);
+  sync();
+}
+function renderSensitivity(classes,ingredients){const tbody=$('sensitivityTable').querySelector('tbody'); tbody.innerHTML=''; const pctVal=(+$('sensitivityPct').value||0)/100; const roughs=ingredients.filter(x=>x.active&&x.category==='roughage'); for(const r of roughs){const cur=rerunForSingleRoughage(classes,ingredients,r.id,null); const price=rerunForSingleRoughage(classes,ingredients,r.id,it=>{if(it) it.price*=1+pctVal;}); const me=rerunForSingleRoughage(classes,ingredients,r.id,it=>{if(it) it.me*=1-pctVal;}); const signal=(cur&&cur.avgCost!==undefined)?(me&&me.avgCost!==undefined? (cur.status==='strict'?'Robust candidate':'Needs relaxed DMI'):'ME-sensitive / risky'):'Not feasible: no formula meets CP + ME inside the selected rules'; const tr=document.createElement('tr'); tr.innerHTML=`<td><strong>${r.name}</strong></td><td>${cur&&cur.avgCost!==undefined?badge(cur.status):'<span class="badge bad">Fail</span>'}</td><td class="num">${cur&&cur.avgCost!==undefined?fmt(cur.avgCost,2):'—'}</td><td>${price&&price.avgCost!==undefined?badge(price.status):'<span class="badge bad">Fail</span>'}</td><td class="num">${price&&price.avgCost!==undefined?fmt(price.avgCost,2):'—'}</td><td>${me&&me.avgCost!==undefined?badge(me.status):'<span class="badge bad">Fail</span>'}</td><td class="num">${me&&me.avgCost!==undefined?fmt(me.avgCost,2):'—'}</td><td>${signal}</td>`; tbody.appendChild(tr);} applyResponsiveTableLabels($('sensitivityTable').closest('.card')); }
+async function ensureHighs(){if(highsPromise) return highsPromise; if(typeof globalThis.Module!=='function') throw new Error('HiGHS loader not found'); highsPromise=globalThis.Module({locateFile:(file)=>'vendor/highs/'+file, print:()=>{}, printErr:()=>{}}); return highsPromise;}
+function lpSafe(id){return 'x_'+id.replace(/[^A-Za-z0-9_]/g,'_');}
+function term(coef,varName){if(Math.abs(coef)<1e-12) return ''; const sign=coef>=0?'+':'-'; return `${sign} ${Math.abs(coef).toFixed(8).replace(/\.0+$/,'')} ${varName}`;}
+function lpLine(name,coefs,op,rhs){const body=coefs.map(([c,v])=>term(c,v)).filter(Boolean).join(' ')||'0'; return ` ${name}: ${body} ${op} ${rhs}`;}
+function buildLpModel(cls,ingredients,rules){
+  const active=ingredients.filter(x=>x.active); const concs=active.filter(x=>x.category==='concentrate'); const roughs=active.filter(x=>x.category==='roughage'); const vars=active.map(it=>[it,lpSafe(it.id)]); const obj=vars.map(([it,v])=>term(it.price/it.dm,v)).filter(Boolean).join(' ');
+  const lines=['Minimize',` obj: ${obj}`,'Subject To'];
+  lines.push(lpLine('cp',vars.map(([it,v])=>[it.cp*10,v]),'>=',fmt(cls.cp,8)));
+  lines.push(lpLine('me',vars.map(([it,v])=>[it.me/1000,v]),'>=',fmt(cls.me,8)));
+  lines.push(lpLine('dmi',vars.map(([it,v])=>[1,v]),'<=',fmt(dmiAllowed(cls,rules),8)));
+  const greens=active.filter(x=>x.isGreen); if(greens.length) lines.push(lpLine('green_feed_cap',greens.map(it=>[1/it.dm,lpSafe(it.id)]),'<=',fmt(rules.greenMaxKg,8)));
+  if(cls.rule==='fixed_conc') lines.push(lpLine('conc_exact',concs.map(it=>[1/it.dm,lpSafe(it.id)]),'=',fmt(cls.concAsFed,8)));
+  if(cls.rule==='fixed_ratio'){const a=cls.ratio; const coefs=[]; concs.forEach(it=>coefs.push([1-a,lpSafe(it.id)])); roughs.forEach(it=>coefs.push([-a,lpSafe(it.id)])); lines.push(lpLine('ratio_exact',coefs,'=',0));}
+  for(const cat of ['concentrate','roughage']){const items=active.filter(x=>x.category===cat); const sum=items.map(it=>[1,lpSafe(it.id)]); for(const it of items){if(it.max<0.999999){const coefs=[[1,lpSafe(it.id)],...sum.map(([c,v])=>[-it.max*c,v])]; lines.push(lpLine(`max_${lpSafe(it.id)}`,coefs,'<=',0));} if(it.min>1e-9){const coefs=[[1,lpSafe(it.id)],...sum.map(([c,v])=>[-it.min*c,v])]; lines.push(lpLine(`min_${lpSafe(it.id)}`,coefs,'>=',0));}}}
+  lines.push('Bounds'); vars.forEach(([it,v])=>lines.push(` 0 <= ${v}`)); lines.push('End'); return lines.join('\n');
+}
+async function runHighsBenchmark(classes,ingredients,best){
+  const box=$('highsBox'); box.innerHTML='<div class="alert neutral">Loading HiGHS/WASM benchmark…</div>';
+  try{const highs=await ensureHighs(); const rules=readRules(); const rows=[]; let total=0,totalWeight=0; for(const cls of classes){if(cls.weight===0) continue; const model=buildLpModel(cls,ingredients,rules); let sol; try{sol=highs.solve(model,{presolve:'on'});}catch(e){rows.push({class:cls.label,status:'Error',cost:NaN,note:e.message}); continue;} if(sol.Status==='Optimal'){const cost=sol.ObjectiveValue; total+=cost*cls.weight; totalWeight+=cls.weight; const used=Object.entries(sol.Columns).filter(([k,v])=>v.Primal>1e-6).map(([k,v])=>`${k.replace(/^x_/,'').replace(/_/g,' ')} ${fmt(v.Primal,3)} kg DM`).join(', '); rows.push({class:cls.label,status:'Optimal',cost,note:used});} else rows.push({class:cls.label,status:sol.Status,cost:NaN,note:'LP not optimal'});}
+    const avg=total/(totalWeight||1); const gap=best&&Number.isFinite(avg)?(best.avgCost/avg-1):NaN; box.innerHTML=`<div class="kpis"><div class="kpi info"><div class="label">LP lower-bound avg cost</div><div class="value">${Number.isFinite(avg)?money(avg):'—'}</div></div><div class="kpi ${Number.isFinite(gap)&&gap>.1?'warn':'good'}"><div class="label">Cost of universal simplicity</div><div class="value">${Number.isFinite(gap)?pct(gap,1):'—'}</div></div><div class="kpi"><div class="label">HiGHS status</div><div class="value" style="font-size:1.05rem">Loaded</div></div><div class="kpi"><div class="label">Benchmark type</div><div class="value" style="font-size:1.05rem">Class-specific LP</div></div></div><div class="section-note">This lower bound allows class-specific ingredient amounts and is therefore cheaper than or equal to the practical universal production formula. It is a diagnostic, not the recommended farm formula.</div><div class="table-wrap"><table><thead><tr><th>Class</th><th>Status</th><th class="num">LP cost INR/day</th><th>Ingredient DM solution</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r.class}</td><td>${r.status==='Optimal'?badge('benchmark'):'<span class="badge bad">'+r.status+'</span>'}</td><td class="num">${Number.isFinite(r.cost)?fmt(r.cost,2):'—'}</td><td class="tiny">${r.note}</td></tr>`).join('')}</tbody></table></div>`; applyResponsiveTableLabels(box);
+  }catch(e){box.innerHTML=`<div class="alert warn"><strong>HiGHS benchmark could not run.</strong> The production grid optimizer still ran. Reason: ${e.message}. On Netlify, make sure <code>vendor/highs/highs.js</code> and <code>vendor/highs/highs.wasm</code> are uploaded with <code>index.html</code>.</div>`;}
+}
+function clearOutputs(messageHtml=''){
+  if($('summary')) $('summary').innerHTML=messageHtml;
+  ['diagnostics','cropFocus','highsBox','bestSnapshot'].forEach(id=>{if($(id)) $(id).innerHTML='';});
+  ['rankTable','detailTable','usageTable','sensitivityTable'].forEach(id=>{const el=$(id); if(el&&el.querySelector('tbody')) el.querySelector('tbody').innerHTML='';});
+}
+function setRunButtonReady(){const runBtn=$('runBtn'); if(runBtn){runBtn.disabled=false; runBtn.textContent='Run Optimization ›';}}
+function runOptimization(){
+  const runBtn=$('runBtn'); if(runBtn){runBtn.disabled=true; runBtn.textContent='Optimizing…';}
+  $('status').textContent='Optimizing production systems…';
+  setTimeout(()=>{
+    const ingredients=readIngredients(); const rules=readRules();
+    renderRankingFeedFilters(ingredients); setupRankingControls();
+    const concItems=ingredients.filter(x=>x.active&&x.category==='concentrate'); const roughItems=ingredients.filter(x=>x.active&&x.category==='roughage');
+    if(!concItems.length||!roughItems.length){$('status').textContent='Select at least one allowed concentrate and one allowed roughage.'; clearOutputs('<div class="alert bad">Select at least one allowed concentrate and one allowed roughage before optimizing.</div>'); setRunButtonReady(); return;}
+    const classes=buildClasses(ingredients); const mode=$('roughageMode').value;
+    const concStep=FORMULA_STEP(), roughStep=FORMULA_STEP();
+    if($('concStep')) $('concStep').value=concStep;
+    if($('roughStep')) $('roughStep').value=roughStep;
+    let roughCands=roughageCandidates(roughItems,mode,roughStep);
+    let concFracs=generateFractions(concItems.length,concStep,concItems);
+    const validationIssues=validateSetup(ingredients,classes,roughCands,concFracs);
+    if(validationIssues.length){
+      $('status').textContent='Fix setup issues before optimizing.';
+      const msg='<div class="alert bad"><strong>Setup issue(s):</strong><ul>'+validationIssues.map(x=>`<li>${x}</li>`).join('')+'</ul></div>';
+      clearOutputs(msg); setRunButtonReady(); return;
+    }
+    const totalCombos=concFracs.length*roughCands.length;
+    if(totalCombos>5000000){$('status').textContent='Too many 5% formula combinations. Disable some active/allowed feeds and run again.'; clearOutputs('<div class="alert bad"><strong>Too many 5% formula combinations.</strong> Reduce the number of active/allowed concentrates or roughages, then run again. The app no longer coarsens beyond 5% because farm formulas are locked to 5% steps.</div>'); setRunButtonReady(); return;}
+    const allResults=optimizeCandidateSet(classes,concItems,roughCands,concStep,rules);
+    const feasible=allResults.filter(r=>r&&r.avgCost!==undefined).sort((a,b)=>a.avgCost-b.avgCost); const best=feasible[0]||null;
+    const diagnostics=diagnose(classes,ingredients,rules); renderResults(allResults,best,classes,diagnostics,{mode,concStep,roughStep,ingredients,concItems,roughItems,rules,classes}); renderSensitivity(classes,ingredients);
+    $('status').textContent=best?`Done. Best ${best.status==='relaxed'?'relaxed':'strict'} system: ${money(best.avgCost)}/head/day. ${feasible.length} feasible system(s).`:'Done. No feasible universal production system found.';
+    runHighsBenchmark(classes,ingredients,best);
+    setRunButtonReady();
+  },40);
+}
+function exportCsv(){if(!lastResult){runOptimization();return;} const rows=[]; rows.push(['Section','Animal class','Req CP g','Sup CP g','Req ME Mcal','Sup ME Mcal','NRC DMI kg','Allowed DMI kg','Diet DM kg','DMI use %','Conc kg AF','Rough kg AF','Green kg AF','Cost INR/day','Status']); if(lastResult.best){lastResult.best.classes.forEach((cls,idx)=>{const d=lastResult.best.details[idx]; rows.push(['Class ration',cls.label,fmt(cls.cp,0),fmt(d.cpSup,0),fmt(cls.me,2),fmt(d.meSup,2),fmt(cls.dmi,2),fmt(dmiAllowed(cls,readRules()),2),fmt(d.totalDm,3),fmt(d.dmiUse*100,0),fmt(d.concAsFed,3),fmt(d.roughAsFed,3),fmt(d.greenAsFed||0,3),fmt(d.cost,2),d.status]);}); rows.push([]); rows.push(['Ingredient usage','Ingredient','Category','kg AF/day','tonnes/year','INR/day']); collectUsage(lastResult.best).forEach(u=>rows.push(['Ingredient usage',u.name,u.category,fmt(u.kg,3),fmt(u.kg*365/1000,2),fmt(u.cost,2)]));}
+  rows.push([]); rows.push(['Ranked production systems','Rank','Option','Mode','Roughage','Concentrate','Conc INR/head/day','Rough INR/head/day','Total INR/head/day','Status','Worst strict DMI %','Worst relaxed DMI %','Pass/fail summary','Remarks']);
+  const ranked=rankedRowsForDisplay(lastResult.allResults);
+  ranked.forEach((r,i)=>rows.push(['Ranked production systems',i+1,candidateVariantLabel(r),r.roughMode||'',r.rough?formulaPlain(r.rough.formula):(r.roughLabel||''),r.conc?formulaPlain(r.conc.formula):'',r.avgConcCost===undefined?'':fmt(r.avgConcCost,2),r.avgRoughCost===undefined?'':fmt(r.avgRoughCost,2),r.avgCost===undefined?'':fmt(r.avgCost,2),r.avgCost===undefined?'infeasible':r.status,r.worstDmi?fmt(r.worstDmi*100,0):'',r.worstAllowed?fmt(r.worstAllowed*100,0):'',passFailSummaryPlain(r.details,r.classes||lastResult.classes),r.reason||'']));
+  const csv=rows.map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\n'); const blob=new Blob([csv],{type:'text/csv'}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='mesha_optimizer_results.csv'; a.click(); URL.revokeObjectURL(url);}
+function meshaSelfTest(){
+  const report=[]; const ok=(name,cond,detail='')=>report.push({name,pass:!!cond,detail});
+  const ingredients=readIngredients(), rules=readRules(), classes=buildClasses(ingredients);
+  const concItems=ingredients.filter(x=>x.active&&x.category==='concentrate'), roughItems=ingredients.filter(x=>x.active&&x.category==='roughage');
+  const concFracs=generateFractions(concItems.length,Math.max(.5,numVal($('concStep'),1)),concItems); const roughCands=roughageCandidates(roughItems,$('roughageMode').value,Math.max(5,numVal($('roughStep'),10)));
+  const issues=validateSetup(ingredients,classes,roughCands,concFracs); ok('setup validation clean',issues.length===0,issues.join('; '));
+  const results=optimizeCandidateSet(classes,concItems,roughCands,Math.max(.5,numVal($('concStep'),1)),rules);
+  ok('candidate systems generated',results.length>0,`systems=${results.length}`);
+  let invariantErrors=[];
+  for(const r of results){for(const [i,d] of (r.details||[]).entries()){const cls=(r.classes||classes)[i]; if(!cls||cls.weight===0) continue; if(d.status==='fail' && d.totalDm<=dmiAllowed(cls,rules)+1e-9 && (d.greenAsFed||0)<=((rules.greenMaxKg||0)+1e-9)) invariantErrors.push(`${r.roughLabel}: ${cls.label} failed inside relaxed DMI and green cap`); if(d.status!=='fail' && (d.cpSup+1e-6<cls.cp || d.meSup+1e-6<cls.me)) invariantErrors.push(`${r.roughLabel}: ${cls.label} passed with nutrient shortfall`); if(d.status==='strict' && d.totalDm>cls.dmi+1e-9) invariantErrors.push(`${r.roughLabel}: ${cls.label} strict pass over NRC DMI`); if(d.status==='relaxed' && (d.totalDm<=cls.dmi+1e-9 || d.totalDm>dmiAllowed(cls,rules)+1e-9)) invariantErrors.push(`${r.roughLabel}: ${cls.label} relaxed status outside expected DMI band`);}}
+  ok('DMI/nutrient invariants',invariantErrors.length===0,invariantErrors.join('; '));
+  ok('mobile cards labelled',[...document.querySelectorAll('table.responsive-table tbody td')].every(td=>td.hasAttribute('data-label')),'all table cells should have data-label for mobile card layout');
+  return report;
+}
+
+const SCREEN_META={
+  overview:['Feed Optimiser','Set scenario assumptions and review the high-level result.'],
+  ingredients:['Ingredients','Edit nutrition, price, active status, and inclusion limits.'],
+  rules:['Ration Rules','Control fixed concentrates, C:R ratios, and class feeding rules.'],
+  headcounts:['Head Counts','Set economic weights/head counts for average cost and tonnage.'],
+  allowedfeeds:['Allowed Feeds','Choose which feeds are allowed in the optimizer.'],
+  feasibility:['Feasibility','See constraint matrix, pass/fail summaries, and theoretical blockers.'],
+  ranked:['Ranked Systems','Compare production systems and inspect the best ration snapshot.'],
+  reports:['Crop Reports','Review crop-focus signals, ingredient usage, and robustness sensitivity.'],
+  benchmark:['LP Benchmark','Compare the universal formula against the class-specific HiGHS lower bound.']
+};
+function setupScreens(){
+  const screens=[...document.querySelectorAll('.screen[data-screen]')];
+  const navs=[...document.querySelectorAll('[data-screen-target]')];
+  function show(name,updateHash=true){
+    if(!SCREEN_META[name]) name='overview';
+    screens.forEach(s=>s.classList.toggle('active',s.dataset.screen===name));
+    navs.forEach(n=>n.classList.toggle('active',n.dataset.screenTarget===name));
+    const title=$('screenTitle'), sub=$('screenSubtitle');
+    if(title) title.textContent=SCREEN_META[name][0];
+    if(sub) sub.textContent=SCREEN_META[name][1];
+    if(updateHash) history.replaceState(null,'','#'+name);
+    setTimeout(()=>applyResponsiveTableLabels(document),0);
+  }
+  navs.forEach(n=>{
+    if(n.dataset.screenBound==='true') return;
+    n.dataset.screenBound='true';
+    n.addEventListener('click',e=>{
+      e.preventDefault();
+      show(n.dataset.screenTarget);
+    });
+  });
+  const initial=(location.hash||'').replace('#','') || 'overview';
+  show(initial,false);
+  window.meshaShowScreen=show;
+}
+
+
+function setupMobileSidebar(){
+  const btn=$('mobileNavBtn');
+  const backdrop=$('mobileNavBackdrop');
+  const mq=window.matchMedia('(max-width:1180px)');
+  const open=()=>{
+    document.body.classList.add('mobile-nav-open');
+    if(btn) btn.setAttribute('aria-expanded','true');
+  };
+  const close=()=>{
+    document.body.classList.remove('mobile-nav-open');
+    if(btn) btn.setAttribute('aria-expanded','false');
+  };
+  if(btn && btn.dataset.bound!=='true'){
+    btn.dataset.bound='true';
+    btn.addEventListener('click',()=>document.body.classList.contains('mobile-nav-open')?close():open());
+  }
+  if(backdrop && backdrop.dataset.bound!=='true'){
+    backdrop.dataset.bound='true';
+    backdrop.addEventListener('click',close);
+  }
+  document.querySelectorAll('.sidebar [data-screen-target]').forEach(n=>{
+    if(n.dataset.mobileCloseBound==='true') return;
+    n.dataset.mobileCloseBound='true';
+    n.addEventListener('click',()=>{ if(mq.matches) close(); });
+  });
+  if(!window.__meshaMobileEscBound){
+    window.__meshaMobileEscBound=true;
+    document.addEventListener('keydown',e=>{ if(e.key==='Escape') close(); });
+  }
+  const sync=()=>{ if(!mq.matches) close(); };
+  if(mq.addEventListener && !window.__meshaMobileMqBound){
+    window.__meshaMobileMqBound=true;
+    mq.addEventListener('change',sync);
+  }
+  sync();
+}
+
+window.meshaSelfTest=meshaSelfTest;
+$('runBtn').addEventListener('click',runOptimization); $('resetBtn').addEventListener('click',()=>{setDefaults();setupMobileCollapsibles();setupIngredientSearch();setupScreens();setupMobileSidebar();setupRankingControls(); clearOutputs('<div class="alert neutral"><strong>Defaults restored.</strong> Click Run Optimization to calculate ranked systems.</div>'); $('status').textContent='Defaults restored. Ready to run.';}); $('exportBtn').addEventListener('click',exportCsv); setDefaults(); setupMobileCollapsibles(); setupIngredientSearch(); setupScreens(); setupMobileSidebar(); setupRankingControls(); clearOutputs('<div class="alert neutral"><strong>Ready.</strong> Click Run Optimization to calculate ranked systems. Auto-run is disabled so navigation stays responsive on mobile and narrow screens.</div>'); $('status').textContent='Ready. Click Run Optimization.';
+</script>
+</body>
+</html>

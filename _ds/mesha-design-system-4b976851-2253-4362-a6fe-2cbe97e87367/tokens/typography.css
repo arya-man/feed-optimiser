@@ -1,0 +1,70 @@
+/* MESHA Typography Tokens */
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("../assets/fonts/plus-jakarta-sans-400-700-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: optional;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
+    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("../assets/fonts/cormorant-garamond-italic-600-700-latin.woff2") format("woff2");
+  font-weight: 600 700;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
+    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("../assets/fonts/source-serif-4-400-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: optional;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  /* Font stacks */
+  --font-sans:           "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-serif:          "Source Serif 4", Georgia, serif;
+  --font-serif-italic:   "Cormorant Garamond", "Source Serif 4", Georgia, serif;
+
+  /* Scale */
+  --text-xs:    0.72rem;   /* kicker / eyebrow */
+  --text-sm:    0.82rem;   /* label / meta */
+  --text-base:  1rem;      /* body */
+  --text-md:    1.12rem;   /* body+  */
+  --text-lg:    1.25rem;   /* lead small */
+  --text-xl:    1.55rem;   /* lead */
+  --text-2xl:   2.15rem;   /* sub-display */
+  --text-3xl:   2.85rem;   /* section title small */
+  --text-hero:  clamp(3rem, 13vw, 8.45rem); /* hero display */
+
+  /* Line heights */
+  --leading-tight:   0.88;
+  --leading-snug:    0.92;
+  --leading-normal:  1;
+  --leading-body:    1.65;
+  --leading-relaxed: 1.8;
+
+  /* Letter spacing */
+  --tracking-widest:  0.32em;
+  --tracking-wider:   0.28em;
+  --tracking-wide:    0.22em;
+  --tracking-normal:  0.16em;
+  --tracking-snug:    0.12em;
+
+  /* Weights */
+  --weight-medium:    500;
+  --weight-semibold:  600;
+  --weight-bold:      700;
+}

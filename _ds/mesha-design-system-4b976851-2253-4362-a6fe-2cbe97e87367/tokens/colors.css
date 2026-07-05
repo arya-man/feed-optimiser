@@ -1,0 +1,54 @@
+/* MESHA Color Tokens */
+:root {
+  /* Brand primaries */
+  --color-green:        #7AC943;
+  --color-green-72:     rgba(122, 201, 67, 0.72);
+  --color-green-42:     rgba(122, 201, 67, 0.42);
+  --color-green-18:     rgba(122, 201, 67, 0.18);
+  --color-green-08:     rgba(122, 201, 67, 0.08);
+
+  --color-brass:        #B7A66F;
+  --color-brass-72:     rgba(183, 166, 111, 0.72);
+  --color-brass-42:     rgba(183, 166, 111, 0.42);
+  --color-brass-08:     rgba(183, 166, 111, 0.08);
+
+  /* Backgrounds */
+  --color-black:        #000000;
+  --color-near-black:   #030403;
+  --color-ink:          #0A0D09;
+  --color-surface:      rgba(2, 4, 3, 0.34);
+
+  /* Ivory text */
+  --color-ivory:        #F7FFF2;
+  --color-white-88:     rgba(255, 255, 255, 0.88);
+  --color-white-82:     rgba(255, 255, 255, 0.82);
+  --color-white-76:     rgba(255, 255, 255, 0.76);
+  --color-white-68:     rgba(255, 255, 255, 0.68);
+  --color-white-58:     rgba(255, 255, 255, 0.58);
+  --color-white-34:     rgba(255, 255, 255, 0.34);
+  --color-white-14:     rgba(255, 255, 255, 0.14);
+  --color-white-10:     rgba(255, 255, 255, 0.10);
+  --color-white-08:     rgba(255, 255, 255, 0.08);
+
+  /* Semantic aliases */
+  --text-primary:       var(--color-ivory);
+  --text-body:          var(--color-white-82);
+  --text-secondary:     var(--color-white-68);
+  --text-muted:         var(--color-white-58);
+  --text-subtle:        var(--color-white-34);
+  --text-accent:        var(--color-green);
+  --text-accent-dim:    var(--color-green-72);
+  --text-brass:         var(--color-brass);
+
+  --surface-page:       var(--color-black);
+  --surface-section:    var(--color-near-black);
+  --surface-card:       var(--color-surface);
+
+  --border-subtle:      rgba(255, 255, 255, 0.08);
+  --border-default:     rgba(255, 255, 255, 0.10);
+  --border-strong:      rgba(255, 255, 255, 0.14);
+  --border-accent:      rgba(122, 201, 67, 0.28);
+
+  /* Selection */
+  --selection-bg:       rgba(122, 201, 67, 0.32);
+}

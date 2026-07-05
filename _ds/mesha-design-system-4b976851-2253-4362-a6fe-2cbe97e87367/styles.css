@@ -1,0 +1,33 @@
+/* MESHA Design System — global entry point */
+/* Consumers: link this one file to get all tokens, fonts, and utilities */
+
+@import "./tokens/typography.css";
+@import "./tokens/colors.css";
+@import "./tokens/spacing.css";
+@import "./tokens/glass.css";
+@import "./tokens/animation.css";
+
+/* ─── Base reset ── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: #000;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background: var(--surface-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--selection-bg);
+  color: #fff;
+}
+
+*:focus-visible { outline: none; }

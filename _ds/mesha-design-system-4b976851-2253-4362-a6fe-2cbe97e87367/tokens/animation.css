@@ -1,0 +1,84 @@
+/* MESHA Animation Tokens */
+:root {
+  /* Easing */
+  --ease-out-spring:  cubic-bezier(0.16, 1, 0.3, 1); /* @kind other */
+  --ease-out-smooth:  cubic-bezier(0.22, 1, 0.36, 1); /* @kind other */
+  --ease-standard:    ease; /* @kind other */
+
+  /* Durations */
+  --duration-fast:    160ms; /* @kind other */
+  --duration-base:    300ms; /* @kind other */
+  --duration-slow:    600ms; /* @kind other */
+  --duration-story:   3000ms; /* @kind other */
+}
+
+/* ─── Reveal: fade + rise ── triggered by .is-in class ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity  var(--duration-slow) var(--ease-out-spring),
+    transform var(--duration-slow) var(--ease-out-spring);
+  will-change: opacity, transform;
+}
+.reveal.is-in  { opacity: 1; transform: none; }
+.reveal[data-delay="1"] { transition-delay: 0.08s; }
+.reveal[data-delay="2"] { transition-delay: 0.16s; }
+.reveal[data-delay="3"] { transition-delay: 0.24s; }
+
+/* Touch: always visible */
+@media (hover: none), (pointer: coarse) {
+  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
+
+/* ─── Invest shimmer button sweep ── */
+.invest-shimmer-button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.invest-shimmer-button > * { position: relative; z-index: 1; }
+.invest-shimmer-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  transform: translateX(-115%) skewX(-18deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(183, 166, 111, 0.18),
+    rgba(255, 246, 196, 0.34),
+    rgba(245, 200, 75, 0.16),
+    transparent
+  );
+  animation: mesha-button-glint 3.2s ease-in-out infinite;
+}
+@media (hover: none), (pointer: coarse) {
+  .invest-shimmer-button::after { animation: none !important; }
+}
+
+/* ─── Word rise (BlurText) ── */
+.blurtext-word {
+  display: inline-block;
+  white-space: pre-wrap;
+  opacity: 0;
+  animation: mesha-word-rise 0.5s var(--ease-out-spring) both;
+  animation-delay: var(--word-delay, 0s);
+}
+
+/* ─── Keyframes ── */
+@keyframes mesha-button-glint {
+  0%,  48% { transform: translateX(-115%) skewX(-18deg); opacity: 0; }
+  62%       { opacity: 0.92; }
+  78%, 100% { transform: translateX(115%)  skewX(-18deg); opacity: 0; }
+}
+@keyframes mesha-word-rise {
+  from { opacity: 0; transform: translateY(0.5em); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes mesha-hero-drift {
+  0%   { transform: scale(1.025) translate3d(-0.45%, -0.35%, 0); }
+  100% { transform: scale(1.04)  translate3d( 0.45%,  0.35%, 0); }
+}

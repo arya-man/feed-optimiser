@@ -1,0 +1,302 @@
+{
+  "plugins": [
+    "react",
+    "import"
+  ],
+  "rules": {
+    "react/forbid-elements": [
+      "warn",
+      {
+        "forbid": []
+      }
+    ],
+    "no-restricted-imports": [
+      "warn",
+      {
+        "patterns": [
+          {
+            "group": [
+              "components/core/**"
+            ],
+            "message": "Import design-system components from 'index.js', not component internals."
+          }
+        ]
+      }
+    ],
+    "no-restricted-syntax": [
+      "warn",
+      {
+        "selector": "Literal[value=/#[0-9a-fA-F]{3,8}\\b/]",
+        "message": "Raw hex color — use a design-system color token via var()."
+      },
+      {
+        "selector": "Literal[value=/\\b\\d+px\\b/]",
+        "message": "Raw px value — use a design-system spacing token via var()."
+      },
+      {
+        "selector": "Literal[value=/font-family\\s*:\\s*(?!['\\\"]?(?:Plus Jakarta Sans|Cormorant Garamond|Source Serif 4))/i]",
+        "message": "Font not provided by the design system. Available: Plus Jakarta Sans, Cormorant Garamond, Source Serif 4."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute > JSXIdentifier[name!=/^(?:children|variant|size|disabled|onClick|type|className|key|ref|className|style|children)$/]",
+        "message": "<Button> doesn't accept that prop. Declared props: children, variant, size, disabled, onClick, type, className."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:primary|ghost|outline)$/]",
+        "message": "<Button> variant must be one of 'primary' | 'ghost' | 'outline'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:sm|md|lg|xl)$/]",
+        "message": "<Button> size must be one of 'sm' | 'md' | 'lg' | 'xl'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='type'] > Literal[value!=/^(?:button|submit|reset)$/]",
+        "message": "<Button> type must be one of 'button' | 'submit' | 'reset'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='GlassCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:children|variant|radius|padding|className|style|key|ref|className|style|children)$/]",
+        "message": "<GlassCard> doesn't accept that prop. Declared props: children, variant, radius, padding, className, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='GlassCard'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:story|cinema|liquid|liquid-strong|nav)$/]",
+        "message": "<GlassCard> variant must be one of 'story' | 'cinema' | 'liquid' | 'liquid-strong' | 'nav'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='HeroLabelTabs'] > JSXAttribute > JSXIdentifier[name!=/^(?:labels|className|key|ref|className|style|children)$/]",
+        "message": "<HeroLabelTabs> doesn't accept that prop. Declared props: labels, className."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='MeshaMark'] > JSXAttribute > JSXIdentifier[name!=/^(?:compact|className|key|ref|className|style|children)$/]",
+        "message": "<MeshaMark> doesn't accept that prop. Declared props: compact, className."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Nav'] > JSXAttribute > JSXIdentifier[name!=/^(?:links|currentPath|onInvestClick|className|key|ref|className|style|children)$/]",
+        "message": "<Nav> doesn't accept that prop. Declared props: links, currentPath, onInvestClick, className."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/index.js"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ],
+  "x-omelette": {
+    "components": {
+      "Button": {
+        "replaces": []
+      },
+      "GlassCard": {
+        "replaces": []
+      },
+      "HeroLabelTabs": {
+        "replaces": []
+      },
+      "MeshaMark": {
+        "replaces": []
+      },
+      "Nav": {
+        "replaces": []
+      }
+    },
+    "tokens": [
+      "--border-accent",
+      "--border-default",
+      "--border-strong",
+      "--border-subtle",
+      "--color-black",
+      "--color-brass",
+      "--color-brass-08",
+      "--color-brass-42",
+      "--color-brass-72",
+      "--color-green",
+      "--color-green-08",
+      "--color-green-18",
+      "--color-green-42",
+      "--color-green-72",
+      "--color-ink",
+      "--color-ivory",
+      "--color-near-black",
+      "--color-surface",
+      "--color-white-08",
+      "--color-white-10",
+      "--color-white-14",
+      "--color-white-34",
+      "--color-white-58",
+      "--color-white-68",
+      "--color-white-76",
+      "--color-white-82",
+      "--color-white-88",
+      "--content-width",
+      "--duration-base",
+      "--duration-fast",
+      "--duration-slow",
+      "--duration-story",
+      "--ease-out-smooth",
+      "--ease-out-spring",
+      "--ease-standard",
+      "--font-sans",
+      "--font-serif",
+      "--font-serif-italic",
+      "--leading-body",
+      "--leading-normal",
+      "--leading-relaxed",
+      "--leading-snug",
+      "--leading-tight",
+      "--max-width",
+      "--radius-2xl",
+      "--radius-full",
+      "--radius-lg",
+      "--radius-md",
+      "--radius-sm",
+      "--radius-xl",
+      "--safe-width",
+      "--selection-bg",
+      "--space-1",
+      "--space-10",
+      "--space-12",
+      "--space-16",
+      "--space-2",
+      "--space-20",
+      "--space-28",
+      "--space-3",
+      "--space-4",
+      "--space-5",
+      "--space-6",
+      "--space-7",
+      "--space-8",
+      "--surface-card",
+      "--surface-page",
+      "--surface-section",
+      "--text-2xl",
+      "--text-3xl",
+      "--text-accent",
+      "--text-accent-dim",
+      "--text-base",
+      "--text-body",
+      "--text-brass",
+      "--text-hero",
+      "--text-lg",
+      "--text-md",
+      "--text-muted",
+      "--text-primary",
+      "--text-secondary",
+      "--text-sm",
+      "--text-subtle",
+      "--text-xl",
+      "--text-xs",
+      "--tracking-normal",
+      "--tracking-snug",
+      "--tracking-wide",
+      "--tracking-wider",
+      "--tracking-widest",
+      "--weight-bold",
+      "--weight-medium",
+      "--weight-semibold"
+    ],
+    "tokenKinds": {
+      "--font-sans": "font",
+      "--font-serif": "font",
+      "--font-serif-italic": "font",
+      "--text-xs": "font",
+      "--text-sm": "font",
+      "--text-base": "font",
+      "--text-md": "font",
+      "--text-lg": "font",
+      "--text-xl": "font",
+      "--text-2xl": "font",
+      "--text-3xl": "font",
+      "--text-hero": "font",
+      "--leading-tight": "font",
+      "--leading-snug": "font",
+      "--leading-normal": "font",
+      "--leading-body": "font",
+      "--leading-relaxed": "font",
+      "--tracking-widest": "font",
+      "--tracking-wider": "font",
+      "--tracking-wide": "font",
+      "--tracking-normal": "font",
+      "--tracking-snug": "font",
+      "--weight-medium": "font",
+      "--weight-semibold": "font",
+      "--weight-bold": "font",
+      "--color-green": "color",
+      "--color-green-72": "color",
+      "--color-green-42": "color",
+      "--color-green-18": "color",
+      "--color-green-08": "color",
+      "--color-brass": "color",
+      "--color-brass-72": "color",
+      "--color-brass-42": "color",
+      "--color-brass-08": "color",
+      "--color-black": "color",
+      "--color-near-black": "color",
+      "--color-ink": "color",
+      "--color-surface": "color",
+      "--color-ivory": "color",
+      "--color-white-88": "color",
+      "--color-white-82": "color",
+      "--color-white-76": "color",
+      "--color-white-68": "color",
+      "--color-white-58": "color",
+      "--color-white-34": "color",
+      "--color-white-14": "color",
+      "--color-white-10": "color",
+      "--color-white-08": "color",
+      "--text-primary": "font",
+      "--text-body": "font",
+      "--text-secondary": "font",
+      "--text-muted": "font",
+      "--text-subtle": "font",
+      "--text-accent": "font",
+      "--text-accent-dim": "font",
+      "--text-brass": "font",
+      "--surface-page": "color",
+      "--surface-section": "color",
+      "--surface-card": "color",
+      "--border-subtle": "color",
+      "--border-default": "color",
+      "--border-strong": "color",
+      "--border-accent": "color",
+      "--selection-bg": "color",
+      "--space-1": "spacing",
+      "--space-2": "spacing",
+      "--space-3": "spacing",
+      "--space-4": "spacing",
+      "--space-5": "spacing",
+      "--space-6": "spacing",
+      "--space-7": "spacing",
+      "--space-8": "spacing",
+      "--space-10": "spacing",
+      "--space-12": "spacing",
+      "--space-16": "spacing",
+      "--space-20": "spacing",
+      "--space-28": "spacing",
+      "--radius-sm": "radius",
+      "--radius-md": "radius",
+      "--radius-lg": "radius",
+      "--radius-xl": "radius",
+      "--radius-2xl": "radius",
+      "--radius-full": "radius",
+      "--safe-width": "other",
+      "--content-width": "other",
+      "--max-width": "other",
+      "--ease-out-spring": "other",
+      "--ease-out-smooth": "other",
+      "--ease-standard": "other",
+      "--duration-fast": "other",
+      "--duration-base": "other",
+      "--duration-slow": "other",
+      "--duration-story": "other"
+    },
+    "fontFamilies": [
+      "Cormorant Garamond",
+      "Plus Jakarta Sans",
+      "Source Serif 4"
+    ]
+  }
+}
