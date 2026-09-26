@@ -39,6 +39,8 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;max-width:100%;min-height:100%;overflow-x:hidden}
+/* clip (not hidden) on body so it doesn't become a scroll container and break position:sticky */
+body{overflow-x:clip}
 body{
   font-family:'Plus Jakarta Sans',ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   color:var(--ink);
@@ -123,6 +125,7 @@ h1{font-size:1.55rem;line-height:1.08;margin:0;font-weight:930;letter-spacing:-.
 .assumption-grid{display:flex;flex-wrap:wrap;gap:14px 18px}
 .assumption-grid .control{flex:0 1 130px;min-width:0}
 .assumption-grid .control:has(select){flex:1.7 1 230px}
+.assumption-grid .control:has(.feed-toggle){flex:1.7 1 230px}
 .assumption-chip,.control-chip{
   display:flex;flex-direction:column;gap:5px;min-width:0;
   padding:10px 12px;border-left:1px solid rgba(167,243,208,.14);
@@ -200,6 +203,7 @@ tbody tr:hover{background:rgba(124,245,143,.035)}
 #ingredientTable .ing-min,#ingredientTable .ing-cp{min-width:108px!important}
 #ingredientTable .ing-dm{min-width:108px!important}
 #ingredientTable .ing-max{min-width:108px!important}
+#ingredientTable tr.ing-locked{opacity:.6}
 .ingredient-name{display:flex;align-items:center;gap:8px;font-weight:900}
 .feed-icon{width:24px;height:24px;border-radius:9px;display:grid;place-items:center;background:rgba(124,245,143,.12);border:1px solid rgba(124,245,143,.14);font-size:.95rem}
 .badge,.pill,.category-pill{
@@ -233,6 +237,21 @@ tbody tr:hover{background:rgba(124,245,143,.035)}
 .feed-toggle span{font-size:.83rem;font-weight:850}
 .feed-toggle small{display:none}
 .feed-toggle:has(input:checked){background:linear-gradient(180deg,rgba(34,197,94,.16),rgba(34,197,94,.07));border-color:rgba(124,245,143,.28)}
+#classPicker .mix-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;align-items:start}
+.class-card{border:1px solid var(--line);border-radius:13px;background:rgba(9,24,19,.88);padding:9px 11px;display:flex;flex-direction:column;gap:7px;min-width:0}
+.class-card .class-primary{border:0;background:transparent;padding:0;min-width:0}
+.class-sub{display:none;align-items:flex-start;gap:7px;margin-left:4px;padding:2px 0 2px 11px;border-left:2px solid rgba(124,245,143,.28);
+  white-space:normal!important;overflow:visible!important;text-overflow:clip!important;}
+#classPicker.mode-explore .class-sub{display:flex}
+.class-sub.explore-free-toggle input{accent-color:var(--accent);margin:2px 0 0}
+.class-sub.explore-free-toggle span,.class-sub.explore-fixed-note{
+  text-transform:none!important;letter-spacing:0!important;font-weight:600!important;
+  color:var(--muted);font-size:.76rem;line-height:1.3;
+}
+.class-sub.explore-free-toggle small{display:block;font-size:.68rem;font-weight:500;color:var(--muted-2);margin-top:2px}
+.class-sub.explore-free-toggle.is-disabled{opacity:.4;pointer-events:none}
+.class-sub.explore-fixed-note.is-disabled{opacity:.35}
+tr.rule-overridden .small-input{opacity:.45;text-decoration:line-through}
 .collapse-toggle{border:1px solid var(--line);border-radius:10px;background:rgba(9,24,19,.88);color:var(--accent);padding:8px 11px;font-weight:900}
 .mobile-collapsed-hint{display:none;color:var(--muted);font-size:.82rem;margin:6px 0 0}
 .kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:10px 0}
@@ -284,7 +303,7 @@ kbd{font-family:inherit;padding:2px 6px;border-radius:6px;background:rgba(255,25
   .app-shell{display:block}
   .sidebar{display:none}
   .topbar{position:relative;padding:16px}
-  .mobile-top-brand{display:flex;align-items:center;gap:10px;margin-right:auto}
+  .mobile-top-brand{display:flex;align-items:center;gap:10px}
   .workspace{padding:0 14px 22px}
   .hero-strip{grid-template-columns:1fr}
   .assumption-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -317,8 +336,8 @@ kbd{font-family:inherit;padding:2px 6px;border-radius:6px;background:rgba(255,25
   body{font-size:15px}
   .topbar{align-items:flex-start;flex-direction:column}
   .page-title{width:100%}
-  .top-actions{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .top-actions .primary{grid-column:1/-1}
+  .top-actions{width:100%}
+  .top-actions .primary{width:100%}
   .avatar{display:none}
   .scenario-select{width:100%}
   .assumption-grid,.controls{grid-template-columns:1fr}
@@ -578,21 +597,23 @@ button:disabled,input:disabled{cursor:not-allowed;opacity:.65}
   display:none;
   align-items:center;
   justify-content:center;
-  gap:8px;
-  border:1px solid var(--line-strong);
-  border-radius:13px;
-  background:linear-gradient(180deg,rgba(13,34,27,.95),rgba(7,18,14,.95));
+  border:0;
+  background:transparent;
   color:var(--accent);
-  padding:10px 13px;
-  font-weight:950;
-  box-shadow:0 10px 26px rgba(0,0,0,.24);
+  width:34px;
+  height:34px;
+  flex:0 0 auto;
+  font-size:1.35rem;
+  line-height:1;
 }
+.mobile-top-row{display:none}
 .mobile-nav-backdrop{
   display:none;
 }
 @media(max-width:1180px){
   .mobile-screen-tabs{display:none!important}
   .mobile-nav-toggle{display:inline-flex}
+  .mobile-top-row{display:flex;align-items:center;gap:8px}
   .topbar{
     position:sticky;
     top:0;
@@ -647,11 +668,8 @@ button:disabled,input:disabled{cursor:not-allowed;opacity:.65}
   .topbar{
     align-items:stretch;
   }
-  .mobile-nav-toggle{
+  .mobile-top-row{
     align-self:flex-start;
-  }
-  .top-actions{
-    grid-template-columns:1fr 1fr;
   }
 }
 
@@ -993,6 +1011,26 @@ input[type="checkbox"]{accent-color:var(--accent)}
 .alert.good{border-color:rgba(122,201,67,.28)!important;background:rgba(122,201,67,.07)!important}
 .alert.warn,.alert.info{border-color:rgba(183,166,111,.26)!important;background:rgba(183,166,111,.06)!important}
 .alert.bad{border-color:rgba(229,106,90,.28)!important;background:rgba(229,106,90,.07)!important}
+
+/* Herd projection + grow vs buy */
+.hp-grid .control[hidden],.hp-manual[hidden],#hp_out[hidden],#gb_body[hidden],#gb_empty[hidden]{display:none!important}
+.hp-sub{margin:14px 0 6px;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.hp-grid .control{flex:0 1 170px}
+.hp-grid .control:has(select){flex:1.4 1 230px}
+.hp-actions{display:flex;align-items:center;gap:14px;margin-top:14px;flex-wrap:wrap}
+.hp-manual{margin-top:12px}
+.hp-manual table{min-width:0}
+.hp-send{align-self:flex-end}
+.hp-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.hp-chart{--s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500}
+.hp-chart h3{margin:0 0 6px}
+.hp-chart svg{width:100%;height:auto;display:block}
+.hp-chart text{fill:var(--muted);font-size:11px}
+.hp-chart .grid{stroke:var(--line);stroke-width:1}
+.hp-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:4px 0 8px;font-size:.78rem;color:var(--ink-soft)}
+.hp-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.hp-tip{fill:var(--ink)!important;font-weight:700}
+@media (max-width:1180px){.hp-charts{grid-template-columns:minmax(0,1fr)}.hp-grid .control{flex:1 1 140px}}
 </style>
 </head>
 
@@ -1013,9 +1051,12 @@ input[type="checkbox"]{accent-color:var(--accent)}
       <button class="nav-item" type="button" data-screen-target="rules"><span class="ico">⚖</span><span>Ration Rules</span></button>
       <button class="nav-item" type="button" data-screen-target="headcounts"><span class="ico">♙</span><span>Head Counts</span></button>
       <button class="nav-item" type="button" data-screen-target="allowedfeeds"><span class="ico">✓</span><span>Allowed Feeds</span></button>
+      <button class="nav-item" type="button" data-screen-target="classselect"><span class="ico">♟</span><span>Class Selection</span></button>
       <button class="nav-item" type="button" data-screen-target="feasibility"><span class="ico">☑</span><span>Feasibility</span></button>
       <button class="nav-item" type="button" data-screen-target="ranked"><span class="ico">▤</span><span>Ranked Systems</span></button>
       <button class="nav-item" type="button" data-screen-target="reports"><span class="ico">🌾</span><span>Crop Reports</span></button>
+      <button class="nav-item" type="button" data-screen-target="herd"><span class="ico">❖</span><span>Herd Projection</span></button>
+      <button class="nav-item" type="button" data-screen-target="growbuy"><span class="ico">₹</span><span>Grow vs Buy</span></button>
       <button class="nav-item" type="button" data-screen-target="benchmark"><span class="ico">∑</span><span>LP Benchmark</span></button>
     </nav>
     <div class="nav-spacer"></div>
@@ -1024,18 +1065,17 @@ input[type="checkbox"]{accent-color:var(--accent)}
 
   <div class="app-main">
     <header class="topbar">
-      <button class="mobile-nav-toggle" id="mobileNavBtn" type="button" aria-label="Open screen navigation" aria-expanded="false">☰ Screens</button>
-      <div class="page-title">
+      <div class="mobile-top-row">
+        <button class="mobile-nav-toggle" id="mobileNavBtn" type="button" aria-label="Open screen navigation" aria-expanded="false">☰</button>
         <div class="mobile-top-brand"><div class="brand-mark">मे</div><strong>Mesha</strong></div>
-        <div class="title-icon">▥</div>
+      </div>
+      <div class="page-title">
         <div>
           <h1 id="screenTitle">Feed Optimiser</h1>
           <p class="subtitle" id="screenSubtitle">Move between setup, ingredients, rules, feasibility, ranked systems, and crop reports.</p>
         </div>
       </div>
       <div class="top-actions">
-        <button class="secondary" id="exportBtn">Save / Export CSV</button>
-        <button class="ghost" id="resetBtn">Reset</button>
         <button class="primary" id="runBtn">Run Optimization ›</button>
       </div>
     </header>
@@ -1047,9 +1087,12 @@ input[type="checkbox"]{accent-color:var(--accent)}
         <button class="screen-tab" type="button" data-screen-target="rules">Rules</button>
         <button class="screen-tab" type="button" data-screen-target="headcounts">Heads</button>
         <button class="screen-tab" type="button" data-screen-target="allowedfeeds">Feeds</button>
+        <button class="screen-tab" type="button" data-screen-target="classselect">Classes</button>
         <button class="screen-tab" type="button" data-screen-target="feasibility">Feasibility</button>
         <button class="screen-tab" type="button" data-screen-target="ranked">Ranked</button>
         <button class="screen-tab" type="button" data-screen-target="reports">Reports</button>
+        <button class="screen-tab" type="button" data-screen-target="herd">Herd</button>
+        <button class="screen-tab" type="button" data-screen-target="growbuy">Grow/Buy</button>
         <button class="screen-tab" type="button" data-screen-target="benchmark">LP</button>
       </div>
 
@@ -1065,6 +1108,9 @@ input[type="checkbox"]{accent-color:var(--accent)}
           </div>
           <div class="assumption-grid">
             <div class="control"><label>Roughage mode</label><select id="roughageMode"><option value="noMix">One roughage</option><option value="mixAllowed">Mixed roughage</option></select></div>
+            <div class="control"><label>Concentrate mode</label><select id="concMode"><option value="compound">Concentrate (compound blend)</option><option value="grains">Grains (single ingredient)</option></select></div>
+            <div class="control"><label>Optimization mode</label><select id="optMode"><option value="fixed">Fixed rules (current method)</option><option value="explore">Explore (free concentrate for selected classes)</option></select></div>
+            <div class="control"><label>Rice Polish</label><label class="feed-toggle"><input type="checkbox" id="includeRicePolish"><span>Include Rice Polish (40 g/kg)</span></label></div>
             <div class="control"><label>Growing male type</label><select id="growerType"><option>Dairy</option><option>Boer</option><option>Indigenous Local</option></select></div>
             <div class="control"><label>Grower ADG selection</label><select id="growerMode"><option value="strict">250g if row exists; else 200g</option><option value="autoFallback">Auto-fallback if infeasible</option></select></div>
             <div class="control"><label>DMI relaxation %</label><input id="growerRelaxPct" type="number" min="0" max="30" step="1" value="10"></div>
@@ -1083,7 +1129,7 @@ input[type="checkbox"]{accent-color:var(--accent)}
           <div class="card-title"><span class="title-emoji">◎</span><h2>Scenario Overview</h2><span class="badge good">Live</span></div>
           <p class="help">This screen keeps the main levers and high-level outcome together. Use the sidebar for detailed screens.</p>
           <div id="summary"></div>
-          <div class="alert neutral"><strong>Reading feasibility:</strong> <span class="badge good">Strict pass</span> means CP and ME are met within NRC DMI. <span class="badge warn">Relaxed pass</span> means CP and ME are met within NRC DMI plus selected relaxation. <span class="badge bad">Infeasible</span> means at least one selected class cannot pass under current fixed concentrate / ratio / DMI / green-cap rules.</div>
+          <div class="alert neutral"><strong>Reading feasibility:</strong> <span class="badge good">Strict pass</span> means CP and ME are met within NRC DMI. <span class="badge warn">Relaxed pass</span> means CP and ME are met within NRC DMI plus selected relaxation. <span class="badge bad">Infeasible</span> means at least one selected class cannot pass under current fixed concentrate / ratio / DMI / green-cap rules (or, in Explore mode, under the freely optimized concentrate + roughage combination).</div>
         </section>
       </section>
 
@@ -1129,14 +1175,15 @@ input[type="checkbox"]{accent-color:var(--accent)}
       <section class="screen" data-screen="rules">
         <section class="card">
           <div class="card-title"><span class="title-emoji">⚖</span><h2>Ration Rules & Constraints</h2></div>
-          <p class="help">Set exact mature concentrate quantities, fixed lactation/grower ratios, and green-feed limits.</p>
+          <p class="help">Set exact mature concentrate quantities, fixed lactation/grower ratios, and green-feed limits. In Explore mode (Key Assumptions screen), selected mature classes ignore their g/day rule here and let concentrate be freely optimized from 0 g up — pick which classes are free on the Animal Classes screen.</p>
           <div class="table-wrap">
             <table id="rulesTable">
               <thead><tr><th>Class</th><th>Rule</th><th class="num">Value</th></tr></thead>
               <tbody>
                 <tr><td>Maintenance mature doe</td><td>Exact concentrate, g as-fed/day</td><td><input id="maintConcG" class="small-input" type="number" value="250" step="10"></td></tr>
                 <tr><td>Breeding mature doe</td><td>Exact concentrate, g as-fed/day</td><td><input id="breedConcG" class="small-input" type="number" value="350" step="10"></td></tr>
-                <tr><td>Early + late gestation</td><td>Exact concentrate, g as-fed/day</td><td><input id="gestConcG" class="small-input" type="number" value="600" step="10"></td></tr>
+                <tr><td>Early gestation mature doe</td><td>Exact concentrate, g as-fed/day</td><td><input id="earlyGestConcG" class="small-input" type="number" value="400" step="10"></td></tr>
+                <tr><td>Late gestation mature doe</td><td>Exact concentrate, g as-fed/day</td><td><input id="lateGestConcG" class="small-input" type="number" value="600" step="10"></td></tr>
                 <tr><td>Early lactation</td><td>Concentrate share of DM, %</td><td><input id="lactConcRatio" class="small-input" type="number" value="60" min="1" max="99" step="1"></td></tr>
                 <tr><td>Growing males</td><td>Concentrate share of DM, %</td><td><input id="growerConcRatio" class="small-input" type="number" value="80" min="1" max="99" step="1"></td></tr>
               </tbody>
@@ -1171,6 +1218,14 @@ input[type="checkbox"]{accent-color:var(--accent)}
           <div class="card-title"><span class="title-emoji">☘</span><h2>Allowed Feeds in Mix</h2></div>
           <p class="help">Choose exactly which feeds can be used in optimization without deleting their nutrition data.</p>
           <div id="mixPicker" class="mix-picker"></div>
+        </section>
+      </section>
+
+      <section class="screen" data-screen="classselect">
+        <section class="card">
+          <div class="card-title"><span class="title-emoji">♟</span><h2>Animal Classes in This Run</h2></div>
+          <p class="help">Pick a mode, then fine-tune which classes the optimiser must feed. Excluded classes are ignored like weight-zero classes; head counts are kept for when you re-include them.</p>
+          <div id="classPicker" class="mix-picker"></div>
         </section>
       </section>
 
@@ -1217,12 +1272,12 @@ input[type="checkbox"]{accent-color:var(--accent)}
               <div class="combo-total" id="roughageComboTotal">Total: —</div>
             </div>
           </div>
-          <div class="section-note" id="rankingModeNote">All ranking and builder formulas use locked 5% composition steps. Cheapest concentrate/roughage views still only show full systems that satisfy all constraints.</div>
+          <div class="section-note" id="rankingModeNote">All ranking and builder formulas are optimized in locked 5% dry-matter steps, shown here as as-fed %. Cheapest concentrate/roughage views still only show full systems that satisfy all constraints.</div>
           <div class="results-layout">
             <section class="card" style="box-shadow:none;background:transparent;border:0;padding:0 0 0 18px">
               <div class="table-wrap">
                 <table id="rankTable">
-                  <thead><tr><th>Rank</th><th>Option</th><th>Mode</th><th>Roughage system</th><th>Concentrate formula</th><th class="num">Conc ₹/head</th><th class="num">Rough ₹/head</th><th class="num">Total ₹/head</th><th class="num">Worst strict DMI</th><th class="num">Worst relaxed DMI</th><th>Status</th><th>Pass / fail summary</th><th>Remarks</th></tr></thead>
+                  <thead><tr><th>Rank</th><th>Option</th><th>Mode</th><th>Roughage system (as-fed %)</th><th>Concentrate formula (as-fed %)</th><th class="num">Conc ₹/head</th><th class="num">Rough ₹/head</th><th class="num">Total ₹/head</th><th class="num">Worst strict DMI</th><th class="num">Worst relaxed DMI</th><th>Status</th><th>Pass / fail summary</th><th>Remarks</th></tr></thead>
                   <tbody></tbody>
                 </table>
               </div>
@@ -1271,6 +1326,121 @@ input[type="checkbox"]{accent-color:var(--accent)}
         </div>
       </section>
 
+      <section class="screen" data-screen="herd">
+        <section class="card">
+          <div class="card-title"><span class="title-emoji">❖</span><h2>Herd Projection</h2><span class="badge info">Standalone</span></div>
+          <p class="help">Start with a herd of X animals, let it breed on the 8-month cycle with no culling, and see how the herd and its grain / roughage requirement compound year by year. This screen runs on its own — it never changes the optimiser unless you press a “send” button.</p>
+          <div class="hp-sub">Starting herd</div>
+          <div class="assumption-grid hp-grid">
+            <div class="control"><label>Starting herd X</label><input id="hp_X" type="number" min="100" step="500" value="10000"></div>
+            <div class="control"><label>X means</label><select id="hp_startMode"><option value="does">X adult does, spread across the cycle</option><option value="stable">X total head, at the stable herd mix</option></select></div>
+            <div class="control"><label>Years to project</label><input id="hp_years" type="number" min="1" max="10" step="1" value="5"></div>
+          </div>
+          <div class="hp-sub">Doe cycle (months)</div>
+          <div class="assumption-grid hp-grid">
+            <div class="control"><label>Flushing</label><input id="hp_flushM" type="number" min="0.5" step="0.5" value="1"></div>
+            <div class="control"><label>Early gestation</label><input id="hp_earlyM" type="number" min="0.5" step="0.5" value="3"></div>
+            <div class="control"><label>Late gestation</label><input id="hp_lateM" type="number" min="0.5" step="0.5" value="2"></div>
+            <div class="control"><label>Lactation</label><input id="hp_lactM" type="number" min="0.5" step="0.5" value="1.5"></div>
+            <div class="control"><label>Rest</label><input id="hp_restM" type="number" min="0" step="0.5" value="0.5"></div>
+            <div class="control"><label>Cycle length</label><input id="hp_cycleTotal" disabled value="8 months"></div>
+          </div>
+          <div class="hp-sub">Reproduction</div>
+          <div class="assumption-grid hp-grid">
+            <div class="control"><label>Kidding success per cycle %</label><input id="hp_kidSuccess" type="number" min="0" max="100" step="1" value="80"></div>
+            <div class="control"><label>Litter size (kids per kidding)</label><input id="hp_litter" type="number" min="0" max="4" step="0.1" value="1.7"></div>
+            <div class="control"><label>Male share of kids %</label><input id="hp_maleShare" type="number" min="0" max="100" step="1" value="50"></div>
+            <div class="control"><label>Bucks: does per buck</label><input id="hp_buckRatio" type="number" min="1" step="1" value="25"></div>
+          </div>
+          <div class="hp-sub">Growth</div>
+          <div class="assumption-grid hp-grid">
+            <div class="control"><label>Weaning age (months)</label><input id="hp_weanM" type="number" min="0.5" step="0.5" value="2"></div>
+            <div class="control"><label>Weaning weight kg</label><input id="hp_weanKg" type="number" min="5" max="20" step="1" value="10"></div>
+            <div class="control"><label>Male sale weight kg</label><input id="hp_saleKg" type="number" min="20" max="60" step="1" value="40"></div>
+            <div class="control"><label>Male ADG g/day</label><select id="hp_maleAdg"><option>100</option><option>150</option><option selected>200</option><option>250</option></select></div>
+            <div class="control"><label>Doeling ADG g/day</label><select id="hp_doelAdg"><option>25</option><option selected>100</option><option>150</option><option>200</option></select></div>
+            <div class="control"><label>Doelings join breeding at (months)</label><input id="hp_matureM" type="number" min="4" max="24" step="0.5" value="10"></div>
+          </div>
+          <div class="hp-sub">Losses (all 0 by default)</div>
+          <div class="assumption-grid hp-grid">
+            <div class="control"><label>Pre-weaning kid loss %</label><input id="hp_preMort" type="number" min="0" max="60" step="1" value="0"></div>
+            <div class="control"><label>Post-weaning loss % / year</label><input id="hp_postMort" type="number" min="0" max="60" step="1" value="0"></div>
+            <div class="control"><label>Adult loss % / year</label><input id="hp_adultMort" type="number" min="0" max="60" step="1" value="0"></div>
+          </div>
+          <div class="hp-sub">Ration rules used only in this planner</div>
+          <div class="assumption-grid hp-grid">
+            <div class="control"><label>Doelings: concentrate share of DM %</label><input id="hp_doelRatio" type="number" min="0" max="100" step="5" value="50"></div>
+            <div class="control"><label>Bucks: concentrate g as-fed/day</label><input id="hp_buckConcG" type="number" min="0" step="10" value="350"></div>
+            <div class="control"><label>Other classes</label><input disabled value="Ration Rules tab (same values)"></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-title"><span class="title-emoji">☘</span><h2>Feed System for the Projection</h2><span class="badge neutral">Maize always in the concentrate</span></div>
+          <p class="help">Grain and roughage tonnes depend on which formulas you feed, so pick one here. The herd's nutrient demand (ME, CP) does not depend on this choice — only how it is met.</p>
+          <div class="assumption-grid hp-grid">
+            <div class="control"><label>Feed system</label><select id="hp_feedMode"><option value="auto">Auto: maize + cheapest protein meal, one roughage</option><option value="opt">From last optimiser run (with maize)</option><option value="manual">Manual formulas</option></select></div>
+            <div class="control" id="hp_autoBox"><label>Concentrate CP % of DM</label><input id="hp_autoCp" type="number" min="10" max="40" step="0.5" value="18"></div>
+            <div class="control" id="hp_autoRoughBox"><label>Roughage</label><select id="hp_autoRough"></select></div>
+            <div class="control" id="hp_optBox"><label>Ranked system</label><select id="hp_optPick"></select></div>
+          </div>
+          <div id="hp_manual" class="hp-manual"></div>
+          <div id="hp_feedNote"></div>
+          <div class="hp-actions"><button class="primary" id="hp_run" type="button">Run projection ›</button><span class="tiny" id="hp_status">Not run yet.</span></div>
+        </section>
+
+        <div id="hp_out" hidden>
+          <section class="card">
+            <div class="card-title"><span class="title-emoji">◎</span><h2>Result</h2></div>
+            <div id="hp_kpis"></div>
+            <div id="hp_verdict"></div>
+          </section>
+          <section class="card">
+            <div class="card-title"><span class="title-emoji">▤</span><h2>Year by Year</h2></div>
+            <div class="table-wrap"><table id="hp_yearTable"><thead></thead><tbody></tbody></table></div>
+            <p class="help">Growth = end-of-year herd ÷ previous end-of-year herd (year 1 is against the starting herd). Grain and roughage tonnes are DM unless marked AF (as-fed). ME demand is what the herd must eat whichever feed is used.</p>
+          </section>
+          <section class="card">
+            <div class="card-title"><span class="title-emoji">📈</span><h2>Charts</h2></div>
+            <div class="hp-charts"><div id="hp_chartHerd"></div><div id="hp_chartFeed"></div></div>
+          </section>
+          <section class="card">
+            <div class="card-title"><span class="title-emoji">🌾</span><h2>Ingredient Tonnage per Year (as-fed)</h2></div>
+            <div class="table-wrap"><table id="hp_ingTable"><thead></thead><tbody></tbody></table></div>
+          </section>
+          <section class="card">
+            <div class="card-title"><span class="title-emoji">♙</span><h2>Herd Stages in One Year</h2></div>
+            <div class="assumption-grid hp-grid">
+              <div class="control"><label>Year</label><select id="hp_stageYear"></select></div>
+              <div class="control hp-send"><label>&nbsp;</label><button type="button" id="hp_send" class="icon-btn">Send this year's head counts to optimiser</button></div>
+            </div>
+            <div class="table-wrap"><table id="hp_stageTable"><thead><tr><th>Stage</th><th class="num">Avg heads</th><th class="num">% of herd</th><th class="num">NRC DMI kg</th><th class="num">Conc kg DM</th><th class="num">Rough kg DM</th><th class="num">Total kg DM</th><th>DMI check</th><th class="num">Grain t DM/yr</th><th class="num">Rough t DM/yr</th></tr></thead><tbody></tbody></table></div>
+            <p class="help" id="hp_sendNote">“Send” fills the Head Counts tab: flushing→breeding, early/late gestation, lactation, rest+open→maintenance, male weight bands→the nearest grower class. Doelings, bucks and pre-weaning kids have no optimiser class, so they are not sent.</p>
+          </section>
+          <section class="card">
+            <div class="card-title"><span class="title-emoji">⚖</span><h2>How much does the feed choice change the requirement?</h2></div>
+            <p class="help">Same herd and same concentrate, different single roughages — for the year selected above.</p>
+            <div class="table-wrap"><table id="hp_compareTable"><thead><tr><th>Roughage</th><th class="num">Grain t AF</th><th class="num">Rough t DM</th><th class="num">Rough t AF</th><th class="num">Feed ₹ lakh</th><th class="num">₹/head/day</th><th class="num">vs selected system</th></tr></thead><tbody></tbody></table></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="growbuy">
+        <section class="card">
+          <div class="card-title"><span class="title-emoji">₹</span><h2>Grow vs Buy Roughage</h2><span class="badge warn">Placeholder farm numbers</span></div>
+          <p class="help">Uses the roughage tonnage from the Herd Projection for each roughage in the chosen feed system. Yield, cultivation, lease and fixed-cost values below are <strong>placeholders</strong> — replace them with your farm's numbers. Grain is not analysed: it is bought at commodity prices.</p>
+          <div id="gb_empty" class="alert neutral">Run the Herd Projection first.</div>
+          <div id="gb_body" hidden>
+            <div class="table-wrap"><table id="gb_inputs"><thead><tr><th>Roughage</th><th class="num">Share of rough DM</th><th class="num">Market ₹/kg AF</th><th class="num">Transport ₹/kg AF</th><th>Buy only</th><th class="num">Yield t DM/ha/yr</th><th class="num">Cultivation ₹/ha/yr</th><th class="num">Lease ₹/ha/yr</th><th class="num">Loss %</th><th class="num">Fixed ₹/yr</th></tr></thead><tbody></tbody></table></div>
+            <div class="hp-actions"><button class="primary" id="gb_calc" type="button">Calculate ›</button></div>
+            <h3>Crossover summary</h3>
+            <div class="table-wrap"><table id="gb_summary"><thead><tr><th>Roughage</th><th class="num">Market ₹/kg DM</th><th class="num">Own variable ₹/kg DM</th><th class="num">Break-even t DM/yr</th><th class="num">Break-even herd (head)</th><th>First year growing pays</th><th class="num">Own full cost ₹/kg DM (final yr)</th><th class="num">Buy-price crossover ₹/kg AF</th><th>Optimiser price</th></tr></thead><tbody></tbody></table></div>
+            <h3>Year by year</h3>
+            <div class="table-wrap"><table id="gb_years"><thead><tr><th>Roughage</th><th>Year</th><th class="num">t DM needed</th><th class="num">Hectares</th><th class="num">Own ₹/kg DM</th><th class="num">Market ₹/kg DM</th><th class="num">Saving ₹ lakh</th><th>Verdict</th></tr></thead><tbody></tbody></table></div>
+          </div>
+        </section>
+      </section>
+
       <section class="screen" data-screen="benchmark">
         <section class="card">
           <div class="card-title"><span class="title-emoji">∑</span><h2>HiGHS LP Benchmark</h2></div>
@@ -1285,7 +1455,8 @@ input[type="checkbox"]{accent-color:var(--accent)}
 
 <script src="vendor/highs/highs.js"></script>
 <script>
-const DATA = {"mature":{"maintenance":{"type":"Nondairy","stage":"Maintenance","phase":null,"kidClass":null,"bw":50,"milk":null,"adg":null,"dmi":0.99,"me":1.9,"cp20":71,"energyConc":1.91,"ca":1.9,"p":1.5},"breeding":{"type":"Nondairy","stage":"Breeding","phase":null,"kidClass":null,"bw":50,"milk":null,"adg":null,"dmi":1.09,"me":2.09,"cp20":79,"energyConc":1.91,"ca":2,"p":1.6},"earlyGestationTwins":{"type":"Nondairy","stage":"Gestation","phase":"Early","kidClass":"Twin kids","bw":50,"milk":null,"adg":31,"dmi":1.25,"me":2.4,"cp20":124,"energyConc":1.91,"ca":5.7,"p":3.2},"lateGestationTwins":{"type":"Nondairy","stage":"Gestation","phase":"Late","kidClass":"Twin kids","bw":50,"milk":null,"adg":125,"dmi":1.34,"me":3.21,"cp20":183,"energyConc":2.39,"ca":5.9,"p":3.3}},"lactationRows":[{"type":"Nondairy","stage":"Lactation","phase":"Early","kidClass":"Single kid","bw":50,"milk":0.9,"adg":-25,"dmi":1.36,"me":2.6,"cp20":153,"energyConc":1.91,"ca":5.5,"p":3.5},{"type":"Nondairy","stage":"Lactation","phase":"Early","kidClass":"Twin kids","bw":50,"milk":1.51,"adg":-50,"dmi":1.54,"me":2.94,"cp20":202,"energyConc":1.91,"ca":8.9,"p":5.3},{"type":"Nondairy","stage":"Lactation","phase":"Early","kidClass":"Three or more kids","bw":50,"milk":1.96,"adg":-75,"dmi":1.61,"me":3.08,"cp20":233,"energyConc":1.91,"ca":12.1,"p":6.9}],"growerRows":[{"type":"Dairy","bw":15,"adg":0,"dmi":0.47,"me":1.14,"cp20":35,"energyConc":2.39,"ca":1.2,"p":0.8},{"type":"Dairy","bw":15,"adg":25,"dmi":0.53,"me":1.27,"cp20":46,"energyConc":2.39,"ca":1.8,"p":1.1},{"type":"Dairy","bw":15,"adg":100,"dmi":0.54,"me":1.69,"cp20":78,"energyConc":2.87,"ca":3.7,"p":1.8},{"type":"Dairy","bw":15,"adg":150,"dmi":0.62,"me":1.96,"cp20":100,"energyConc":2.87,"ca":5,"p":2.4},{"type":"Dairy","bw":15,"adg":200,"dmi":0.7,"me":2.24,"cp20":121,"energyConc":2.87,"ca":6.4,"p":2.9},{"type":"Dairy","bw":20,"adg":0,"dmi":0.79,"me":1.41,"cp20":43,"energyConc":1.91,"ca":1.6,"p":1.2},{"type":"Dairy","bw":20,"adg":25,"dmi":0.64,"me":1.55,"cp20":54,"energyConc":2.39,"ca":2,"p":1.2},{"type":"Dairy","bw":20,"adg":100,"dmi":0.63,"me":1.96,"cp20":86,"energyConc":2.87,"ca":3.8,"p":1.9},{"type":"Dairy","bw":20,"adg":150,"dmi":0.71,"me":2.24,"cp20":108,"energyConc":2.87,"ca":5.2,"p":2.5},{"type":"Dairy","bw":20,"adg":200,"dmi":0.79,"me":2.51,"cp20":130,"energyConc":2.87,"ca":6.5,"p":3},{"type":"Dairy","bw":20,"adg":250,"dmi":0.87,"me":2.79,"cp20":151,"energyConc":2.87,"ca":7.8,"p":3.6},{"type":"Dairy","bw":25,"adg":0,"dmi":0.93,"me":1.67,"cp20":51,"energyConc":1.91,"ca":1.8,"p":1.4},{"type":"Dairy","bw":25,"adg":25,"dmi":0.74,"me":1.8,"cp20":62,"energyConc":2.39,"ca":2.1,"p":1.4},{"type":"Dairy","bw":25,"adg":100,"dmi":0.92,"me":2.22,"cp20":94,"energyConc":2.39,"ca":4.2,"p":2.3},{"type":"Dairy","bw":25,"adg":150,"dmi":0.8,"me":2.49,"cp20":116,"energyConc":2.87,"ca":5.3,"p":2.6},{"type":"Dairy","bw":25,"adg":200,"dmi":0.88,"me":2.77,"cp20":137,"energyConc":2.87,"ca":6.6,"p":3.2},{"type":"Dairy","bw":25,"adg":250,"dmi":0.96,"me":3.05,"cp20":159,"energyConc":2.87,"ca":7.9,"p":3.7},{"type":"Dairy","bw":30,"adg":0,"dmi":1.07,"me":1.91,"cp20":59,"energyConc":1.91,"ca":2,"p":1.6},{"type":"Dairy","bw":30,"adg":25,"dmi":1.15,"me":2.05,"cp20":69,"energyConc":1.91,"ca":2.7,"p":1.9},{"type":"Dairy","bw":30,"adg":100,"dmi":1.02,"me":2.46,"cp20":102,"energyConc":2.39,"ca":4.4,"p":2.4},{"type":"Dairy","bw":30,"adg":150,"dmi":1.13,"me":2.74,"cp20":123,"energyConc":2.39,"ca":5.7,"p":3},{"type":"Dairy","bw":30,"adg":200,"dmi":0.96,"me":3.01,"cp20":145,"energyConc":2.87,"ca":6.7,"p":3.3},{"type":"Dairy","bw":30,"adg":250,"dmi":1.04,"me":3.29,"cp20":166,"energyConc":2.87,"ca":8.1,"p":3.8},{"type":"Dairy","bw":30,"adg":300,"dmi":1.12,"me":3.57,"cp20":188,"energyConc":2.87,"ca":9.4,"p":4.4},{"type":"Dairy","bw":35,"adg":0,"dmi":1.2,"me":2.14,"cp20":66,"energyConc":1.91,"ca":2.2,"p":1.7},{"type":"Dairy","bw":35,"adg":25,"dmi":1.28,"me":2.28,"cp20":77,"energyConc":1.91,"ca":2.9,"p":2.1},{"type":"Dairy","bw":35,"adg":100,"dmi":1.12,"me":2.7,"cp20":109,"energyConc":2.39,"ca":4.5,"p":2.6},{"type":"Dairy","bw":35,"adg":150,"dmi":1.23,"me":2.97,"cp20":130,"energyConc":2.39,"ca":5.9,"p":3.2},{"type":"Dairy","bw":35,"adg":200,"dmi":1.35,"me":3.25,"cp20":152,"energyConc":2.39,"ca":7.3,"p":3.8},{"type":"Dairy","bw":35,"adg":250,"dmi":1.12,"me":3.52,"cp20":174,"energyConc":2.87,"ca":8.2,"p":4},{"type":"Dairy","bw":35,"adg":300,"dmi":1.2,"me":3.8,"cp20":195,"energyConc":2.87,"ca":9.5,"p":4.5},{"type":"Dairy","bw":40,"adg":0,"dmi":1.32,"me":2.37,"cp20":73,"energyConc":1.91,"ca":2.3,"p":1.9},{"type":"Dairy","bw":40,"adg":25,"dmi":1.41,"me":2.51,"cp20":83,"energyConc":1.91,"ca":3.1,"p":2.3},{"type":"Dairy","bw":40,"adg":100,"dmi":1.21,"me":2.92,"cp20":116,"energyConc":2.39,"ca":4.6,"p":2.7},{"type":"Dairy","bw":40,"adg":150,"dmi":1.32,"me":3.2,"cp20":137,"energyConc":2.39,"ca":6,"p":3.3},{"type":"Dairy","bw":40,"adg":200,"dmi":1.44,"me":3.47,"cp20":159,"energyConc":2.39,"ca":7.4,"p":3.9},{"type":"Dairy","bw":40,"adg":250,"dmi":1.56,"me":3.75,"cp20":181,"energyConc":2.39,"ca":8.8,"p":4.5},{"type":"Dairy","bw":40,"adg":300,"dmi":1.28,"me":4.03,"cp20":202,"energyConc":2.87,"ca":9.6,"p":4.6},{"type":"Boer","bw":15,"adg":0,"dmi":0.54,"me":0.96,"cp20":35,"energyConc":1.91,"ca":1.2,"p":0.9},{"type":"Boer","bw":15,"adg":25,"dmi":0.45,"me":1.1,"cp20":50,"energyConc":2.39,"ca":1.7,"p":1},{"type":"Boer","bw":15,"adg":100,"dmi":0.48,"me":1.51,"cp20":95,"energyConc":2.87,"ca":3.6,"p":1.7},{"type":"Boer","bw":15,"adg":150,"dmi":0.56,"me":1.79,"cp20":125,"energyConc":2.87,"ca":5,"p":2.3},{"type":"Boer","bw":15,"adg":200,"dmi":0.64,"me":2.06,"cp20":155,"energyConc":2.87,"ca":6.3,"p":2.8},{"type":"Boer","bw":20,"adg":0,"dmi":0.67,"me":1.19,"cp20":43,"energyConc":1.91,"ca":1.4,"p":1},{"type":"Boer","bw":20,"adg":25,"dmi":0.75,"me":1.33,"cp20":58,"energyConc":1.91,"ca":2.2,"p":1.4},{"type":"Boer","bw":20,"adg":100,"dmi":0.72,"me":1.74,"cp20":103,"energyConc":2.39,"ca":4,"p":2},{"type":"Boer","bw":20,"adg":150,"dmi":0.64,"me":2.02,"cp20":133,"energyConc":2.87,"ca":5.1,"p":2.4},{"type":"Boer","bw":20,"adg":200,"dmi":0.72,"me":2.3,"cp20":163,"energyConc":2.87,"ca":6.4,"p":2.9},{"type":"Boer","bw":20,"adg":250,"dmi":0.8,"me":2.57,"cp20":194,"energyConc":2.87,"ca":7.7,"p":3.5},{"type":"Boer","bw":25,"adg":0,"dmi":0.79,"me":1.41,"cp20":51,"energyConc":1.91,"ca":1.6,"p":1.2},{"type":"Boer","bw":25,"adg":25,"dmi":0.87,"me":1.55,"cp20":66,"energyConc":1.91,"ca":2.3,"p":1.5},{"type":"Boer","bw":25,"adg":100,"dmi":0.81,"me":1.96,"cp20":111,"energyConc":2.39,"ca":4.1,"p":2.1},{"type":"Boer","bw":25,"adg":150,"dmi":0.93,"me":2.24,"cp20":141,"energyConc":2.39,"ca":5.5,"p":2.8},{"type":"Boer","bw":25,"adg":200,"dmi":0.79,"me":2.51,"cp20":171,"energyConc":2.87,"ca":6.5,"p":3},{"type":"Boer","bw":25,"adg":250,"dmi":0.87,"me":2.79,"cp20":201,"energyConc":2.87,"ca":7.8,"p":3.6},{"type":"Boer","bw":30,"adg":0,"dmi":0.9,"me":1.62,"cp20":59,"energyConc":1.91,"ca":1.8,"p":1.3},{"type":"Boer","bw":30,"adg":25,"dmi":0.98,"me":1.75,"cp20":74,"energyConc":1.91,"ca":2.5,"p":1.7},{"type":"Boer","bw":30,"adg":100,"dmi":0.9,"me":2.17,"cp20":119,"energyConc":2.39,"ca":4.2,"p":2.3},{"type":"Boer","bw":30,"adg":150,"dmi":1.01,"me":2.44,"cp20":149,"energyConc":2.39,"ca":5.6,"p":2.9},{"type":"Boer","bw":30,"adg":200,"dmi":1.13,"me":2.72,"cp20":179,"energyConc":2.39,"ca":7,"p":3.5},{"type":"Boer","bw":30,"adg":250,"dmi":0.94,"me":3,"cp20":209,"energyConc":2.87,"ca":7.9,"p":3.7},{"type":"Boer","bw":30,"adg":300,"dmi":1.02,"me":3.27,"cp20":239,"energyConc":2.87,"ca":9.3,"p":4.3},{"type":"Boer","bw":35,"adg":0,"dmi":1.01,"me":1.81,"cp20":66,"energyConc":1.91,"ca":1.9,"p":1.5},{"type":"Boer","bw":35,"adg":25,"dmi":1.09,"me":1.95,"cp20":81,"energyConc":1.91,"ca":2.6,"p":1.8},{"type":"Boer","bw":35,"adg":100,"dmi":1.34,"me":2.37,"cp20":126,"energyConc":1.91,"ca":4.8,"p":2.9},{"type":"Boer","bw":35,"adg":150,"dmi":1.09,"me":2.64,"cp20":156,"energyConc":2.39,"ca":5.7,"p":3},{"type":"Boer","bw":35,"adg":200,"dmi":1.21,"me":2.92,"cp20":186,"energyConc":2.39,"ca":7.1,"p":3.6},{"type":"Boer","bw":35,"adg":250,"dmi":1.33,"me":3.19,"cp20":216,"energyConc":2.39,"ca":8.5,"p":4.2},{"type":"Boer","bw":35,"adg":300,"dmi":1.09,"me":3.47,"cp20":246,"energyConc":2.87,"ca":9.3,"p":4.4},{"type":"Boer","bw":40,"adg":0,"dmi":1.12,"me":2,"cp20":73,"energyConc":1.91,"ca":2.1,"p":1.6},{"type":"Boer","bw":40,"adg":25,"dmi":1.2,"me":2.14,"cp20":88,"energyConc":1.91,"ca":2.8,"p":2},{"type":"Boer","bw":40,"adg":100,"dmi":1.45,"me":2.56,"cp20":133,"energyConc":1.91,"ca":5,"p":3},{"type":"Boer","bw":40,"adg":150,"dmi":1.17,"me":2.83,"cp20":163,"energyConc":2.39,"ca":5.8,"p":3.1},{"type":"Boer","bw":40,"adg":200,"dmi":1.29,"me":3.11,"cp20":193,"energyConc":2.39,"ca":7.2,"p":3.7},{"type":"Boer","bw":40,"adg":250,"dmi":1.41,"me":3.38,"cp20":223,"energyConc":2.39,"ca":8.6,"p":4.3},{"type":"Boer","bw":40,"adg":300,"dmi":1.52,"me":3.66,"cp20":253,"energyConc":2.39,"ca":9.9,"p":5},{"type":"Indigenous Local","bw":15,"adg":0,"dmi":0.54,"me":0.96,"cp20":35,"energyConc":1.91,"ca":1.2,"p":0.9},{"type":"Indigenous Local","bw":15,"adg":25,"dmi":0.45,"me":1.08,"cp20":46,"energyConc":2.39,"ca":1.7,"p":1},{"type":"Indigenous Local","bw":15,"adg":100,"dmi":0.59,"me":1.43,"cp20":78,"energyConc":2.39,"ca":3.8,"p":1.9},{"type":"Indigenous Local","bw":15,"adg":150,"dmi":0.53,"me":1.67,"cp20":100,"energyConc":2.87,"ca":4.9,"p":2.2},{"type":"Indigenous Local","bw":15,"adg":200,"dmi":0.6,"me":1.91,"cp20":121,"energyConc":2.87,"ca":6.2,"p":2.8},{"type":"Indigenous Local","bw":20,"adg":0,"dmi":0.67,"me":1.19,"cp20":43,"energyConc":1.91,"ca":1.4,"p":1},{"type":"Indigenous Local","bw":20,"adg":25,"dmi":0.74,"me":1.31,"cp20":54,"energyConc":1.91,"ca":2.1,"p":1.4},{"type":"Indigenous Local","bw":20,"adg":100,"dmi":0.69,"me":1.66,"cp20":86,"energyConc":2.39,"ca":3.9,"p":2},{"type":"Indigenous Local","bw":20,"adg":150,"dmi":0.79,"me":1.9,"cp20":108,"energyConc":2.39,"ca":5.3,"p":2.6},{"type":"Indigenous Local","bw":20,"adg":200,"dmi":0.68,"me":2.14,"cp20":130,"energyConc":2.87,"ca":6.3,"p":2.9},{"type":"Indigenous Local","bw":20,"adg":250,"dmi":0.74,"me":2.37,"cp20":151,"energyConc":2.87,"ca":7.6,"p":3.4},{"type":"Indigenous Local","bw":25,"adg":0,"dmi":0.79,"me":1.41,"cp20":51,"energyConc":1.91,"ca":1.6,"p":1.2},{"type":"Indigenous Local","bw":25,"adg":25,"dmi":0.86,"me":1.53,"cp20":62,"energyConc":1.91,"ca":2.3,"p":1.5},{"type":"Indigenous Local","bw":25,"adg":100,"dmi":0.78,"me":1.88,"cp20":94,"energyConc":2.39,"ca":4,"p":2.1},{"type":"Indigenous Local","bw":25,"adg":150,"dmi":0.88,"me":2.12,"cp20":116,"energyConc":2.39,"ca":5.4,"p":2.7},{"type":"Indigenous Local","bw":25,"adg":200,"dmi":0.98,"me":2.35,"cp20":137,"energyConc":2.39,"ca":6.7,"p":3.3},{"type":"Indigenous Local","bw":25,"adg":250,"dmi":0.82,"me":2.59,"cp20":159,"energyConc":2.87,"ca":7.7,"p":3.5},{"type":"Indigenous Local","bw":30,"adg":0,"dmi":0.9,"me":1.62,"cp20":59,"energyConc":1.91,"ca":1.8,"p":1.3},{"type":"Indigenous Local","bw":30,"adg":25,"dmi":0.97,"me":1.73,"cp20":69,"energyConc":1.91,"ca":2.5,"p":1.7},{"type":"Indigenous Local","bw":30,"adg":100,"dmi":1.19,"me":2.09,"cp20":102,"energyConc":1.91,"ca":4.6,"p":2.7},{"type":"Indigenous Local","bw":30,"adg":150,"dmi":0.96,"me":2.32,"cp20":123,"energyConc":2.39,"ca":5.5,"p":2.8},{"type":"Indigenous Local","bw":30,"adg":200,"dmi":1.06,"me":2.56,"cp20":145,"energyConc":2.39,"ca":6.9,"p":3.4},{"type":"Indigenous Local","bw":30,"adg":250,"dmi":1.16,"me":2.8,"cp20":166,"energyConc":2.39,"ca":8.2,"p":4},{"type":"Indigenous Local","bw":30,"adg":300,"dmi":0.96,"me":3.03,"cp20":188,"energyConc":2.87,"ca":9.2,"p":4.2},{"type":"Indigenous Local","bw":35,"adg":0,"dmi":1.01,"me":1.81,"cp20":66,"energyConc":1.91,"ca":1.9,"p":1.5},{"type":"Indigenous Local","bw":35,"adg":25,"dmi":1.08,"me":1.93,"cp20":77,"energyConc":1.91,"ca":2.6,"p":1.8},{"type":"Indigenous Local","bw":35,"adg":100,"dmi":1.3,"me":2.29,"cp20":109,"energyConc":1.91,"ca":4.7,"p":2.8},{"type":"Indigenous Local","bw":35,"adg":150,"dmi":1.05,"me":2.52,"cp20":130,"energyConc":2.39,"ca":5.6,"p":2.9},{"type":"Indigenous Local","bw":35,"adg":200,"dmi":1.14,"me":2.76,"cp20":152,"energyConc":2.39,"ca":7,"p":3.5},{"type":"Indigenous Local","bw":35,"adg":250,"dmi":1.24,"me":3,"cp20":174,"energyConc":2.39,"ca":8.3,"p":4.1},{"type":"Indigenous Local","bw":35,"adg":300,"dmi":1.34,"me":3.23,"cp20":195,"energyConc":2.39,"ca":9.7,"p":4.7},{"type":"Indigenous Local","bw":40,"adg":0,"dmi":1.12,"me":2,"cp20":73,"energyConc":1.91,"ca":2.1,"p":1.6},{"type":"Indigenous Local","bw":40,"adg":25,"dmi":1.19,"me":2.12,"cp20":83,"energyConc":1.91,"ca":2.8,"p":2},{"type":"Indigenous Local","bw":40,"adg":100,"dmi":1.4,"me":2.48,"cp20":116,"energyConc":1.91,"ca":4.9,"p":2.9},{"type":"Indigenous Local","bw":40,"adg":150,"dmi":1.55,"me":2.71,"cp20":137,"energyConc":1.91,"ca":6.3,"p":3.6},{"type":"Indigenous Local","bw":40,"adg":200,"dmi":1.22,"me":2.95,"cp20":159,"energyConc":2.39,"ca":7.1,"p":3.6},{"type":"Indigenous Local","bw":40,"adg":250,"dmi":1.32,"me":3.19,"cp20":181,"energyConc":2.39,"ca":8.4,"p":4.2},{"type":"Indigenous Local","bw":40,"adg":300,"dmi":1.42,"me":3.42,"cp20":202,"energyConc":2.39,"ca":9.8,"p":4.8}],"defaultIngredients":[{"id":"maize","name":"Maize","category":"concentrate","dm":90,"cp":9,"me":3200,"price":23,"active":true,"min":0,"max":100,"note":"README CP/ME; DM overridden to 90% per current assumption"},{"id":"soya_doc","name":"Soya DOC","category":"concentrate","dm":90,"cp":47,"me":3300,"price":68,"active":true,"min":0,"max":100,"note":"README CP/ME; DM overridden to 90% per current assumption"},{"id":"gn_doc","name":"GN DOC","category":"concentrate","dm":90,"cp":48,"me":2900,"price":52,"active":true,"min":0,"max":100,"note":"User override: 48% CP, 2900 kcal ME/kg DM"},{"id":"masoor_bhusa","name":"Masoor Bhusa","category":"roughage","dm":90,"cp":5.5,"me":1220,"price":17,"active":true,"min":0,"max":100,"note":"README CP/ME; DM overridden to 90% per current assumption"},{"id":"groundnut_hay","name":"Groundnut Hay","category":"roughage","dm":90,"cp":12,"me":1900,"price":20,"active":true,"min":0,"max":100,"note":"User-supplied CP/ME on DM basis"},{"id":"hedge_lucerne","name":"Hedge Lucerne","category":"roughage","dm":90,"cp":18,"me":1500,"price":13,"active":true,"min":0,"max":100,"note":"User-supplied CP/ME on DM basis"},{"id":"alfalfa","name":"Alfalfa","category":"roughage","dm":90,"cp":18,"me":1900,"price":15,"active":true,"min":0,"max":100,"note":"User-supplied CP/ME on DM basis"},{"id":"maize_silage","name":"Maize Silage","category":"roughage","isGreen":true,"dm":25,"cp":8,"me":2200,"price":6,"active":true,"min":0,"max":100,"note":"Green feed: 25% DM, 8% CP DM, 2200 kcal ME/kg DM, ₹6/kg as-fed; subject to green-feed kg/day cap"}],"defaults":{"roughageMode":"mixAllowed","growerType":"Indigenous Local","growerMode":"strict","milkTarget":1.5,"lactationMode":"twinRow","concStep":5,"roughStep":5,"growerRelaxPct":10,"greenMaxKg":2.5,"sensitivityPct":15,"rules":{"maintConcG":250,"breedConcG":350,"gestConcG":600,"lactConcRatio":60,"growerConcRatio":80},"weights":{"maintenance":1,"breeding":1,"earlyGestation":1,"lateGestation":1,"lactation":1,"grower15":1,"grower20":1,"grower25":1,"grower30":1,"grower35":1,"grower40":1}}};
+const DATA = {"mature":{"maintenance":{"type":"Nondairy","stage":"Maintenance","phase":null,"kidClass":null,"bw":50,"milk":null,"adg":null,"dmi":0.99,"me":1.9,"cp20":71,"energyConc":1.91,"ca":1.9,"p":1.5},"breeding":{"type":"Nondairy","stage":"Breeding","phase":null,"kidClass":null,"bw":50,"milk":null,"adg":null,"dmi":1.09,"me":2.09,"cp20":79,"energyConc":1.91,"ca":2,"p":1.6},"earlyGestationTwins":{"type":"Nondairy","stage":"Gestation","phase":"Early","kidClass":"Twin kids","bw":50,"milk":null,"adg":31,"dmi":1.25,"me":2.4,"cp20":124,"energyConc":1.91,"ca":5.7,"p":3.2},"lateGestationTwins":{"type":"Nondairy","stage":"Gestation","phase":"Late","kidClass":"Twin kids","bw":50,"milk":null,"adg":125,"dmi":1.34,"me":3.21,"cp20":183,"energyConc":2.39,"ca":5.9,"p":3.3}},"lactationRows":[{"type":"Nondairy","stage":"Lactation","phase":"Early","kidClass":"Single kid","bw":50,"milk":0.9,"adg":-25,"dmi":1.36,"me":2.6,"cp20":153,"energyConc":1.91,"ca":5.5,"p":3.5},{"type":"Nondairy","stage":"Lactation","phase":"Early","kidClass":"Twin kids","bw":50,"milk":1.51,"adg":-50,"dmi":1.54,"me":2.94,"cp20":202,"energyConc":1.91,"ca":8.9,"p":5.3},{"type":"Nondairy","stage":"Lactation","phase":"Early","kidClass":"Three or more kids","bw":50,"milk":1.96,"adg":-75,"dmi":1.61,"me":3.08,"cp20":233,"energyConc":1.91,"ca":12.1,"p":6.9}],"growerRows":[{"type":"Dairy","bw":15,"adg":0,"dmi":0.47,"me":1.14,"cp20":35,"energyConc":2.39,"ca":1.2,"p":0.8},{"type":"Dairy","bw":15,"adg":25,"dmi":0.53,"me":1.27,"cp20":46,"energyConc":2.39,"ca":1.8,"p":1.1},{"type":"Dairy","bw":15,"adg":100,"dmi":0.54,"me":1.69,"cp20":78,"energyConc":2.87,"ca":3.7,"p":1.8},{"type":"Dairy","bw":15,"adg":150,"dmi":0.62,"me":1.96,"cp20":100,"energyConc":2.87,"ca":5,"p":2.4},{"type":"Dairy","bw":15,"adg":200,"dmi":0.7,"me":2.24,"cp20":121,"energyConc":2.87,"ca":6.4,"p":2.9},{"type":"Dairy","bw":20,"adg":0,"dmi":0.79,"me":1.41,"cp20":43,"energyConc":1.91,"ca":1.6,"p":1.2},{"type":"Dairy","bw":20,"adg":25,"dmi":0.64,"me":1.55,"cp20":54,"energyConc":2.39,"ca":2,"p":1.2},{"type":"Dairy","bw":20,"adg":100,"dmi":0.63,"me":1.96,"cp20":86,"energyConc":2.87,"ca":3.8,"p":1.9},{"type":"Dairy","bw":20,"adg":150,"dmi":0.71,"me":2.24,"cp20":108,"energyConc":2.87,"ca":5.2,"p":2.5},{"type":"Dairy","bw":20,"adg":200,"dmi":0.79,"me":2.51,"cp20":130,"energyConc":2.87,"ca":6.5,"p":3},{"type":"Dairy","bw":20,"adg":250,"dmi":0.87,"me":2.79,"cp20":151,"energyConc":2.87,"ca":7.8,"p":3.6},{"type":"Dairy","bw":25,"adg":0,"dmi":0.93,"me":1.67,"cp20":51,"energyConc":1.91,"ca":1.8,"p":1.4},{"type":"Dairy","bw":25,"adg":25,"dmi":0.74,"me":1.8,"cp20":62,"energyConc":2.39,"ca":2.1,"p":1.4},{"type":"Dairy","bw":25,"adg":100,"dmi":0.92,"me":2.22,"cp20":94,"energyConc":2.39,"ca":4.2,"p":2.3},{"type":"Dairy","bw":25,"adg":150,"dmi":0.8,"me":2.49,"cp20":116,"energyConc":2.87,"ca":5.3,"p":2.6},{"type":"Dairy","bw":25,"adg":200,"dmi":0.88,"me":2.77,"cp20":137,"energyConc":2.87,"ca":6.6,"p":3.2},{"type":"Dairy","bw":25,"adg":250,"dmi":0.96,"me":3.05,"cp20":159,"energyConc":2.87,"ca":7.9,"p":3.7},{"type":"Dairy","bw":30,"adg":0,"dmi":1.07,"me":1.91,"cp20":59,"energyConc":1.91,"ca":2,"p":1.6},{"type":"Dairy","bw":30,"adg":25,"dmi":1.15,"me":2.05,"cp20":69,"energyConc":1.91,"ca":2.7,"p":1.9},{"type":"Dairy","bw":30,"adg":100,"dmi":1.02,"me":2.46,"cp20":102,"energyConc":2.39,"ca":4.4,"p":2.4},{"type":"Dairy","bw":30,"adg":150,"dmi":1.13,"me":2.74,"cp20":123,"energyConc":2.39,"ca":5.7,"p":3},{"type":"Dairy","bw":30,"adg":200,"dmi":0.96,"me":3.01,"cp20":145,"energyConc":2.87,"ca":6.7,"p":3.3},{"type":"Dairy","bw":30,"adg":250,"dmi":1.04,"me":3.29,"cp20":166,"energyConc":2.87,"ca":8.1,"p":3.8},{"type":"Dairy","bw":30,"adg":300,"dmi":1.12,"me":3.57,"cp20":188,"energyConc":2.87,"ca":9.4,"p":4.4},{"type":"Dairy","bw":35,"adg":0,"dmi":1.2,"me":2.14,"cp20":66,"energyConc":1.91,"ca":2.2,"p":1.7},{"type":"Dairy","bw":35,"adg":25,"dmi":1.28,"me":2.28,"cp20":77,"energyConc":1.91,"ca":2.9,"p":2.1},{"type":"Dairy","bw":35,"adg":100,"dmi":1.12,"me":2.7,"cp20":109,"energyConc":2.39,"ca":4.5,"p":2.6},{"type":"Dairy","bw":35,"adg":150,"dmi":1.23,"me":2.97,"cp20":130,"energyConc":2.39,"ca":5.9,"p":3.2},{"type":"Dairy","bw":35,"adg":200,"dmi":1.35,"me":3.25,"cp20":152,"energyConc":2.39,"ca":7.3,"p":3.8},{"type":"Dairy","bw":35,"adg":250,"dmi":1.12,"me":3.52,"cp20":174,"energyConc":2.87,"ca":8.2,"p":4},{"type":"Dairy","bw":35,"adg":300,"dmi":1.2,"me":3.8,"cp20":195,"energyConc":2.87,"ca":9.5,"p":4.5},{"type":"Dairy","bw":40,"adg":0,"dmi":1.32,"me":2.37,"cp20":73,"energyConc":1.91,"ca":2.3,"p":1.9},{"type":"Dairy","bw":40,"adg":25,"dmi":1.41,"me":2.51,"cp20":83,"energyConc":1.91,"ca":3.1,"p":2.3},{"type":"Dairy","bw":40,"adg":100,"dmi":1.21,"me":2.92,"cp20":116,"energyConc":2.39,"ca":4.6,"p":2.7},{"type":"Dairy","bw":40,"adg":150,"dmi":1.32,"me":3.2,"cp20":137,"energyConc":2.39,"ca":6,"p":3.3},{"type":"Dairy","bw":40,"adg":200,"dmi":1.44,"me":3.47,"cp20":159,"energyConc":2.39,"ca":7.4,"p":3.9},{"type":"Dairy","bw":40,"adg":250,"dmi":1.56,"me":3.75,"cp20":181,"energyConc":2.39,"ca":8.8,"p":4.5},{"type":"Dairy","bw":40,"adg":300,"dmi":1.28,"me":4.03,"cp20":202,"energyConc":2.87,"ca":9.6,"p":4.6},{"type":"Boer","bw":15,"adg":0,"dmi":0.54,"me":0.96,"cp20":35,"energyConc":1.91,"ca":1.2,"p":0.9},{"type":"Boer","bw":15,"adg":25,"dmi":0.45,"me":1.1,"cp20":50,"energyConc":2.39,"ca":1.7,"p":1},{"type":"Boer","bw":15,"adg":100,"dmi":0.48,"me":1.51,"cp20":95,"energyConc":2.87,"ca":3.6,"p":1.7},{"type":"Boer","bw":15,"adg":150,"dmi":0.56,"me":1.79,"cp20":125,"energyConc":2.87,"ca":5,"p":2.3},{"type":"Boer","bw":15,"adg":200,"dmi":0.64,"me":2.06,"cp20":155,"energyConc":2.87,"ca":6.3,"p":2.8},{"type":"Boer","bw":20,"adg":0,"dmi":0.67,"me":1.19,"cp20":43,"energyConc":1.91,"ca":1.4,"p":1},{"type":"Boer","bw":20,"adg":25,"dmi":0.75,"me":1.33,"cp20":58,"energyConc":1.91,"ca":2.2,"p":1.4},{"type":"Boer","bw":20,"adg":100,"dmi":0.72,"me":1.74,"cp20":103,"energyConc":2.39,"ca":4,"p":2},{"type":"Boer","bw":20,"adg":150,"dmi":0.64,"me":2.02,"cp20":133,"energyConc":2.87,"ca":5.1,"p":2.4},{"type":"Boer","bw":20,"adg":200,"dmi":0.72,"me":2.3,"cp20":163,"energyConc":2.87,"ca":6.4,"p":2.9},{"type":"Boer","bw":20,"adg":250,"dmi":0.8,"me":2.57,"cp20":194,"energyConc":2.87,"ca":7.7,"p":3.5},{"type":"Boer","bw":25,"adg":0,"dmi":0.79,"me":1.41,"cp20":51,"energyConc":1.91,"ca":1.6,"p":1.2},{"type":"Boer","bw":25,"adg":25,"dmi":0.87,"me":1.55,"cp20":66,"energyConc":1.91,"ca":2.3,"p":1.5},{"type":"Boer","bw":25,"adg":100,"dmi":0.81,"me":1.96,"cp20":111,"energyConc":2.39,"ca":4.1,"p":2.1},{"type":"Boer","bw":25,"adg":150,"dmi":0.93,"me":2.24,"cp20":141,"energyConc":2.39,"ca":5.5,"p":2.8},{"type":"Boer","bw":25,"adg":200,"dmi":0.79,"me":2.51,"cp20":171,"energyConc":2.87,"ca":6.5,"p":3},{"type":"Boer","bw":25,"adg":250,"dmi":0.87,"me":2.79,"cp20":201,"energyConc":2.87,"ca":7.8,"p":3.6},{"type":"Boer","bw":30,"adg":0,"dmi":0.9,"me":1.62,"cp20":59,"energyConc":1.91,"ca":1.8,"p":1.3},{"type":"Boer","bw":30,"adg":25,"dmi":0.98,"me":1.75,"cp20":74,"energyConc":1.91,"ca":2.5,"p":1.7},{"type":"Boer","bw":30,"adg":100,"dmi":0.9,"me":2.17,"cp20":119,"energyConc":2.39,"ca":4.2,"p":2.3},{"type":"Boer","bw":30,"adg":150,"dmi":1.01,"me":2.44,"cp20":149,"energyConc":2.39,"ca":5.6,"p":2.9},{"type":"Boer","bw":30,"adg":200,"dmi":1.13,"me":2.72,"cp20":179,"energyConc":2.39,"ca":7,"p":3.5},{"type":"Boer","bw":30,"adg":250,"dmi":0.94,"me":3,"cp20":209,"energyConc":2.87,"ca":7.9,"p":3.7},{"type":"Boer","bw":30,"adg":300,"dmi":1.02,"me":3.27,"cp20":239,"energyConc":2.87,"ca":9.3,"p":4.3},{"type":"Boer","bw":35,"adg":0,"dmi":1.01,"me":1.81,"cp20":66,"energyConc":1.91,"ca":1.9,"p":1.5},{"type":"Boer","bw":35,"adg":25,"dmi":1.09,"me":1.95,"cp20":81,"energyConc":1.91,"ca":2.6,"p":1.8},{"type":"Boer","bw":35,"adg":100,"dmi":1.34,"me":2.37,"cp20":126,"energyConc":1.91,"ca":4.8,"p":2.9},{"type":"Boer","bw":35,"adg":150,"dmi":1.09,"me":2.64,"cp20":156,"energyConc":2.39,"ca":5.7,"p":3},{"type":"Boer","bw":35,"adg":200,"dmi":1.21,"me":2.92,"cp20":186,"energyConc":2.39,"ca":7.1,"p":3.6},{"type":"Boer","bw":35,"adg":250,"dmi":1.33,"me":3.19,"cp20":216,"energyConc":2.39,"ca":8.5,"p":4.2},{"type":"Boer","bw":35,"adg":300,"dmi":1.09,"me":3.47,"cp20":246,"energyConc":2.87,"ca":9.3,"p":4.4},{"type":"Boer","bw":40,"adg":0,"dmi":1.12,"me":2,"cp20":73,"energyConc":1.91,"ca":2.1,"p":1.6},{"type":"Boer","bw":40,"adg":25,"dmi":1.2,"me":2.14,"cp20":88,"energyConc":1.91,"ca":2.8,"p":2},{"type":"Boer","bw":40,"adg":100,"dmi":1.45,"me":2.56,"cp20":133,"energyConc":1.91,"ca":5,"p":3},{"type":"Boer","bw":40,"adg":150,"dmi":1.17,"me":2.83,"cp20":163,"energyConc":2.39,"ca":5.8,"p":3.1},{"type":"Boer","bw":40,"adg":200,"dmi":1.29,"me":3.11,"cp20":193,"energyConc":2.39,"ca":7.2,"p":3.7},{"type":"Boer","bw":40,"adg":250,"dmi":1.41,"me":3.38,"cp20":223,"energyConc":2.39,"ca":8.6,"p":4.3},{"type":"Boer","bw":40,"adg":300,"dmi":1.52,"me":3.66,"cp20":253,"energyConc":2.39,"ca":9.9,"p":5},{"type":"Indigenous Local","bw":15,"adg":0,"dmi":0.54,"me":0.96,"cp20":35,"energyConc":1.91,"ca":1.2,"p":0.9},{"type":"Indigenous Local","bw":15,"adg":25,"dmi":0.45,"me":1.08,"cp20":46,"energyConc":2.39,"ca":1.7,"p":1},{"type":"Indigenous Local","bw":15,"adg":100,"dmi":0.59,"me":1.43,"cp20":78,"energyConc":2.39,"ca":3.8,"p":1.9},{"type":"Indigenous Local","bw":15,"adg":150,"dmi":0.53,"me":1.67,"cp20":100,"energyConc":2.87,"ca":4.9,"p":2.2},{"type":"Indigenous Local","bw":15,"adg":200,"dmi":0.6,"me":1.91,"cp20":121,"energyConc":2.87,"ca":6.2,"p":2.8},{"type":"Indigenous Local","bw":20,"adg":0,"dmi":0.67,"me":1.19,"cp20":43,"energyConc":1.91,"ca":1.4,"p":1},{"type":"Indigenous Local","bw":20,"adg":25,"dmi":0.74,"me":1.31,"cp20":54,"energyConc":1.91,"ca":2.1,"p":1.4},{"type":"Indigenous Local","bw":20,"adg":100,"dmi":0.69,"me":1.66,"cp20":86,"energyConc":2.39,"ca":3.9,"p":2},{"type":"Indigenous Local","bw":20,"adg":150,"dmi":0.79,"me":1.9,"cp20":108,"energyConc":2.39,"ca":5.3,"p":2.6},{"type":"Indigenous Local","bw":20,"adg":200,"dmi":0.68,"me":2.14,"cp20":130,"energyConc":2.87,"ca":6.3,"p":2.9},{"type":"Indigenous Local","bw":20,"adg":250,"dmi":0.74,"me":2.37,"cp20":151,"energyConc":2.87,"ca":7.6,"p":3.4},{"type":"Indigenous Local","bw":25,"adg":0,"dmi":0.79,"me":1.41,"cp20":51,"energyConc":1.91,"ca":1.6,"p":1.2},{"type":"Indigenous Local","bw":25,"adg":25,"dmi":0.86,"me":1.53,"cp20":62,"energyConc":1.91,"ca":2.3,"p":1.5},{"type":"Indigenous Local","bw":25,"adg":100,"dmi":0.78,"me":1.88,"cp20":94,"energyConc":2.39,"ca":4,"p":2.1},{"type":"Indigenous Local","bw":25,"adg":150,"dmi":0.88,"me":2.12,"cp20":116,"energyConc":2.39,"ca":5.4,"p":2.7},{"type":"Indigenous Local","bw":25,"adg":200,"dmi":0.98,"me":2.35,"cp20":137,"energyConc":2.39,"ca":6.7,"p":3.3},{"type":"Indigenous Local","bw":25,"adg":250,"dmi":0.82,"me":2.59,"cp20":159,"energyConc":2.87,"ca":7.7,"p":3.5},{"type":"Indigenous Local","bw":30,"adg":0,"dmi":0.9,"me":1.62,"cp20":59,"energyConc":1.91,"ca":1.8,"p":1.3},{"type":"Indigenous Local","bw":30,"adg":25,"dmi":0.97,"me":1.73,"cp20":69,"energyConc":1.91,"ca":2.5,"p":1.7},{"type":"Indigenous Local","bw":30,"adg":100,"dmi":1.19,"me":2.09,"cp20":102,"energyConc":1.91,"ca":4.6,"p":2.7},{"type":"Indigenous Local","bw":30,"adg":150,"dmi":0.96,"me":2.32,"cp20":123,"energyConc":2.39,"ca":5.5,"p":2.8},{"type":"Indigenous Local","bw":30,"adg":200,"dmi":1.06,"me":2.56,"cp20":145,"energyConc":2.39,"ca":6.9,"p":3.4},{"type":"Indigenous Local","bw":30,"adg":250,"dmi":1.16,"me":2.8,"cp20":166,"energyConc":2.39,"ca":8.2,"p":4},{"type":"Indigenous Local","bw":30,"adg":300,"dmi":0.96,"me":3.03,"cp20":188,"energyConc":2.87,"ca":9.2,"p":4.2},{"type":"Indigenous Local","bw":35,"adg":0,"dmi":1.01,"me":1.81,"cp20":66,"energyConc":1.91,"ca":1.9,"p":1.5},{"type":"Indigenous Local","bw":35,"adg":25,"dmi":1.08,"me":1.93,"cp20":77,"energyConc":1.91,"ca":2.6,"p":1.8},{"type":"Indigenous Local","bw":35,"adg":100,"dmi":1.3,"me":2.29,"cp20":109,"energyConc":1.91,"ca":4.7,"p":2.8},{"type":"Indigenous Local","bw":35,"adg":150,"dmi":1.05,"me":2.52,"cp20":130,"energyConc":2.39,"ca":5.6,"p":2.9},{"type":"Indigenous Local","bw":35,"adg":200,"dmi":1.14,"me":2.76,"cp20":152,"energyConc":2.39,"ca":7,"p":3.5},{"type":"Indigenous Local","bw":35,"adg":250,"dmi":1.24,"me":3,"cp20":174,"energyConc":2.39,"ca":8.3,"p":4.1},{"type":"Indigenous Local","bw":35,"adg":300,"dmi":1.34,"me":3.23,"cp20":195,"energyConc":2.39,"ca":9.7,"p":4.7},{"type":"Indigenous Local","bw":40,"adg":0,"dmi":1.12,"me":2,"cp20":73,"energyConc":1.91,"ca":2.1,"p":1.6},{"type":"Indigenous Local","bw":40,"adg":25,"dmi":1.19,"me":2.12,"cp20":83,"energyConc":1.91,"ca":2.8,"p":2},{"type":"Indigenous Local","bw":40,"adg":100,"dmi":1.4,"me":2.48,"cp20":116,"energyConc":1.91,"ca":4.9,"p":2.9},{"type":"Indigenous Local","bw":40,"adg":150,"dmi":1.55,"me":2.71,"cp20":137,"energyConc":1.91,"ca":6.3,"p":3.6},{"type":"Indigenous Local","bw":40,"adg":200,"dmi":1.22,"me":2.95,"cp20":159,"energyConc":2.39,"ca":7.1,"p":3.6},{"type":"Indigenous Local","bw":40,"adg":250,"dmi":1.32,"me":3.19,"cp20":181,"energyConc":2.39,"ca":8.4,"p":4.2},{"type":"Indigenous Local","bw":40,"adg":300,"dmi":1.42,"me":3.42,"cp20":202,"energyConc":2.39,"ca":9.8,"p":4.8}],"defaultIngredients":[{"id":"maize","name":"Maize","category":"concentrate","dm":90,"cp":9,"me":3200,"price":23,"active":true,"min":0,"max":100,"note":"README CP/ME; DM overridden to 90% per current assumption"},{"id":"soya_doc","name":"Soya DOC","category":"concentrate","dm":90,"cp":47,"me":3300,"price":68,"active":true,"min":0,"max":100,"note":"README CP/ME; DM overridden to 90% per current assumption"},{"id":"gn_doc","name":"GN DOC","category":"concentrate","dm":90,"cp":48,"me":2900,"price":52,"active":true,"min":0,"max":100,"note":"User override: 48% CP, 2900 kcal ME/kg DM"},{"id":"molasses","name":"Molasses","category":"concentrate","dm":75,"cp":4,"me":2200,"price":19,"active":true,"min":0,"max":100,"note":"Compulsory, fixed 70 g/kg as-fed in Concentrate mode (7% of concentrate blend, as-fed). Reference only: Ca 0.8% DM, P 0.08% DM — not a solver constraint."},{"id":"rice_polish","name":"Rice Polish","category":"concentrate","dm":90,"cp":12,"me":2900,"price":24,"active":true,"min":0,"max":100,"note":"Optional, fixed 40 g/kg as-fed in Concentrate mode when the Rice Polish toggle is on (4% of concentrate blend, as-fed). Reference only: EE/fat 16% DM, Ca ~0.07% DM, P 1.3% DM — not a solver constraint."},{"id":"masoor_bhusa","name":"Masoor Bhusa","category":"roughage","dm":90,"cp":5.5,"me":1220,"price":17,"active":true,"min":0,"max":100,"note":"README CP/ME; DM overridden to 90% per current assumption"},{"id":"groundnut_hay","name":"Groundnut Hay","category":"roughage","dm":90,"cp":12,"me":1900,"price":20,"active":true,"min":0,"max":100,"note":"User-supplied CP/ME on DM basis"},{"id":"hedge_lucerne","name":"Hedge Lucerne","category":"roughage","dm":90,"cp":18,"me":1500,"price":13,"active":true,"min":0,"max":100,"note":"User-supplied CP/ME on DM basis"},{"id":"alfalfa","name":"Alfalfa","category":"roughage","dm":90,"cp":18,"me":1900,"price":15,"active":true,"min":0,"max":100,"note":"User-supplied CP/ME on DM basis"},{"id":"maize_silage","name":"Maize Silage","category":"roughage","isGreen":true,"dm":25,"cp":8,"me":2200,"price":6,"active":true,"min":0,"max":100,"note":"Green feed: 25% DM, 8% CP DM, 2200 kcal ME/kg DM, ₹6/kg as-fed; subject to green-feed kg/day cap"}],"defaults":{"roughageMode":"mixAllowed","growerType":"Indigenous Local","growerMode":"strict","milkTarget":1.5,"lactationMode":"twinRow","concMode":"compound","includeRicePolish":false,"optMode":"fixed","concStep":5,"roughStep":5,"growerRelaxPct":10,"greenMaxKg":2.5,"sensitivityPct":15,"rules":{"maintConcG":250,"breedConcG":350,"earlyGestConcG":400,"lateGestConcG":600,"lactConcRatio":60,"growerConcRatio":80},"weights":{"maintenance":1,"breeding":1,"earlyGestation":1,"lateGestation":1,"lactation":1,"grower15":1,"grower20":1,"grower25":1,"grower30":1,"grower35":1,"grower40":1}}};
+DATA.herd = {"maleRows":[{"type":"Dairy","bw":10.0,"adg":0.0,"dmi":0.35,"me":0.84,"cp20":26.0},{"type":"Dairy","bw":10.0,"adg":25.0,"dmi":0.32,"me":0.98,"cp20":36.0},{"type":"Dairy","bw":10.0,"adg":100.0,"dmi":0.44,"me":1.39,"cp20":69.0},{"type":"Dairy","bw":10.0,"adg":150.0,"dmi":0.52,"me":1.67,"cp20":90.0},{"type":"Dairy","bw":10.0,"adg":200.0,"dmi":0.6,"me":1.94,"cp20":112.0},{"type":"Dairy","bw":15.0,"adg":0.0,"dmi":0.47,"me":1.14,"cp20":35.0},{"type":"Dairy","bw":15.0,"adg":25.0,"dmi":0.53,"me":1.27,"cp20":46.0},{"type":"Dairy","bw":15.0,"adg":100.0,"dmi":0.54,"me":1.69,"cp20":78.0},{"type":"Dairy","bw":15.0,"adg":150.0,"dmi":0.62,"me":1.96,"cp20":100.0},{"type":"Dairy","bw":15.0,"adg":200.0,"dmi":0.7,"me":2.24,"cp20":121.0},{"type":"Dairy","bw":20.0,"adg":0.0,"dmi":0.79,"me":1.41,"cp20":43.0},{"type":"Dairy","bw":20.0,"adg":25.0,"dmi":0.64,"me":1.55,"cp20":54.0},{"type":"Dairy","bw":20.0,"adg":100.0,"dmi":0.63,"me":1.96,"cp20":86.0},{"type":"Dairy","bw":20.0,"adg":150.0,"dmi":0.71,"me":2.24,"cp20":108.0},{"type":"Dairy","bw":20.0,"adg":200.0,"dmi":0.79,"me":2.51,"cp20":130.0},{"type":"Dairy","bw":20.0,"adg":250.0,"dmi":0.87,"me":2.79,"cp20":151.0},{"type":"Dairy","bw":25.0,"adg":0.0,"dmi":0.93,"me":1.67,"cp20":51.0},{"type":"Dairy","bw":25.0,"adg":25.0,"dmi":0.74,"me":1.8,"cp20":62.0},{"type":"Dairy","bw":25.0,"adg":100.0,"dmi":0.92,"me":2.22,"cp20":94.0},{"type":"Dairy","bw":25.0,"adg":150.0,"dmi":0.8,"me":2.49,"cp20":116.0},{"type":"Dairy","bw":25.0,"adg":200.0,"dmi":0.88,"me":2.77,"cp20":137.0},{"type":"Dairy","bw":25.0,"adg":250.0,"dmi":0.96,"me":3.05,"cp20":159.0},{"type":"Dairy","bw":30.0,"adg":0.0,"dmi":1.07,"me":1.91,"cp20":59.0},{"type":"Dairy","bw":30.0,"adg":25.0,"dmi":1.15,"me":2.05,"cp20":69.0},{"type":"Dairy","bw":30.0,"adg":100.0,"dmi":1.02,"me":2.46,"cp20":102.0},{"type":"Dairy","bw":30.0,"adg":150.0,"dmi":1.13,"me":2.74,"cp20":123.0},{"type":"Dairy","bw":30.0,"adg":200.0,"dmi":0.96,"me":3.01,"cp20":145.0},{"type":"Dairy","bw":30.0,"adg":250.0,"dmi":1.04,"me":3.29,"cp20":166.0},{"type":"Dairy","bw":30.0,"adg":300.0,"dmi":1.12,"me":3.57,"cp20":188.0},{"type":"Dairy","bw":35.0,"adg":0.0,"dmi":1.2,"me":2.14,"cp20":66.0},{"type":"Dairy","bw":35.0,"adg":25.0,"dmi":1.28,"me":2.28,"cp20":77.0},{"type":"Dairy","bw":35.0,"adg":100.0,"dmi":1.12,"me":2.7,"cp20":109.0},{"type":"Dairy","bw":35.0,"adg":150.0,"dmi":1.23,"me":2.97,"cp20":130.0},{"type":"Dairy","bw":35.0,"adg":200.0,"dmi":1.35,"me":3.25,"cp20":152.0},{"type":"Dairy","bw":35.0,"adg":250.0,"dmi":1.12,"me":3.52,"cp20":174.0},{"type":"Dairy","bw":35.0,"adg":300.0,"dmi":1.2,"me":3.8,"cp20":195.0},{"type":"Dairy","bw":40.0,"adg":0.0,"dmi":1.32,"me":2.37,"cp20":73.0},{"type":"Dairy","bw":40.0,"adg":25.0,"dmi":1.41,"me":2.51,"cp20":83.0},{"type":"Dairy","bw":40.0,"adg":100.0,"dmi":1.21,"me":2.92,"cp20":116.0},{"type":"Dairy","bw":40.0,"adg":150.0,"dmi":1.32,"me":3.2,"cp20":137.0},{"type":"Dairy","bw":40.0,"adg":200.0,"dmi":1.44,"me":3.47,"cp20":159.0},{"type":"Dairy","bw":40.0,"adg":250.0,"dmi":1.56,"me":3.75,"cp20":181.0},{"type":"Dairy","bw":40.0,"adg":300.0,"dmi":1.28,"me":4.03,"cp20":202.0},{"type":"Boer","bw":10.0,"adg":0.0,"dmi":0.4,"me":0.71,"cp20":26.0},{"type":"Boer","bw":10.0,"adg":25.0,"dmi":0.35,"me":0.85,"cp20":41.0},{"type":"Boer","bw":10.0,"adg":100.0,"dmi":0.4,"me":1.26,"cp20":86.0},{"type":"Boer","bw":10.0,"adg":150.0,"dmi":0.48,"me":1.54,"cp20":116.0},{"type":"Boer","bw":10.0,"adg":200.0,"dmi":0.55,"me":1.81,"cp20":146.0},{"type":"Boer","bw":15.0,"adg":0.0,"dmi":0.54,"me":0.96,"cp20":35.0},{"type":"Boer","bw":15.0,"adg":25.0,"dmi":0.45,"me":1.1,"cp20":50.0},{"type":"Boer","bw":15.0,"adg":100.0,"dmi":0.48,"me":1.51,"cp20":95.0},{"type":"Boer","bw":15.0,"adg":150.0,"dmi":0.56,"me":1.79,"cp20":125.0},{"type":"Boer","bw":15.0,"adg":200.0,"dmi":0.64,"me":2.06,"cp20":155.0},{"type":"Boer","bw":20.0,"adg":0.0,"dmi":0.67,"me":1.19,"cp20":43.0},{"type":"Boer","bw":20.0,"adg":25.0,"dmi":0.75,"me":1.33,"cp20":58.0},{"type":"Boer","bw":20.0,"adg":100.0,"dmi":0.72,"me":1.74,"cp20":103.0},{"type":"Boer","bw":20.0,"adg":150.0,"dmi":0.64,"me":2.02,"cp20":133.0},{"type":"Boer","bw":20.0,"adg":200.0,"dmi":0.72,"me":2.3,"cp20":163.0},{"type":"Boer","bw":20.0,"adg":250.0,"dmi":0.8,"me":2.57,"cp20":194.0},{"type":"Boer","bw":25.0,"adg":0.0,"dmi":0.79,"me":1.41,"cp20":51.0},{"type":"Boer","bw":25.0,"adg":25.0,"dmi":0.87,"me":1.55,"cp20":66.0},{"type":"Boer","bw":25.0,"adg":100.0,"dmi":0.81,"me":1.96,"cp20":111.0},{"type":"Boer","bw":25.0,"adg":150.0,"dmi":0.93,"me":2.24,"cp20":141.0},{"type":"Boer","bw":25.0,"adg":200.0,"dmi":0.79,"me":2.51,"cp20":171.0},{"type":"Boer","bw":25.0,"adg":250.0,"dmi":0.87,"me":2.79,"cp20":201.0},{"type":"Boer","bw":30.0,"adg":0.0,"dmi":0.9,"me":1.62,"cp20":59.0},{"type":"Boer","bw":30.0,"adg":25.0,"dmi":0.98,"me":1.75,"cp20":74.0},{"type":"Boer","bw":30.0,"adg":100.0,"dmi":0.9,"me":2.17,"cp20":119.0},{"type":"Boer","bw":30.0,"adg":150.0,"dmi":1.01,"me":2.44,"cp20":149.0},{"type":"Boer","bw":30.0,"adg":200.0,"dmi":1.13,"me":2.72,"cp20":179.0},{"type":"Boer","bw":30.0,"adg":250.0,"dmi":0.94,"me":3.0,"cp20":209.0},{"type":"Boer","bw":30.0,"adg":300.0,"dmi":1.02,"me":3.27,"cp20":239.0},{"type":"Boer","bw":35.0,"adg":0.0,"dmi":1.01,"me":1.81,"cp20":66.0},{"type":"Boer","bw":35.0,"adg":25.0,"dmi":1.09,"me":1.95,"cp20":81.0},{"type":"Boer","bw":35.0,"adg":100.0,"dmi":1.34,"me":2.37,"cp20":126.0},{"type":"Boer","bw":35.0,"adg":150.0,"dmi":1.09,"me":2.64,"cp20":156.0},{"type":"Boer","bw":35.0,"adg":200.0,"dmi":1.21,"me":2.92,"cp20":186.0},{"type":"Boer","bw":35.0,"adg":250.0,"dmi":1.33,"me":3.19,"cp20":216.0},{"type":"Boer","bw":35.0,"adg":300.0,"dmi":1.09,"me":3.47,"cp20":246.0},{"type":"Boer","bw":40.0,"adg":0.0,"dmi":1.12,"me":2.0,"cp20":73.0},{"type":"Boer","bw":40.0,"adg":25.0,"dmi":1.2,"me":2.14,"cp20":88.0},{"type":"Boer","bw":40.0,"adg":100.0,"dmi":1.45,"me":2.56,"cp20":133.0},{"type":"Boer","bw":40.0,"adg":150.0,"dmi":1.17,"me":2.83,"cp20":163.0},{"type":"Boer","bw":40.0,"adg":200.0,"dmi":1.29,"me":3.11,"cp20":193.0},{"type":"Boer","bw":40.0,"adg":250.0,"dmi":1.41,"me":3.38,"cp20":223.0},{"type":"Boer","bw":40.0,"adg":300.0,"dmi":1.52,"me":3.66,"cp20":253.0},{"type":"Indigenous Local","bw":10.0,"adg":0.0,"dmi":0.4,"me":0.71,"cp20":26.0},{"type":"Indigenous Local","bw":10.0,"adg":25.0,"dmi":0.34,"me":0.83,"cp20":36.0},{"type":"Indigenous Local","bw":10.0,"adg":50.0,"dmi":0.38,"me":1.18,"cp20":69.0},{"type":"Indigenous Local","bw":10.0,"adg":150.0,"dmi":0.44,"me":1.42,"cp20":90.0},{"type":"Indigenous Local","bw":10.0,"adg":200.0,"dmi":0.51,"me":1.65,"cp20":112.0},{"type":"Indigenous Local","bw":15.0,"adg":0.0,"dmi":0.54,"me":0.96,"cp20":35.0},{"type":"Indigenous Local","bw":15.0,"adg":25.0,"dmi":0.45,"me":1.08,"cp20":46.0},{"type":"Indigenous Local","bw":15.0,"adg":100.0,"dmi":0.59,"me":1.43,"cp20":78.0},{"type":"Indigenous Local","bw":15.0,"adg":150.0,"dmi":0.53,"me":1.67,"cp20":100.0},{"type":"Indigenous Local","bw":15.0,"adg":200.0,"dmi":0.6,"me":1.91,"cp20":121.0},{"type":"Indigenous Local","bw":20.0,"adg":0.0,"dmi":0.67,"me":1.19,"cp20":43.0},{"type":"Indigenous Local","bw":20.0,"adg":25.0,"dmi":0.74,"me":1.31,"cp20":54.0},{"type":"Indigenous Local","bw":20.0,"adg":100.0,"dmi":0.69,"me":1.66,"cp20":86.0},{"type":"Indigenous Local","bw":20.0,"adg":150.0,"dmi":0.79,"me":1.9,"cp20":108.0},{"type":"Indigenous Local","bw":20.0,"adg":200.0,"dmi":0.68,"me":2.14,"cp20":130.0},{"type":"Indigenous Local","bw":20.0,"adg":250.0,"dmi":0.74,"me":2.37,"cp20":151.0},{"type":"Indigenous Local","bw":25.0,"adg":0.0,"dmi":0.79,"me":1.41,"cp20":51.0},{"type":"Indigenous Local","bw":25.0,"adg":25.0,"dmi":0.86,"me":1.53,"cp20":62.0},{"type":"Indigenous Local","bw":25.0,"adg":100.0,"dmi":0.78,"me":1.88,"cp20":94.0},{"type":"Indigenous Local","bw":25.0,"adg":150.0,"dmi":0.88,"me":2.12,"cp20":116.0},{"type":"Indigenous Local","bw":25.0,"adg":200.0,"dmi":0.98,"me":2.35,"cp20":137.0},{"type":"Indigenous Local","bw":25.0,"adg":250.0,"dmi":0.82,"me":2.59,"cp20":159.0},{"type":"Indigenous Local","bw":30.0,"adg":0.0,"dmi":0.9,"me":1.62,"cp20":59.0},{"type":"Indigenous Local","bw":30.0,"adg":25.0,"dmi":0.97,"me":1.73,"cp20":69.0},{"type":"Indigenous Local","bw":30.0,"adg":100.0,"dmi":1.19,"me":2.09,"cp20":102.0},{"type":"Indigenous Local","bw":30.0,"adg":150.0,"dmi":0.96,"me":2.32,"cp20":123.0},{"type":"Indigenous Local","bw":30.0,"adg":200.0,"dmi":1.06,"me":2.56,"cp20":145.0},{"type":"Indigenous Local","bw":30.0,"adg":250.0,"dmi":1.16,"me":2.8,"cp20":166.0},{"type":"Indigenous Local","bw":30.0,"adg":300.0,"dmi":0.96,"me":3.03,"cp20":188.0},{"type":"Indigenous Local","bw":35.0,"adg":0.0,"dmi":1.01,"me":1.81,"cp20":66.0},{"type":"Indigenous Local","bw":35.0,"adg":25.0,"dmi":1.08,"me":1.93,"cp20":77.0},{"type":"Indigenous Local","bw":35.0,"adg":100.0,"dmi":1.3,"me":2.29,"cp20":109.0},{"type":"Indigenous Local","bw":35.0,"adg":150.0,"dmi":1.05,"me":2.52,"cp20":130.0},{"type":"Indigenous Local","bw":35.0,"adg":200.0,"dmi":1.14,"me":2.76,"cp20":152.0},{"type":"Indigenous Local","bw":35.0,"adg":250.0,"dmi":1.24,"me":3.0,"cp20":174.0},{"type":"Indigenous Local","bw":35.0,"adg":300.0,"dmi":1.34,"me":3.23,"cp20":195.0},{"type":"Indigenous Local","bw":40.0,"adg":0.0,"dmi":1.12,"me":2.0,"cp20":73.0},{"type":"Indigenous Local","bw":40.0,"adg":25.0,"dmi":1.19,"me":2.12,"cp20":83.0},{"type":"Indigenous Local","bw":40.0,"adg":100.0,"dmi":1.4,"me":2.48,"cp20":116.0},{"type":"Indigenous Local","bw":40.0,"adg":150.0,"dmi":1.55,"me":2.71,"cp20":137.0},{"type":"Indigenous Local","bw":40.0,"adg":200.0,"dmi":1.22,"me":2.95,"cp20":159.0},{"type":"Indigenous Local","bw":40.0,"adg":250.0,"dmi":1.32,"me":3.19,"cp20":181.0},{"type":"Indigenous Local","bw":40.0,"adg":300.0,"dmi":1.42,"me":3.42,"cp20":202.0}],"doelingRows":[{"type":"Dairy","bw":10.0,"adg":0.0,"dmi":0.3,"me":0.72,"cp20":26.0},{"type":"Dairy","bw":10.0,"adg":25.0,"dmi":0.35,"me":0.86,"cp20":36.0},{"type":"Dairy","bw":10.0,"adg":100.0,"dmi":0.4,"me":1.27,"cp20":69.0},{"type":"Dairy","bw":10.0,"adg":150.0,"dmi":0.48,"me":1.55,"cp20":90.0},{"type":"Dairy","bw":10.0,"adg":200.0,"dmi":0.56,"me":1.82,"cp20":112.0},{"type":"Dairy","bw":15.0,"adg":0.0,"dmi":0.54,"me":0.98,"cp20":35.0},{"type":"Dairy","bw":15.0,"adg":25.0,"dmi":0.46,"me":1.11,"cp20":46.0},{"type":"Dairy","bw":15.0,"adg":100.0,"dmi":0.49,"me":1.53,"cp20":78.0},{"type":"Dairy","bw":15.0,"adg":150.0,"dmi":0.57,"me":1.8,"cp20":100.0},{"type":"Dairy","bw":15.0,"adg":200.0,"dmi":0.65,"me":2.08,"cp20":121.0},{"type":"Dairy","bw":20.0,"adg":0.0,"dmi":0.68,"me":1.21,"cp20":43.0},{"type":"Dairy","bw":20.0,"adg":25.0,"dmi":0.76,"me":1.35,"cp20":54.0},{"type":"Dairy","bw":20.0,"adg":100.0,"dmi":0.73,"me":1.76,"cp20":86.0},{"type":"Dairy","bw":20.0,"adg":150.0,"dmi":0.65,"me":2.04,"cp20":108.0},{"type":"Dairy","bw":20.0,"adg":200.0,"dmi":0.73,"me":2.31,"cp20":130.0},{"type":"Dairy","bw":20.0,"adg":250.0,"dmi":0.81,"me":2.59,"cp20":151.0},{"type":"Dairy","bw":25.0,"adg":0.0,"dmi":0.8,"me":1.43,"cp20":51.0},{"type":"Dairy","bw":25.0,"adg":25.0,"dmi":0.88,"me":1.57,"cp20":62.0},{"type":"Dairy","bw":25.0,"adg":100.0,"dmi":0.82,"me":1.98,"cp20":94.0},{"type":"Dairy","bw":25.0,"adg":150.0,"dmi":0.94,"me":2.26,"cp20":116.0},{"type":"Dairy","bw":25.0,"adg":200.0,"dmi":0.8,"me":2.54,"cp20":137.0},{"type":"Dairy","bw":25.0,"adg":250.0,"dmi":0.88,"me":2.81,"cp20":159.0},{"type":"Dairy","bw":30.0,"adg":0.0,"dmi":0.92,"me":1.64,"cp20":59.0},{"type":"Dairy","bw":30.0,"adg":25.0,"dmi":1.0,"me":1.78,"cp20":69.0},{"type":"Dairy","bw":30.0,"adg":100.0,"dmi":0.91,"me":2.19,"cp20":102.0},{"type":"Dairy","bw":30.0,"adg":150.0,"dmi":1.02,"me":2.47,"cp20":123.0},{"type":"Dairy","bw":30.0,"adg":200.0,"dmi":1.14,"me":2.74,"cp20":145.0},{"type":"Dairy","bw":30.0,"adg":250.0,"dmi":0.95,"me":3.02,"cp20":166.0},{"type":"Dairy","bw":30.0,"adg":300.0,"dmi":1.03,"me":3.3,"cp20":188.0},{"type":"Dairy","bw":35.0,"adg":0.0,"dmi":1.03,"me":1.84,"cp20":66.0},{"type":"Dairy","bw":35.0,"adg":25.0,"dmi":1.11,"me":1.98,"cp20":77.0},{"type":"Dairy","bw":35.0,"adg":100.0,"dmi":1.36,"me":2.39,"cp20":109.0},{"type":"Dairy","bw":35.0,"adg":150.0,"dmi":1.11,"me":2.67,"cp20":130.0},{"type":"Dairy","bw":35.0,"adg":200.0,"dmi":1.22,"me":2.95,"cp20":152.0},{"type":"Dairy","bw":35.0,"adg":250.0,"dmi":1.34,"me":3.22,"cp20":174.0},{"type":"Dairy","bw":35.0,"adg":300.0,"dmi":1.1,"me":3.5,"cp20":195.0},{"type":"Dairy","bw":40.0,"adg":0.0,"dmi":1.14,"me":2.04,"cp20":73.0},{"type":"Dairy","bw":40.0,"adg":25.0,"dmi":1.22,"me":2.17,"cp20":83.0},{"type":"Dairy","bw":40.0,"adg":100.0,"dmi":1.47,"me":2.59,"cp20":116.0},{"type":"Dairy","bw":40.0,"adg":150.0,"dmi":1.19,"me":2.86,"cp20":137.0},{"type":"Dairy","bw":40.0,"adg":200.0,"dmi":1.3,"me":3.14,"cp20":159.0},{"type":"Dairy","bw":40.0,"adg":250.0,"dmi":1.42,"me":3.42,"cp20":181.0},{"type":"Dairy","bw":40.0,"adg":300.0,"dmi":1.54,"me":3.69,"cp20":202.0},{"type":"Boer","bw":10.0,"adg":0.0,"dmi":0.34,"me":0.61,"cp20":26.0},{"type":"Boer","bw":10.0,"adg":25.0,"dmi":0.31,"me":0.75,"cp20":41.0},{"type":"Boer","bw":10.0,"adg":100.0,"dmi":0.36,"me":1.16,"cp20":86.0},{"type":"Boer","bw":10.0,"adg":150.0,"dmi":0.44,"me":1.44,"cp20":116.0},{"type":"Boer","bw":10.0,"adg":200.0,"dmi":0.52,"me":1.71,"cp20":146.0},{"type":"Boer","bw":15.0,"adg":0.0,"dmi":0.46,"me":0.82,"cp20":35.0},{"type":"Boer","bw":15.0,"adg":25.0,"dmi":0.54,"me":0.96,"cp20":50.0},{"type":"Boer","bw":15.0,"adg":100.0,"dmi":0.57,"me":1.38,"cp20":95.0},{"type":"Boer","bw":15.0,"adg":150.0,"dmi":0.52,"me":1.65,"cp20":125.0},{"type":"Boer","bw":15.0,"adg":200.0,"dmi":0.59,"me":1.93,"cp20":155.0},{"type":"Boer","bw":20.0,"adg":0.0,"dmi":0.57,"me":1.02,"cp20":43.0},{"type":"Boer","bw":20.0,"adg":25.0,"dmi":0.65,"me":1.16,"cp20":58.0},{"type":"Boer","bw":20.0,"adg":100.0,"dmi":0.65,"me":1.57,"cp20":103.0},{"type":"Boer","bw":20.0,"adg":150.0,"dmi":0.77,"me":1.85,"cp20":133.0},{"type":"Boer","bw":20.0,"adg":200.0,"dmi":0.66,"me":2.13,"cp20":163.0},{"type":"Boer","bw":20.0,"adg":250.0,"dmi":0.74,"me":2.4,"cp20":194.0},{"type":"Boer","bw":25.0,"adg":0.0,"dmi":0.67,"me":1.21,"cp20":51.0},{"type":"Boer","bw":25.0,"adg":25.0,"dmi":0.76,"me":1.35,"cp20":66.0},{"type":"Boer","bw":25.0,"adg":100.0,"dmi":0.73,"me":1.76,"cp20":111.0},{"type":"Boer","bw":25.0,"adg":150.0,"dmi":0.85,"me":2.04,"cp20":141.0},{"type":"Boer","bw":25.0,"adg":200.0,"dmi":0.96,"me":2.31,"cp20":171.0},{"type":"Boer","bw":25.0,"adg":250.0,"dmi":0.8,"me":2.59,"cp20":201.0},{"type":"Boer","bw":30.0,"adg":0.0,"dmi":0.77,"me":1.38,"cp20":59.0},{"type":"Boer","bw":30.0,"adg":25.0,"dmi":0.86,"me":1.52,"cp20":74.0},{"type":"Boer","bw":30.0,"adg":100.0,"dmi":1.11,"me":1.94,"cp20":119.0},{"type":"Boer","bw":30.0,"adg":150.0,"dmi":0.92,"me":2.21,"cp20":149.0},{"type":"Boer","bw":30.0,"adg":200.0,"dmi":1.04,"me":2.49,"cp20":179.0},{"type":"Boer","bw":30.0,"adg":250.0,"dmi":1.15,"me":2.76,"cp20":209.0},{"type":"Boer","bw":30.0,"adg":300.0,"dmi":0.94,"me":3.04,"cp20":239.0},{"type":"Boer","bw":35.0,"adg":0.0,"dmi":0.87,"me":1.55,"cp20":66.0},{"type":"Boer","bw":35.0,"adg":25.0,"dmi":0.95,"me":1.69,"cp20":81.0},{"type":"Boer","bw":35.0,"adg":100.0,"dmi":1.2,"me":2.11,"cp20":126.0},{"type":"Boer","bw":35.0,"adg":150.0,"dmi":1.37,"me":2.38,"cp20":156.0},{"type":"Boer","bw":35.0,"adg":200.0,"dmi":1.1,"me":2.66,"cp20":186.0},{"type":"Boer","bw":35.0,"adg":250.0,"dmi":1.22,"me":2.93,"cp20":216.0},{"type":"Boer","bw":35.0,"adg":300.0,"dmi":1.34,"me":3.21,"cp20":246.0},{"type":"Boer","bw":40.0,"adg":0.0,"dmi":0.96,"me":1.72,"cp20":73.0},{"type":"Boer","bw":40.0,"adg":25.0,"dmi":1.04,"me":1.86,"cp20":88.0},{"type":"Boer","bw":40.0,"adg":100.0,"dmi":1.29,"me":2.27,"cp20":133.0},{"type":"Boer","bw":40.0,"adg":150.0,"dmi":1.46,"me":2.55,"cp20":163.0},{"type":"Boer","bw":40.0,"adg":200.0,"dmi":1.17,"me":2.82,"cp20":193.0},{"type":"Boer","bw":40.0,"adg":250.0,"dmi":1.29,"me":3.1,"cp20":223.0},{"type":"Boer","bw":40.0,"adg":300.0,"dmi":1.41,"me":3.37,"cp20":253.0},{"type":"Indigenous Local","bw":10.0,"adg":0.0,"dmi":0.34,"me":0.61,"cp20":26.0},{"type":"Indigenous Local","bw":10.0,"adg":25.0,"dmi":0.3,"me":0.73,"cp20":36.0},{"type":"Indigenous Local","bw":10.0,"adg":50.0,"dmi":0.34,"me":1.08,"cp20":69.0},{"type":"Indigenous Local","bw":10.0,"adg":150.0,"dmi":0.41,"me":1.32,"cp20":90.0},{"type":"Indigenous Local","bw":10.0,"adg":200.0,"dmi":0.47,"me":1.55,"cp20":112.0},{"type":"Indigenous Local","bw":15.0,"adg":0.0,"dmi":0.46,"me":0.82,"cp20":35.0},{"type":"Indigenous Local","bw":15.0,"adg":25.0,"dmi":0.53,"me":0.94,"cp20":46.0},{"type":"Indigenous Local","bw":15.0,"adg":100.0,"dmi":0.54,"me":1.3,"cp20":78.0},{"type":"Indigenous Local","bw":15.0,"adg":150.0,"dmi":0.48,"me":1.53,"cp20":100.0},{"type":"Indigenous Local","bw":15.0,"adg":200.0,"dmi":0.55,"me":1.77,"cp20":121.0},{"type":"Indigenous Local","bw":20.0,"adg":0.0,"dmi":0.57,"me":1.02,"cp20":43.0},{"type":"Indigenous Local","bw":20.0,"adg":25.0,"dmi":0.64,"me":1.14,"cp20":54.0},{"type":"Indigenous Local","bw":20.0,"adg":100.0,"dmi":0.62,"me":1.49,"cp20":86.0},{"type":"Indigenous Local","bw":20.0,"adg":150.0,"dmi":0.72,"me":1.73,"cp20":108.0},{"type":"Indigenous Local","bw":20.0,"adg":200.0,"dmi":0.62,"me":1.97,"cp20":130.0},{"type":"Indigenous Local","bw":20.0,"adg":250.0,"dmi":0.68,"me":2.2,"cp20":151.0},{"type":"Indigenous Local","bw":25.0,"adg":0.0,"dmi":0.67,"me":1.21,"cp20":51.0},{"type":"Indigenous Local","bw":25.0,"adg":25.0,"dmi":0.74,"me":1.33,"cp20":62.0},{"type":"Indigenous Local","bw":25.0,"adg":100.0,"dmi":0.96,"me":1.68,"cp20":94.0},{"type":"Indigenous Local","bw":25.0,"adg":150.0,"dmi":0.8,"me":1.92,"cp20":116.0},{"type":"Indigenous Local","bw":25.0,"adg":200.0,"dmi":0.9,"me":2.15,"cp20":137.0},{"type":"Indigenous Local","bw":25.0,"adg":250.0,"dmi":1.0,"me":2.39,"cp20":159.0},{"type":"Indigenous Local","bw":30.0,"adg":0.0,"dmi":0.77,"me":1.38,"cp20":59.0},{"type":"Indigenous Local","bw":30.0,"adg":25.0,"dmi":0.84,"me":1.5,"cp20":69.0},{"type":"Indigenous Local","bw":30.0,"adg":100.0,"dmi":1.06,"me":1.86,"cp20":102.0},{"type":"Indigenous Local","bw":30.0,"adg":150.0,"dmi":0.87,"me":2.09,"cp20":123.0},{"type":"Indigenous Local","bw":30.0,"adg":200.0,"dmi":0.97,"me":2.33,"cp20":145.0},{"type":"Indigenous Local","bw":30.0,"adg":250.0,"dmi":1.07,"me":2.57,"cp20":166.0},{"type":"Indigenous Local","bw":30.0,"adg":300.0,"dmi":1.17,"me":2.8,"cp20":188.0},{"type":"Indigenous Local","bw":35.0,"adg":0.0,"dmi":0.87,"me":1.55,"cp20":66.0},{"type":"Indigenous Local","bw":35.0,"adg":25.0,"dmi":0.94,"me":1.67,"cp20":77.0},{"type":"Indigenous Local","bw":35.0,"adg":100.0,"dmi":1.15,"me":2.03,"cp20":109.0},{"type":"Indigenous Local","bw":35.0,"adg":150.0,"dmi":1.3,"me":2.26,"cp20":130.0},{"type":"Indigenous Local","bw":35.0,"adg":200.0,"dmi":1.04,"me":2.5,"cp20":152.0},{"type":"Indigenous Local","bw":35.0,"adg":250.0,"dmi":1.14,"me":2.74,"cp20":174.0},{"type":"Indigenous Local","bw":35.0,"adg":300.0,"dmi":1.24,"me":2.97,"cp20":195.0},{"type":"Indigenous Local","bw":40.0,"adg":0.0,"dmi":0.96,"me":1.72,"cp20":73.0},{"type":"Indigenous Local","bw":40.0,"adg":25.0,"dmi":1.03,"me":1.84,"cp20":83.0},{"type":"Indigenous Local","bw":40.0,"adg":100.0,"dmi":1.24,"me":2.19,"cp20":116.0},{"type":"Indigenous Local","bw":40.0,"adg":150.0,"dmi":1.39,"me":2.43,"cp20":137.0},{"type":"Indigenous Local","bw":40.0,"adg":200.0,"dmi":1.53,"me":2.66,"cp20":159.0},{"type":"Indigenous Local","bw":40.0,"adg":250.0,"dmi":1.21,"me":2.9,"cp20":181.0},{"type":"Indigenous Local","bw":40.0,"adg":300.0,"dmi":1.31,"me":3.14,"cp20":202.0}],"buckRows":[{"type":"Nondairy","stage":"Maintenance","bw":50.0,"dmi":1.14,"me":2.18,"cp20":77.0},{"type":"Nondairy","stage":"Maintenance","bw":75.0,"dmi":1.55,"me":2.96,"cp20":105.0},{"type":"Nondairy","stage":"Maintenance","bw":100.0,"dmi":1.92,"me":3.67,"cp20":130.0},{"type":"Nondairy","stage":"Maintenance","bw":125.0,"dmi":2.27,"me":4.34,"cp20":153.0},{"type":"Nondairy","stage":"Maintenance","bw":150.0,"dmi":2.6,"me":4.98,"cp20":175.0},{"type":"Nondairy","stage":"Prebreeding","bw":50.0,"dmi":1.26,"me":2.4,"cp20":85.0},{"type":"Nondairy","stage":"Prebreeding","bw":75.0,"dmi":1.7,"me":3.26,"cp20":115.0},{"type":"Nondairy","stage":"Prebreeding","bw":100.0,"dmi":2.11,"me":4.04,"cp20":143.0},{"type":"Nondairy","stage":"Prebreeding","bw":125.0,"dmi":2.5,"me":4.78,"cp20":168.0},{"type":"Nondairy","stage":"Prebreeding","bw":150.0,"dmi":2.86,"me":5.48,"cp20":193.0}]};
 const $ = id => document.getElementById(id);
 const fmt = (x,d=2)=>Number.isFinite(+x)?(+x).toFixed(d):'—';
 const pct = (x,d=0)=>Number.isFinite(+x)?((+x)*100).toFixed(d)+'%':'—';
@@ -1296,6 +1467,7 @@ function badge(status){
   if(status==='strict') return '<span class="badge good">Strict pass</span>';
   if(status==='relaxed') return '<span class="badge warn">Relaxed pass</span>';
   if(status==='skipped') return '<span class="badge neutral">Weight zero</span>';
+  if(status==='excluded') return '<span class="badge neutral">Excluded</span>';
   if(status==='benchmark') return '<span class="badge info">LP benchmark</span>';
   return '<span class="badge bad">Fail</span>';
 }
@@ -1308,7 +1480,7 @@ function applyResponsiveTableLabels(root=document){
   });
 }
 function feedIcon(id){
-  return {maize:'🌽',soya_doc:'🫘',gn_doc:'🟡',masoor_bhusa:'🟤',groundnut_hay:'🌾',hedge_lucerne:'🌿',alfalfa:'☘️',maize_silage:'🌽'}[id]||'🌱';
+  return {maize:'🌽',soya_doc:'🫘',gn_doc:'🟡',molasses:'🍯',rice_polish:'🍚',masoor_bhusa:'🟤',groundnut_hay:'🌾',hedge_lucerne:'🌿',alfalfa:'☘️',maize_silage:'🌽'}[id]||'🌱';
 }
 function categoryPill(it){
   const cls=it.isGreen?'category-green':(it.category==='concentrate'?'category-concentrate':'category-roughage');
@@ -1321,13 +1493,113 @@ function renderMixPicker(items){
   box.innerHTML=group('Concentrates',items.filter(x=>x.category==='concentrate'),'Allowed in the common concentrate formula.')+group('Roughages / green feeds',items.filter(x=>x.category==='roughage'),'Allowed as sole roughage or mixed roughage candidates.');
 }
 function ingredientAllowed(id){const el=document.querySelector(`.mix-allowed[data-id="${id}"]`); return el?el.checked:true;}
+function renderClassPicker(){
+  const box=$('classPicker'); if(!box) return;
+  const modeBtn=(value,title,desc)=>`<label class="feed-toggle"><input type="radio" name="classMode" value="${value}" ${value==='both'?'checked':''}><span>${title}<small>${desc}</small></span></label>`;
+  const row=c=>{
+    const primary=`<label class="feed-toggle class-primary"><input type="checkbox" class="class-include" data-id="${c.id}" checked><span>${c.label}<small>${c.group==='mature'?'adult doe':'kid / grower'}</small></span></label>`;
+    let sub='';
+    if(EXPLORE_FREE_CLASS_IDS.includes(c.id)){
+      const checked=c.id!=='lateGestation'?'checked':'';
+      sub=`<label class="class-sub explore-free-toggle" data-id="${c.id}"><input type="checkbox" class="explore-free" data-id="${c.id}" ${checked}><span>Explore freely from 0 g<small>otherwise follows the ration rule above</small></span></label>`;
+    }else if(c.id==='lactation'){
+      sub=`<div class="class-sub explore-fixed-note" data-id="${c.id}">Always fixed 60:40 ratio in Explore mode</div>`;
+    }
+    return `<div class="class-card" data-id="${c.id}">${primary}${sub}</div>`;
+  };
+  const group=(title,defs,desc)=>`<div class="mix-group"><h3>${title}</h3><p class="tiny">${desc}</p><div class="mix-grid">${defs.map(row).join('')}</div></div>`;
+  box.innerHTML=`<div class="mix-group"><h3>Mode</h3><p class="tiny">Quick presets. Toggling individual classes below switches the mode to Custom automatically.</p><div class="mix-grid">${modeBtn('both','Both','adults + kids')+modeBtn('adults','Adults only','mature does')+modeBtn('kids','Kids only','growing males')+modeBtn('custom','Custom','manual selection')}</div></div>`
+    +group('Adults (does)',CLASS_DEFS.filter(c=>c.group==='mature'),'Mature doe classes: maintenance, breeding, gestation, and lactation. In Explore mode, a nested toggle lets concentrate be freely optimized (0 g and up) for maintenance, breeding, and gestation; lactation always stays at its fixed 60:40 ratio.')
+    +group('Kids (growers)',CLASS_DEFS.filter(c=>c.group==='grower'),'Growing male classes by body weight. These always keep their fixed 80:20 concentrate:roughage ratio, even in Explore mode.');
+  syncOptModeUI();
+}
+function classIncluded(id){const el=document.querySelector(`.class-include[data-id="${id}"]`); return el?el.checked:true;}
+const EXPLORE_RULE_INPUT_BY_CLASS={maintenance:'maintConcG',breeding:'breedConcG',earlyGestation:'earlyGestConcG',lateGestation:'lateGestConcG'};
+function syncOptModeUI(){
+  const mode=$('optMode')?$('optMode').value:'fixed';
+  const box=$('classPicker'); if(box) box.classList.toggle('mode-explore',mode==='explore');
+  document.querySelectorAll('.class-sub').forEach(el=>{
+    const input=el.querySelector('.explore-free'); if(input) input.disabled=(mode!=='explore');
+    const excluded=mode==='explore' && el.dataset.id && !classIncluded(el.dataset.id);
+    el.classList.toggle('is-disabled',excluded);
+  });
+  for(const id of EXPLORE_FREE_CLASS_IDS){
+    const inputEl=$(EXPLORE_RULE_INPUT_BY_CLASS[id]); if(!inputEl) continue;
+    const freeEl=document.querySelector(`.explore-free[data-id="${id}"]`);
+    const isFree=mode==='explore' && freeEl && freeEl.checked && classIncluded(id);
+    const tr=inputEl.closest('tr'); if(tr) tr.classList.toggle('rule-overridden',isFree);
+  }
+}
+function setupOptModeControl(){
+  const el=$('optMode'); if(!el||el.dataset.bound==='true') return; el.dataset.bound='true';
+  el.addEventListener('change',()=>{
+    syncOptModeUI();
+    if(lastResult) $('status').textContent='Optimization mode changed. Run optimization to refresh results.';
+  });
+}
+function setupClassPicker(){
+  const box=$('classPicker'); if(!box||box.dataset.bound==='true') return; box.dataset.bound='true';
+  const groupOf=id=>(CLASS_DEFS.find(c=>c.id===id)||{}).group;
+  box.addEventListener('change',e=>{
+    const t=e.target;
+    if(t.name==='classMode'){
+      if(t.value==='custom') return;
+      box.querySelectorAll('.class-include').forEach(c=>{c.checked=t.value==='both'||(t.value==='adults'?groupOf(c.dataset.id)==='mature':groupOf(c.dataset.id)==='grower');});
+    }else if(t.classList.contains('class-include')){
+      const cs=[...box.querySelectorAll('.class-include')];
+      const all=(grp,want)=>cs.filter(c=>groupOf(c.dataset.id)===grp).every(c=>c.checked===want);
+      const mode=(all('mature',true)&&all('grower',true))?'both':(all('mature',true)&&all('grower',false))?'adults':(all('mature',false)&&all('grower',true))?'kids':'custom';
+      const radio=box.querySelector(`input[name="classMode"][value="${mode}"]`); if(radio) radio.checked=true;
+      syncOptModeUI();
+    }else if(t.classList.contains('explore-free')){
+      syncOptModeUI();
+    }else return;
+    if(lastResult) $('status').textContent='Class selection changed. Run optimization to refresh results.';
+  });
+}
 function setDefaults(){
   const d=DATA.defaults;
   $('roughageMode').value=d.roughageMode; $('growerType').value=d.growerType; $('growerMode').value=d.growerMode;
   $('milkTarget').value=d.milkTarget; $('lactationMode').value=d.lactationMode; $('concStep').value=d.concStep; $('roughStep').value=d.roughStep;
   $('growerRelaxPct').value=d.growerRelaxPct; $('greenMaxKg').value=d.greenMaxKg ?? 2.5; $('sensitivityPct').value=d.sensitivityPct;
+  $('concMode').value=d.concMode||'compound'; $('includeRicePolish').checked=!!d.includeRicePolish;
+  $('optMode').value=d.optMode||'fixed';
   for(const [k,v] of Object.entries(d.rules)) $(k).value=v;
-  renderMixPicker(DATA.defaultIngredients); renderIngredientTable(DATA.defaultIngredients); renderWeightsTable(d.weights); applyResponsiveTableLabels();
+  renderMixPicker(DATA.defaultIngredients); renderClassPicker(); renderIngredientTable(DATA.defaultIngredients); renderWeightsTable(d.weights); applyResponsiveTableLabels();
+  syncConcModeUI();
+}
+const MOLASSES_ID='molasses', RICE_POLISH_ID='rice_polish';
+const MOLASSES_FIXED_ASFED=0.07, RICE_POLISH_FIXED_ASFED=0.04;
+function readConcModeInfo(){
+  return {mode: $('concMode') ? $('concMode').value : 'compound', riceOn: $('includeRicePolish') ? $('includeRicePolish').checked : false};
+}
+const EXPLORE_FREE_CLASS_IDS=['maintenance','breeding','earlyGestation','lateGestation'];
+function readOptModeInfo(){
+  const mode = $('optMode') ? $('optMode').value : 'fixed';
+  const free = {};
+  for(const id of EXPLORE_FREE_CLASS_IDS){
+    const el = document.querySelector(`.explore-free[data-id="${id}"]`);
+    free[id] = el ? el.checked : (id!=='lateGestation');
+  }
+  return {mode, free};
+}
+function syncConcModeUI(){
+  const {mode,riceOn}=readConcModeInfo();
+  const lock=(id,{checked,rowLocked})=>{
+    const tr=document.querySelector(`#ingredientTable tbody tr[data-id="${id}"]`); if(!tr) return;
+    tr.classList.toggle('ing-locked',rowLocked);
+    const act=tr.querySelector('.ing-active'); if(act){act.checked=checked; act.disabled=true;}
+    const minEl=tr.querySelector('.ing-min'), maxEl=tr.querySelector('.ing-max');
+    if(minEl) minEl.disabled=true; if(maxEl) maxEl.disabled=true;
+    const mixEl=document.querySelector(`.mix-allowed[data-id="${id}"]`); if(mixEl){mixEl.checked=checked; mixEl.disabled=true;}
+  };
+  if(mode==='grains'){
+    lock(MOLASSES_ID,{checked:false,rowLocked:true});
+    lock(RICE_POLISH_ID,{checked:false,rowLocked:true});
+  }else{
+    lock(MOLASSES_ID,{checked:true,rowLocked:true});
+    lock(RICE_POLISH_ID,{checked:riceOn,rowLocked:riceOn});
+  }
 }
 function renderIngredientTable(items){
   const tbody=$('ingredientTable').querySelector('tbody'); tbody.innerHTML='';
@@ -1338,10 +1610,22 @@ function renderIngredientTable(items){
   }
   applyResponsiveTableLabels($('ingredientTable').closest('.card'));
 }
+const CLASS_DEFS=[
+  {id:'maintenance',label:'Mature doe — maintenance',group:'mature'},
+  {id:'breeding',label:'Mature doe — breeding',group:'mature'},
+  {id:'earlyGestation',label:'Mature doe — early gestation',group:'mature'},
+  {id:'lateGestation',label:'Mature doe — late gestation',group:'mature'},
+  {id:'lactation',label:'Mature doe — early lactation',group:'mature'},
+  {id:'grower15',label:'Growing male — 15 kg',group:'grower'},
+  {id:'grower20',label:'Growing male — 20 kg',group:'grower'},
+  {id:'grower25',label:'Growing male — 25 kg',group:'grower'},
+  {id:'grower30',label:'Growing male — 30 kg',group:'grower'},
+  {id:'grower35',label:'Growing male — 35 kg',group:'grower'},
+  {id:'grower40',label:'Growing male — 40 kg',group:'grower'}
+];
 function renderWeightsTable(weights){
-  const labels=[['maintenance','Mature doe — maintenance'],['breeding','Mature doe — breeding'],['earlyGestation','Mature doe — early gestation'],['lateGestation','Mature doe — late gestation'],['lactation','Mature doe — early lactation'],['grower15','Growing male — 15 kg'],['grower20','Growing male — 20 kg'],['grower25','Growing male — 25 kg'],['grower30','Growing male — 30 kg'],['grower35','Growing male — 35 kg'],['grower40','Growing male — 40 kg']];
   const tbody=$('weightsTable').querySelector('tbody'); tbody.innerHTML='';
-  for(const [id,label] of labels){const tr=document.createElement('tr'); tr.innerHTML=`<td>${label}</td><td class="num"><input class="class-weight small-input" id="w_${id}" type="number" min="0" step="1" value="${weights[id]??1}"></td>`; tbody.appendChild(tr);}
+  for(const {id,label} of CLASS_DEFS){const tr=document.createElement('tr'); tr.innerHTML=`<td>${label}</td><td class="num"><input class="class-weight small-input" id="w_${id}" type="number" min="0" step="1" value="${weights[id]??1}"></td>`; tbody.appendChild(tr);}
   applyResponsiveTableLabels($('weightsTable').closest('.card'));
 }
 function numVal(el,fallback=0){const v=parseFloat(el && el.value); return Number.isFinite(v)?v:fallback;}
@@ -1358,9 +1642,18 @@ function readIngredients(){
   });
   return items;
 }
+function applyConcentrateModeOverrides(ingredients, modeInfo){
+  return ingredients.map(it=>{
+    if(it.id!==MOLASSES_ID && it.id!==RICE_POLISH_ID) return it;
+    if(modeInfo.mode==='grains') return {...it, active:false, fixedAsFedFrac:undefined};
+    if(it.id===MOLASSES_ID) return {...it, active:true, fixedAsFedFrac:MOLASSES_FIXED_ASFED};
+    return modeInfo.riceOn ? {...it, active:true, fixedAsFedFrac:RICE_POLISH_FIXED_ASFED}
+                            : {...it, active:false, fixedAsFedFrac:undefined};
+  });
+}
 function readRules(){
   const relax=clamp(numVal($('growerRelaxPct'),10),0,100);
-  return {maintConcG:Math.max(0,numVal($('maintConcG'),250)),breedConcG:Math.max(0,numVal($('breedConcG'),350)),gestConcG:Math.max(0,numVal($('gestConcG'),600)),lactConcRatio:clamp(numVal($('lactConcRatio'),60),0,100)/100,growerConcRatio:clamp(numVal($('growerConcRatio'),80),0,100)/100,growerRelaxPct:relax,greenMaxKg:clamp(numVal($('greenMaxKg'),2.5),0,100),sensitivityPct:clamp(numVal($('sensitivityPct'),15),0,90)};
+  return {maintConcG:Math.max(0,numVal($('maintConcG'),250)),breedConcG:Math.max(0,numVal($('breedConcG'),350)),earlyGestConcG:Math.max(0,numVal($('earlyGestConcG'),400)),lateGestConcG:Math.max(0,numVal($('lateGestConcG'),600)),lactConcRatio:clamp(numVal($('lactConcRatio'),60),0,100)/100,growerConcRatio:clamp(numVal($('growerConcRatio'),80),0,100)/100,growerRelaxPct:relax,greenMaxKg:clamp(numVal($('greenMaxKg'),2.5),0,100),sensitivityPct:clamp(numVal($('sensitivityPct'),15),0,90)};
 }
 function weightOf(id){const el=$('w_'+id); return el?Math.max(0,+el.value||0):1;}
 function reqFrom(row, extra={}){return {dmi:+row.dmi,me:+row.me,cp:+row.cp20,ca:+row.ca,p:+row.p,source:row,...extra};}
@@ -1380,9 +1673,11 @@ function selectGrowerRow(type,bw,mode,ingredients,growerRatio,relaxPct){
 }
 function buildClasses(ingredients){
   const rules=readRules(); const growerType=$('growerType').value; const gmode=$('growerMode').value; const lact=selectLactationRow();
-  const classes=[{...reqFrom(DATA.mature.maintenance),id:'maintenance',group:'mature',label:'Mature doe — maintenance',rule:'fixed_conc',concAsFed:rules.maintConcG/1000,ratio:null,weight:weightOf('maintenance')},{...reqFrom(DATA.mature.breeding),id:'breeding',group:'mature',label:'Mature doe — breeding',rule:'fixed_conc',concAsFed:rules.breedConcG/1000,ratio:null,weight:weightOf('breeding')},{...reqFrom(DATA.mature.earlyGestationTwins),id:'earlyGestation',group:'mature',label:'Mature doe — early gestation, twins',rule:'fixed_conc',concAsFed:rules.gestConcG/1000,ratio:null,weight:weightOf('earlyGestation')},{...reqFrom(DATA.mature.lateGestationTwins),id:'lateGestation',group:'mature',label:'Mature doe — late gestation, twins',rule:'fixed_conc',concAsFed:rules.gestConcG/1000,ratio:null,weight:weightOf('lateGestation')},{...reqFrom(lact),id:'lactation',group:'mature',label:`Mature doe — early lactation (${lact.label||lact.kidClass+', '+lact.milk+' kg milk/d'})`,rule:'fixed_ratio',ratio:rules.lactConcRatio,weight:weightOf('lactation')}];
+  const opt=readOptModeInfo();
+  const concRule=id=>(opt.mode==='explore' && opt.free[id])?'free_conc':'fixed_conc';
+  const classes=[{...reqFrom(DATA.mature.maintenance),id:'maintenance',group:'mature',label:'Mature doe — maintenance',rule:concRule('maintenance'),concAsFed:rules.maintConcG/1000,ratio:null,weight:weightOf('maintenance')},{...reqFrom(DATA.mature.breeding),id:'breeding',group:'mature',label:'Mature doe — breeding',rule:concRule('breeding'),concAsFed:rules.breedConcG/1000,ratio:null,weight:weightOf('breeding')},{...reqFrom(DATA.mature.earlyGestationTwins),id:'earlyGestation',group:'mature',label:'Mature doe — early gestation, twins',rule:concRule('earlyGestation'),concAsFed:rules.earlyGestConcG/1000,ratio:null,weight:weightOf('earlyGestation')},{...reqFrom(DATA.mature.lateGestationTwins),id:'lateGestation',group:'mature',label:'Mature doe — late gestation, twins',rule:concRule('lateGestation'),concAsFed:rules.lateGestConcG/1000,ratio:null,weight:weightOf('lateGestation')},{...reqFrom(lact),id:'lactation',group:'mature',label:`Mature doe — early lactation (${lact.label||lact.kidClass+', '+lact.milk+' kg milk/d'})`,rule:'fixed_ratio',ratio:rules.lactConcRatio,weight:weightOf('lactation')}];
   for(const bw of [15,20,25,30,35,40]){const row=selectGrowerRow(growerType,bw,gmode,ingredients,rules.growerConcRatio,rules.growerRelaxPct); classes.push({...reqFrom(row),id:'grower'+bw,group:'grower',label:`Growing male — ${bw} kg, ${row.adg} g/d ADG (${growerType})`,rule:'fixed_ratio',ratio:rules.growerConcRatio,weight:weightOf('grower'+bw),selectionNote:row.selectionNote});}
-  return classes;
+  return classes.map(c=>classIncluded(c.id)?c:{...c,weight:0,excluded:true});
 }
 function generateFractions(n,stepPct,items){
   const units=Math.round(100/stepPct); const out=[];
@@ -1394,8 +1689,37 @@ function mixProps(items,fracs){
   const formula=items.map((it,i)=>({id:it.id,name:it.name,category:it.category,dmFrac:fracs[i],asFedFrac:asFedDenom>0?(fracs[i]/it.dm)/asFedDenom:0,price:it.price,dm:it.dm,cp:it.cp,me:it.me,isGreen:!!it.isGreen,min:it.min,max:it.max}));
   return {cp,me,cost,effDm,formula};
 }
-function formulaLabel(formula,basis='dm'){const rows=formula.filter(x=>x.dmFrac>1e-9).map(x=>`<span class="pill"><strong>${x.name}</strong> ${fmt((basis==='asfed'?x.asFedFrac:x.dmFrac)*100, basis==='asfed'?1:0)}%</span>`); return `<div class="formula">${rows.join('')}</div>`;}
-function formulaPlain(formula,basis='dm'){return formula.filter(x=>x.dmFrac>1e-9).map(x=>`${x.name} ${fmt((basis==='asfed'?x.asFedFrac:x.dmFrac)*100,basis==='asfed'?1:0)}%`).join(' + ') || '—';}
+function assembleConcentrateMix(freeItems, localFrac, fixedSpecs){
+  const remainingAsFed=1-fixedSpecs.reduce((s,f)=>s+f.asFedFrac,0);
+  const freeMix=freeItems.length?mixProps(freeItems, localFrac):{formula:[]};
+  const freeAsFed=freeItems.map((it,i)=>({item:it, asFedFrac: remainingAsFed*freeMix.formula[i].asFedFrac}));
+  const allSpecs=[...fixedSpecs, ...freeAsFed];
+  const dmContrib=allSpecs.map(s=>s.asFedFrac*s.item.dm);
+  const totalDM=dmContrib.reduce((a,b)=>a+b,0);
+  const finalDmFrac=dmContrib.map(v=>totalDM>0?v/totalDM:0);
+  return mixProps(allSpecs.map(s=>s.item), finalDmFrac);
+}
+function concentrateCandidates(concItems, concStep, modeInfo){
+  if(modeInfo.mode==='grains'){
+    return concItems.filter(it=>1<=it.max+1e-9 && 1+1e-9>=it.min).map(it=>mixProps([it],[1]));
+  }
+  const fixedItems=concItems.filter(it=>it.fixedAsFedFrac);
+  const freeItems=concItems.filter(it=>!it.fixedAsFedFrac);
+  const fixedSpecs=fixedItems.map(it=>({item:it, asFedFrac:it.fixedAsFedFrac}));
+  const localFracs=generateFractions(freeItems.length, concStep, null);
+  const out=[];
+  for(const lf of localFracs){
+    const conc=assembleConcentrateMix(freeItems, lf, fixedSpecs);
+    const ok=freeItems.every(it=>{
+      const f=conc.formula.find(x=>x.id===it.id); if(!f) return true;
+      return f.dmFrac+1e-9>=it.min && f.dmFrac<=it.max+1e-9;
+    });
+    if(ok) out.push(conc);
+  }
+  return out;
+}
+function formulaLabel(formula,basis='asfed'){const rows=formula.filter(x=>x.dmFrac>1e-9).map(x=>`<span class="pill"><strong>${x.name}</strong> ${fmt((basis==='asfed'?x.asFedFrac:x.dmFrac)*100, basis==='asfed'?1:0)}%</span>`); return `<div class="formula">${rows.join('')}</div>`;}
+function formulaPlain(formula,basis='asfed'){return formula.filter(x=>x.dmFrac>1e-9).map(x=>`${x.name} ${fmt((basis==='asfed'?x.asFedFrac:x.dmFrac)*100,basis==='asfed'?1:0)}%`).join(' + ') || '—';}
 function formatReason(reason){const parts=String(reason||'').split(' | ').filter(Boolean); if(parts.length<=1) return reason||'No allowed formula met the selected constraints.'; return '<ul>'+parts.map(x=>`<li>${x}</li>`).join('')+'</ul>';}
 function shortClassName(label){return String(label||'').replace('Mature doe — ','').replace('Growing male — ','').replace('NRC nondairy early-lactation twin row, ','').replace(/\s*\([^)]*\)/g,'').trim();}
 function classCounts(details,classes){
@@ -1432,9 +1756,32 @@ function passFailSummaryPlain(details,classes){
 }
 function greenAsFedFromRough(roughDm,rough){return (rough&&rough.formula?rough.formula:[]).filter(f=>f.isGreen).reduce((s,f)=>s+(roughDm*f.dmFrac/(f.dm||1)),0);}
 function dmiAllowed(cls,rules){return cls.dmi*(1+(rules.growerRelaxPct||0)/100);}
-function classStatus(cls,totalDm,rules){if(cls.weight===0) return 'skipped'; if(totalDm<=cls.dmi+1e-9) return 'strict'; if(totalDm<=dmiAllowed(cls,rules)+1e-9) return 'relaxed'; return 'fail';}
+function solveClassLP2(cpC,meC,costC,cpR,meR,costR,cpReq,meReq,D,Ycap){
+  const lines=[[cpC,cpR,cpReq],[meC,meR,meReq],[1,0,0],[0,1,0]];
+  if(Number.isFinite(D)) lines.push([1,1,D]);
+  if(Number.isFinite(Ycap)) lines.push([0,1,Ycap]);
+  let best=null;
+  for(let i=0;i<lines.length;i++){
+    for(let j=i+1;j<lines.length;j++){
+      const [a1,b1,c1]=lines[i], [a2,b2,c2]=lines[j];
+      const det=a1*b2-a2*b1;
+      if(Math.abs(det)<1e-12) continue;
+      let x=(c1*b2-c2*b1)/det, y=(a1*c2-a2*c1)/det;
+      if(x<-1e-9||y<-1e-9) continue;
+      x=Math.max(0,x); y=Math.max(0,y);
+      if(cpC*x+cpR*y<cpReq-1e-6) continue;
+      if(meC*x+meR*y<meReq-1e-6) continue;
+      if(Number.isFinite(D)&&x+y>D+1e-9) continue;
+      if(Number.isFinite(Ycap)&&y>Ycap+1e-9) continue;
+      const cost=costC*x+costR*y;
+      if(!best||cost<best.cost-1e-9) best={x,y,cost};
+    }
+  }
+  return best;
+}
+function classStatus(cls,totalDm,rules){if(cls.weight===0) return cls.excluded?'excluded':'skipped'; if(totalDm<=cls.dmi+1e-9) return 'strict'; if(totalDm<=dmiAllowed(cls,rules)+1e-9) return 'relaxed'; return 'fail';}
 function evaluateClass(cls,conc,rough,rules){
-  if(cls.weight===0) return {feasible:true,skipped:true,status:'skipped',cost:0,totalDm:0,concDm:0,roughDm:0,cpSup:0,meSup:0,concAsFed:0,roughAsFed:0,greenAsFed:0,dmiUse:0,allowedUse:0,reason:'weight zero'};
+  if(cls.weight===0) return {feasible:true,skipped:true,status:cls.excluded?'excluded':'skipped',cost:0,totalDm:0,concDm:0,roughDm:0,cpSup:0,meSup:0,concAsFed:0,roughAsFed:0,greenAsFed:0,dmiUse:0,allowedUse:0,reason:cls.excluded?'excluded in Class Selection':'weight zero'};
   const greenCap=Number.isFinite(+rules.greenMaxKg)?+rules.greenMaxKg:2.5;
   const makeReason=(status,totalDm,greenAsFed,limiting)=>{
     if(status!=='fail') return 'OK';
@@ -1443,6 +1790,35 @@ function evaluateClass(cls,conc,rough,rules){
     if(greenAsFed>greenCap+1e-9) bits.push(`green feed needed ${fmt(greenAsFed,3)} kg as-fed/day > max green capacity ${fmt(greenCap,3)} kg/day`);
     return bits.join('; ') || `failed selected constraints; limiting ${limiting}`;
   };
+  if(cls.rule==='free_conc'){
+    const greenSum=(rough.formula||[]).filter(f=>f.isGreen).reduce((s,f)=>s+f.dmFrac/(f.dm||1),0);
+    const yCap=greenSum>1e-12?greenCap/greenSum:Infinity;
+    let sol=solveClassLP2(conc.cp,conc.me,conc.cost,rough.cp,rough.me,rough.cost,cls.cp,cls.me,cls.dmi,yCap);
+    let status=sol?'strict':null;
+    if(!sol){
+      sol=solveClassLP2(conc.cp,conc.me,conc.cost,rough.cp,rough.me,rough.cost,cls.cp,cls.me,dmiAllowed(cls,rules),yCap);
+      if(sol) status='relaxed';
+    }
+    if(sol){
+      const x=sol.x,y=sol.y,totalDm=x+y;
+      const cpSup=conc.cp*x+rough.cp*y, meSup=conc.me*x+rough.me*y;
+      const greenAsFed=greenAsFedFromRough(y,rough);
+      const cpSlack=cpSup-cls.cp, meSlack=meSup-cls.me;
+      const limiting=meSlack<=cpSlack?'ME':'CP';
+      return {feasible:true,status,cost:sol.cost,concDm:x,roughDm:y,totalDm,cpSup,meSup,concAsFed:conc.effDm>0?x/conc.effDm:0,roughAsFed:rough.effDm>0?y/rough.effDm:Infinity,greenAsFed,dmiUse:totalDm/cls.dmi,allowedUse:totalDm/dmiAllowed(cls,rules),limiting,reason:'OK',freeConc:true,ruleConcAsFed:cls.concAsFed};
+    }
+    const diag=solveClassLP2(conc.cp,conc.me,1,rough.cp,rough.me,1,cls.cp,cls.me,Infinity,Infinity);
+    if(diag){
+      const x=diag.x,y=diag.y,totalDm=diag.cost;
+      const cpSup=conc.cp*x+rough.cp*y, meSup=conc.me*x+rough.me*y;
+      const greenAsFed=greenAsFedFromRough(y,rough);
+      const cpSlack=cpSup-cls.cp, meSlack=meSup-cls.me;
+      const limiting=meSlack<=cpSlack?'ME':'CP';
+      return {feasible:false,status:'fail',cost:conc.cost*x+rough.cost*y,concDm:x,roughDm:y,totalDm,cpSup,meSup,concAsFed:conc.effDm>0?x/conc.effDm:0,roughAsFed:rough.effDm>0?y/rough.effDm:Infinity,greenAsFed,dmiUse:totalDm/cls.dmi,allowedUse:totalDm/dmiAllowed(cls,rules),limiting,reason:makeReason('fail',totalDm,greenAsFed,limiting),freeConc:true,ruleConcAsFed:cls.concAsFed};
+    }
+    const limiting=(cls.cp>0&&conc.cp+rough.cp<=0)?'CP':'ME';
+    return {feasible:false,status:'fail',cost:Infinity,concDm:0,roughDm:0,totalDm:Infinity,cpSup:0,meSup:0,concAsFed:0,roughAsFed:0,greenAsFed:0,dmiUse:Infinity,allowedUse:Infinity,limiting,reason:makeReason('fail',Infinity,0,limiting),freeConc:true,ruleConcAsFed:cls.concAsFed};
+  }
   if(cls.rule==='fixed_conc'){
     const concDm=cls.concAsFed*conc.effDm; const cpFromConc=concDm*conc.cp, meFromConc=concDm*conc.me; const needRoughCp=Math.max(0,(cls.cp-cpFromConc)/rough.cp); const needRoughMe=Math.max(0,(cls.me-meFromConc)/rough.me); const roughDm=Math.max(needRoughCp,needRoughMe); const totalDm=concDm+roughDm; const limiting=needRoughMe>=needRoughCp?'ME':'CP'; const greenAsFed=greenAsFedFromRough(roughDm,rough); const dmiStatus=classStatus(cls,totalDm,rules); const status=(greenAsFed>greenCap+1e-9)?'fail':dmiStatus; return {feasible:status!=='fail',status,cost:concDm*conc.cost+roughDm*rough.cost,concDm,roughDm,totalDm,cpSup:cpFromConc+roughDm*rough.cp,meSup:meFromConc+roughDm*rough.me,concAsFed:cls.concAsFed,roughAsFed:rough.effDm>0?roughDm/rough.effDm:Infinity,greenAsFed,dmiUse:totalDm/cls.dmi,allowedUse:totalDm/dmiAllowed(cls,rules),limiting,reason:makeReason(status,totalDm,greenAsFed,limiting)};
   }
@@ -1554,13 +1930,20 @@ function builderInputs(category){
   return [...document.querySelectorAll(`.combo-builder-input[data-category="${category}"]`)];
 }
 function renderComboBuilders(items){
+  const modeInfo=readConcModeInfo();
   const render=(category,boxId,totalId)=>{
     const box=$(boxId); if(!box) return;
     const old={};
     box.querySelectorAll('.combo-builder-input').forEach(inp=>old[inp.dataset.id]=inp.value);
-    const feeds=activeAllowedByCategory(items,category);
+    if(category==='concentrate' && modeInfo.mode==='grains'){
+      box.innerHTML='<span class="tiny">Grains mode is active — the concentrate builder is disabled. Pick a single concentrate ingredient from the Ranked Systems view instead.</span>';
+      updateComboTotal(category,totalId); return;
+    }
+    const allFeeds=activeAllowedByCategory(items,category);
+    const feeds=category==='concentrate'?allFeeds.filter(x=>!x.fixedAsFedFrac):allFeeds;
     if(!feeds.length){box.innerHTML='<span class="tiny">No active + allowed feeds for this builder.</span>'; updateComboTotal(category,totalId); return;}
-    box.innerHTML=feeds.map((it,i)=>{
+    const fixedNote=category==='concentrate'?allFeeds.filter(x=>x.fixedAsFedFrac).map(x=>`+ ${x.name} fixed ${fmt(x.fixedAsFedFrac*100,0)}% as-fed`).join(' · '):'';
+    box.innerHTML=(fixedNote?`<div class="tiny">${fixedNote}</div>`:'')+feeds.map((it,i)=>{
       const val=old[it.id]!==undefined?old[it.id]:(i===0?100:0);
       const green=it.isGreen?' · green':'';
       return `<div class="combo-builder-row"><label title="${it.name}">${it.name}${green}</label><input class="combo-builder-input" data-category="${category}" data-id="${it.id}" type="number" min="0" max="100" step="5" value="${val}"></div>`;
@@ -1579,7 +1962,9 @@ function updateComboTotal(category,totalId){
   el.textContent=`Total: ${fmt(total,0)}%${badStep?' · use 5% steps':''}${Math.abs(total-100)>1e-9?' · must equal 100%':''}`;
 }
 function readBuilderMix(category,items){
-  const feeds=activeAllowedByCategory(items,category);
+  const allFeeds=activeAllowedByCategory(items,category);
+  const fixedItems=category==='concentrate'?allFeeds.filter(x=>x.fixedAsFedFrac):[];
+  const feeds=category==='concentrate'?allFeeds.filter(x=>!x.fixedAsFedFrac):allFeeds;
   const byId=Object.fromEntries(feeds.map(x=>[x.id,x]));
   const inputs=builderInputs(category);
   const used=[]; const fracs=[]; let total=0; const issues=[];
@@ -1589,17 +1974,24 @@ function readBuilderMix(category,items){
     if(!validStepValue(raw)) issues.push(`${it.name} is ${raw}% but must be a multiple of 5%.`);
     total+=raw; used.push(it); fracs.push(raw/100);
   }
-  if(!used.length) issues.push(`No active + allowed ${category} feeds for the builder.`);
-  if(Math.abs(total-100)>1e-9) issues.push(`${category} builder total is ${fmt(total,0)}%, but must equal 100%.`);
-  for(let i=0;i<used.length;i++){
-    if(fracs[i]+1e-9<used[i].min || fracs[i]>used[i].max+1e-9) issues.push(`${used[i].name} is ${fmt(fracs[i]*100,0)}%, outside its min/max inclusion limits.`);
+  if(!used.length && !fixedItems.length) issues.push(`No active + allowed ${category} feeds for the builder.`);
+  if(used.length && Math.abs(total-100)>1e-9) issues.push(`${category} builder total is ${fmt(total,0)}%, but must equal 100%.`);
+  const buildProps=()=>fixedItems.length?assembleConcentrateMix(used,fracs,fixedItems.map(it=>({item:it,asFedFrac:it.fixedAsFedFrac}))):mixProps(used,fracs);
+  let props=null;
+  if(!issues.length){
+    props=buildProps();
+    for(let i=0;i<used.length;i++){
+      const f=props.formula.find(x=>x.id===used[i].id);
+      const dmFrac=f?f.dmFrac:fracs[i];
+      if(dmFrac+1e-9<used[i].min || dmFrac>used[i].max+1e-9) issues.push(`${used[i].name} is ${fmt(dmFrac*100,0)}%, outside its min/max inclusion limits.`);
+    }
   }
-  return {valid:issues.length===0,issues,items:used,fracs,total,props:issues.length?null:mixProps(used,fracs),label:issues.length?'Invalid builder mix':formulaPlain(mixProps(used,fracs).formula)};
+  if(issues.length) props=null;
+  return {valid:issues.length===0,issues,items:used,fracs,total,props,label:issues.length?'Invalid builder mix':formulaPlain(props.formula)};
 }
-function topRowsForFixedRoughage(classes,concItems,roughProps,roughLabel,rules,maxRows=50){
-  const rows=[]; const concFracs=generateFractions(concItems.length,FORMULA_STEP(),concItems);
-  for(const cf of concFracs){
-    const conc=mixProps(concItems,cf);
+function topRowsForFixedRoughage(classes,concItems,roughProps,roughLabel,rules,modeInfo,maxRows=50){
+  const rows=[]; const concCandidates=concentrateCandidates(concItems,FORMULA_STEP(),modeInfo);
+  for(const conc of concCandidates){
     const cand=evaluateCandidateSystem(classes,conc,roughProps,rules,roughLabel,'Locked roughage','Concentrate option');
     if(cand.feasible) pushTopBy(rows,cand,compareByCost,maxRows);
   }
@@ -1625,9 +2017,8 @@ function updateBuilderVisibility(){
   else document.body.classList.add('builder-none');
 }
 
-function optimizeCandidateSet(classes,concItems,roughCandidates,concStep,rules){
-  concStep=FORMULA_STEP();
-  const concFracs=generateFractions(concItems.length,concStep,concItems);
+function optimizeCandidateSet(classes,concItems,roughCandidates,concStep,rules,modeInfo){
+  const concCandidates=concentrateCandidates(concItems,FORMULA_STEP(),modeInfo);
   const results=[];
   const globalTopOverall=[], globalTopConcentrate=[], globalTopRoughage=[], globalInfeasible=[];
 
@@ -1637,8 +2028,7 @@ function optimizeCandidateSet(classes,concItems,roughCandidates,concStep,rules){
     const topFeasible=[];
     const variantMap={};
 
-    for(const cf of concFracs){
-      const conc=mixProps(concItems,cf);
+    for(const conc of concCandidates){
       const cand=evaluateCandidateSystem(classes,conc,rc.props,rules,rc.label,rc.mode,'Candidate');
 
       if(cand.feasible){
@@ -1649,7 +2039,11 @@ function optimizeCandidateSet(classes,concItems,roughCandidates,concStep,rules){
         pushTopBy(globalTopRoughage,{...cand,variantLabel:'Cheapest roughage'},compareByRoughCost,200);
 
         // Smart variants: generated from whatever concentrate feeds are actually active + allowed.
+        // Ingredients pinned to a fixed as-fed share (Molasses/Rice Polish in compound mode) are
+        // present/absent in every candidate identically, so require/exclude buckets for them would
+        // be vacuous or redundant with "Cheapest overall" — skip them.
         for(const it of concItems){
+          if(it.fixedAsFedFrac) continue;
           const hasFeed=formulaHas(conc.formula,it.id);
           if(hasFeed) addBestVariant(variantMap,`require_${it.id}`,`Best with ${it.name}`,cand);
           else addBestVariant(variantMap,`exclude_${it.id}`,`Best without ${it.name}`,cand);
@@ -1686,7 +2080,7 @@ function categoryLimitSummary(items,category){
   const minSum=active.reduce((s,x)=>s+x.min,0), maxSum=active.reduce((s,x)=>s+x.max,0);
   return {active,minSum,maxSum,ok:active.length>0 && minSum<=1+1e-9 && maxSum+1e-9>=1};
 }
-function validateSetup(ingredients,classes,roughCands,concFracs){
+function validateSetup(ingredients,classes,roughCands,concCands){
   const issues=[];
   const conc=categoryLimitSummary(ingredients,'concentrate'), rough=categoryLimitSummary(ingredients,'roughage');
   const badLimits=ingredients.filter(x=>x.active&&x.limitError).map(x=>x.name);
@@ -1699,9 +2093,9 @@ function validateSetup(ingredients,classes,roughCands,concFracs){
   if(rough.active.some(x=>x.dm<=0||x.dm>1)) issues.push('One or more roughage DM% values are outside the valid 1–100% range.');
   if(conc.active.every(x=>x.cp<=0) && classes.some(c=>c.weight>0&&c.cp>0)) issues.push('All active concentrates have zero CP, so CP requirements cannot be met.');
   if(rough.active.every(x=>x.me<=0) && classes.some(c=>c.weight>0&&c.me>0)) issues.push('All active roughages have zero ME, so ME requirements cannot be met.');
-  if(!classes.some(c=>c.weight>0)) issues.push('All class head-counts are zero. Enter at least one selected animal class.');
+  if(!classes.some(c=>c.weight>0)) issues.push(classes.some(c=>!c.excluded)?'All selected class head-counts are zero. Enter at least one head count.':'No animal classes are selected. Pick at least one class on the Class Selection tab.');
   if(rough.active.length && (!roughCands||!roughCands.length)) issues.push('No roughage candidate can be created under the current roughage mode and min/max limits.');
-  if(conc.active.length && (!concFracs||!concFracs.length)) issues.push('No concentrate formula can be created under the current concentrate min/max limits and step size.');
+  if(conc.active.length && (!concCands||!concCands.length)) issues.push('No concentrate formula can be created under the current concentrate mode/min/max limits and step size.');
   return issues;
 }
 function diagnose(classes,ingredients,rules){
@@ -1727,6 +2121,19 @@ function diagnose(classes,ingredients,rules){
         else parts.push(`Protein OK: requires ${fmt(reqCpDensity,0)} g CP/kg DM; theoretical maximum is ${fmt(maxDietCP,0)} g CP/kg DM.`);
         if(meBlocked) parts.push(`Energy short: requires ${fmt(reqMeDensity,2)} Mcal ME/kg DM, but current active/allowed feeds can theoretically provide only ${fmt(maxDietME,2)} Mcal ME/kg DM.`);
         else parts.push(`Energy OK: requires ${fmt(reqMeDensity,2)} Mcal ME/kg DM; theoretical maximum is ${fmt(maxDietME,2)} Mcal ME/kg DM.`);
+        out.push({class:cls.label,issue,detail:parts.join(' ')});
+      }
+    }
+    else if(cls.rule==='free_conc'){
+      const maxME=cap*Math.max(maxConcME,maxRoughME);
+      const maxCP=cap*Math.max(maxConcCP,maxRoughCP);
+      const meBlocked=cls.me>maxME+1e-9;
+      const cpBlocked=cls.cp>maxCP+1e-9;
+      if(meBlocked || cpBlocked){
+        const issue=cpBlocked&&meBlocked?'protein + energy capacity blocker':cpBlocked?'protein capacity blocker':'energy capacity blocker';
+        const parts=[`With freely optimized concentrate and allowed DMI, maximum possible supply is ${fmt(maxCP,0)} g CP and ${fmt(maxME,2)} Mcal ME.`];
+        if(cpBlocked) parts.push(`Protein requirement is ${fmt(cls.cp,0)} g CP.`);
+        if(meBlocked) parts.push(`Energy requirement is ${fmt(cls.me,2)} Mcal ME.`);
         out.push({class:cls.label,issue,detail:parts.join(' ')});
       }
     }
@@ -1781,8 +2188,8 @@ function bestSnapshotHtml(best){
   const greenUse=rules.greenMaxKg>0?avgGreen/rules.greenMaxKg:0;
   const bar=(label,val,text)=>`<div class="metric-row"><strong>${label}</strong><div class="metric-track"><span class="${val>1.05?'warn':''}" style="width:${Math.min(100,Math.max(0,val*100))}%"></span></div><span>${text}</span></div>`;
   return `<div class="snapshot-block">
-    <div class="snapshot-section"><div class="snapshot-label">Concentrate formula (DM %)</div>${formulaLabel(best.conc.formula)}</div>
-    <div class="snapshot-section"><div class="snapshot-label">Roughage / green feed formula (DM %)</div>${formulaLabel(best.rough.formula)}</div>
+    <div class="snapshot-section"><div class="snapshot-label">Concentrate formula (as-fed %)</div>${formulaLabel(best.conc.formula)}</div>
+    <div class="snapshot-section"><div class="snapshot-label">Roughage / green feed formula (as-fed %)</div>${formulaLabel(best.rough.formula)}</div>
     <div class="snapshot-section metric-bars">
       ${bar('Avg DMI',avgDmiUse,pct(avgDmiUse,0))}
       ${bar('CP',cpAdeq,pct(cpAdeq,0))}
@@ -1824,7 +2231,8 @@ function renderRankingFeedFilters(items){
       previous[`${el.dataset.mode}:${el.dataset.category}:${el.dataset.id}`]=el.checked;
     });
 
-    const feeds=activeAllowedByCategory(items,cfg.category);
+    const allFeeds=activeAllowedByCategory(items,cfg.category);
+    const feeds=cfg.category==='concentrate'?allFeeds.filter(x=>!x.fixedAsFedFrac):allFeeds;
     if(!feeds.length){
       box.innerHTML=`<span class="tiny">No active + allowed ${cfg.label} feeds.</span>`;
       continue;
@@ -1887,7 +2295,7 @@ function rankedRowsForDisplay(allResults){
   }else if(cfg.view==='lockRoughage'){
     const mix=readBuilderMix('roughage',meta.roughItems||[]);
     if(!mix.valid) rows=builderInvalidRows(mix.issues.join(' '));
-    else rows=topRowsForFixedRoughage(meta.classes||[],meta.concItems||[],mix.props,mix.label,meta.rules||readRules(),maxRows);
+    else rows=topRowsForFixedRoughage(meta.classes||[],meta.concItems||[],mix.props,mix.label,meta.rules||readRules(),meta.modeInfo||readConcModeInfo(),maxRows);
   }else if(cfg.view==='lockConcentrate'){
     const mix=readBuilderMix('concentrate',meta.concItems||[]);
     if(!mix.valid) rows=builderInvalidRows(mix.issues.join(' '));
@@ -1931,7 +2339,7 @@ function updateRankingModeNote(allResults){
     ...cfg.excludeRoughIds.map(id=>`excludes roughage ${feedNameById(id)}`)
   ];
   if(!cfg.showInfeasible) filterBits.push('hides infeasible');
-  box.innerHTML=`Showing <strong>${rows.length}</strong> row(s): ${names[cfg.view]||names.cheapestOverall}. All formulas are multiples of <strong>5%</strong>${filterBits.length?' · '+filterBits.join(' · '):''}.`;
+  box.innerHTML=`Showing <strong>${rows.length}</strong> row(s): ${names[cfg.view]||names.cheapestOverall}. All formulas are optimized in <strong>5%</strong> dry-matter steps (shown as as-fed %)${filterBits.length?' · '+filterBits.join(' · '):''}.`;
 }
 function renderRankRows(allResults,classes){
   const rankBody=$('rankTable').querySelector('tbody');
@@ -2002,7 +2410,7 @@ function setupRankingControls(){
   if(mix && mix.dataset.rankBound!=='true'){
     mix.dataset.rankBound='true';
     mix.addEventListener('change',()=>{
-      const items=readIngredients();
+      const items=applyConcentrateModeOverrides(readIngredients(),readConcModeInfo());
       renderRankingFeedFilters(items);
       renderComboBuilders(items);
       if(lastResult) {
@@ -2016,14 +2424,29 @@ function setupRankingControls(){
   if(ingredientTable && ingredientTable.dataset.rankBound!=='true'){
     ingredientTable.dataset.rankBound='true';
     ingredientTable.addEventListener('change',()=>{
-      const items=readIngredients();
+      const items=applyConcentrateModeOverrides(readIngredients(),readConcModeInfo());
       renderRankingFeedFilters(items);
       renderComboBuilders(items);
       if(lastResult) $('status').textContent='Ingredient settings changed. Run optimization to refresh ranked systems.';
     });
   }
 
-  const items=readIngredients();
+  ['concMode','includeRicePolish'].forEach(id=>{
+    const el=$(id); if(!el || el.dataset.rankBound==='true') return;
+    el.dataset.rankBound='true';
+    el.addEventListener('change',()=>{
+      syncConcModeUI();
+      const items=applyConcentrateModeOverrides(readIngredients(),readConcModeInfo());
+      renderRankingFeedFilters(items);
+      renderComboBuilders(items);
+      if(lastResult){
+        $('status').textContent='Concentrate mode changed. Run optimization to refresh ranked systems.';
+        renderRankRows(lastResult.allResults,lastResult.classes);
+      }
+    });
+  });
+
+  const items=applyConcentrateModeOverrides(readIngredients(),readConcModeInfo());
   renderRankingFeedFilters(items);
   renderComboBuilders(items);
   updateBuilderVisibility();
@@ -2034,18 +2457,18 @@ function renderResults(allResults,best,classes,diagnostics,meta){
   const feasibleResults=allResults.filter(r=>r&&r.avgCost!==undefined).sort((a,b)=>a.avgCost-b.avgCost); const strictCount=feasibleResults.filter(r=>r.status==='strict').length; const relaxedCount=feasibleResults.filter(r=>r.status==='relaxed').length;
   const sortedRows=[...allResults].sort((a,b)=>{if(a.avgCost===undefined&&b.avgCost===undefined)return (a.penalty||999999)-(b.penalty||999999); if(a.avgCost===undefined)return 1; if(b.avgCost===undefined)return -1; return a.avgCost-b.avgCost;});
   const diagnosticCandidate=best || sortedRows.find(r=>r&&r.details&&r.details.length) || null;
-  if(best){summary.innerHTML=`<div class="kpis"><div class="kpi good"><div class="label">Best avg cost</div><div class="value">${money(best.avgCost)}</div></div><div class="kpi ${best.status==='relaxed'?'warn':'good'}"><div class="label">Best status</div><div class="value" style="font-size:1.05rem">${best.status==='relaxed'?'Relaxed pass':'Strict pass'}</div></div><div class="kpi info"><div class="label">Feasible systems</div><div class="value">${feasibleResults.length}</div></div></div><div class="alert ${best.status==='relaxed'?'warn':'good'}">Best system uses <strong>${best.roughLabel}</strong> roughage and concentrate formula ${formulaPlain(best.conc.formula)} on a DM basis. ${best.status==='relaxed'?'At least one selected class uses the allowed extra DMI.':'All classes pass strict NRC DMI.'}</div>`;} else {summary.innerHTML='<div class="alert bad"><strong>No feasible universal production system found.</strong> The most likely reason is that one or more classes need more nutrient density than the fixed ratio and active ingredients can provide inside the allowed DMI.</div>';}
+  if(best){summary.innerHTML=`<div class="kpis"><div class="kpi good"><div class="label">Best avg cost</div><div class="value">${money(best.avgCost)}</div></div><div class="kpi ${best.status==='relaxed'?'warn':'good'}"><div class="label">Best status</div><div class="value" style="font-size:1.05rem">${best.status==='relaxed'?'Relaxed pass':'Strict pass'}</div></div><div class="kpi info"><div class="label">Feasible systems</div><div class="value">${feasibleResults.length}</div></div></div><div class="alert ${best.status==='relaxed'?'warn':'good'}">Best system uses <strong>${best.roughLabel}</strong> roughage and concentrate formula ${formulaPlain(best.conc.formula)} on an as-fed basis. ${best.status==='relaxed'?'At least one selected class uses the allowed extra DMI.':'All classes pass strict NRC DMI.'}</div>`;} else {summary.innerHTML='<div class="alert bad"><strong>No feasible universal production system found.</strong> The most likely reason is that one or more classes need more nutrient density than the fixed ratio and active ingredients can provide inside the allowed DMI.</div>';}
   if(snapshot) snapshot.innerHTML=bestSnapshotHtml(best);
   const diagSummary=diagnosticCandidate?`<h3>Constraint matrix</h3>${constraintMatrixHtml(diagnosticCandidate,classes)}<h3>Pass / fail summary</h3><div class="diagnostic-summary"><div class="summary-box"><strong>${best?'Best feasible system':'Closest infeasible system scanned'}</strong><div class="tiny">${diagnosticCandidate.roughLabel||'—'} ${diagnosticCandidate.conc?`with ${formulaPlain(diagnosticCandidate.conc.formula)}`:''}</div></div><div class="summary-box">${passFailSummaryHtml(diagnosticCandidate.details,diagnosticCandidate.classes||classes,false)}</div></div>`:'';
   const blockerTable=diagnostics.length?`<h3>Feasibility diagnostics: theoretical blockers</h3><div class="table-wrap"><table><thead><tr><th>Class</th><th>Issue</th><th>Explanation</th></tr></thead><tbody>${diagnostics.map(d=>`<tr><td>${d.class}</td><td><span class="badge bad">${d.issue}</span></td><td>${d.detail}</td></tr>`).join('')}</tbody></table></div>`:'<div class="section-note">No theoretical class-level density blocker was detected using the currently allowed feeds. Any remaining infeasibility is coming from the shared formula, ingredient min/max limits, price-driven choice, or fixed ratio/fixed concentrate rules.</div>';
   diag.innerHTML=diagSummary+blockerTable;
   renderRankRows(allResults,classes);
-  if(best){best.classes.forEach((cls,idx)=>{const d=best.details[idx]; const tr=document.createElement('tr'); const barClass=d.status==='fail'?'bad':d.status==='relaxed'?'warn':''; tr.innerHTML=`<td>${cls.label}</td><td class="num">${fmt(cls.cp,0)}</td><td class="num">${fmt(d.cpSup,0)}</td><td class="num">${fmt(cls.me,2)}</td><td class="num">${fmt(d.meSup,2)}</td><td class="num">${fmt(cls.dmi,2)}</td><td class="num">${fmt(dmiAllowed(cls,readRules()),2)}</td><td class="num">${fmt(d.totalDm,3)}</td><td><div class="bar"><span class="${barClass}" style="width:${Math.min(100,Math.max(0,d.dmiUse*100))}%"></span></div><div class="tiny num">${pct(d.dmiUse,0)}</div></td><td class="num">${fmt(d.concAsFed,3)}</td><td class="num">${fmt(d.roughAsFed,3)}</td><td class="num">${fmt(d.greenAsFed||0,3)}</td><td class="num">${fmt(d.cost,2)}</td><td>${badge(d.status)}</td>`; detailBody.appendChild(tr);}); const usage=collectUsage(best); const totalCost=usage.reduce((s,u)=>s+u.cost,0); const roughageUse=usage.filter(u=>String(u.category).startsWith('roughage')).sort((a,b)=>b.kg-a.kg); const concentrateUse=usage.filter(u=>String(u.category).startsWith('concentrate')).sort((a,b)=>b.kg-a.kg); crop.innerHTML=`${focusSignal(allResults)}<div class="section-note"><strong>Annual tonnage at current head-counts:</strong> roughage: ${roughageUse.map(u=>`${u.name} ${fmt(u.kg*365/1000,2)} t/yr`).join(', ')||'none'}; concentrate ingredients: ${concentrateUse.map(u=>`${u.name} ${fmt(u.kg*365/1000,2)} t/yr`).join(', ')||'none'}.</div>`; usage.forEach(u=>{const tr=document.createElement('tr'); tr.innerHTML=`<td><strong>${u.name}</strong></td><td>${u.category}</td><td class="num">${fmt(u.kg,3)}</td><td class="num">${fmt(u.kg*365/1000,2)}</td><td class="num">${fmt(u.cost,2)}</td><td class="num">${pct(u.cost/(totalCost||1),0)}</td>`; usageBody.appendChild(tr);});} else {detailBody.innerHTML='<tr><td colspan="14">No feasible selected system. Try mixed roughage, allow different feeds in the mix selector, more DMI relaxation, lower grower ADG, a higher-energy ingredient, or changed fixed ratios.</td></tr>'; crop.innerHTML='<div class="alert warn">Crop decision is blocked under current constraints. Diagnostics above identify which mature/grower classes pass, which fail, and whether the issue is energy density, protein density, fixed ratio, DMI cap, or green-feed capacity.</div>';}
+  if(best){best.classes.forEach((cls,idx)=>{const d=best.details[idx]; const tr=document.createElement('tr'); const barClass=d.status==='fail'?'bad':d.status==='relaxed'?'warn':''; const ruleBadge=d.freeConc?('<span class="badge info">free conc</span><br><span class="tiny">rule '+fmt((d.ruleConcAsFed||0)*1000,0)+' g chosen '+fmt(d.concAsFed*1000,0)+' g</span>'):(cls.rule==='fixed_conc'?'<span class="badge neutral">fixed conc</span>':''); tr.innerHTML=`<td>${cls.label}${ruleBadge?'<br>'+ruleBadge:''}</td><td class="num">${fmt(cls.cp,0)}</td><td class="num">${fmt(d.cpSup,0)}</td><td class="num">${fmt(cls.me,2)}</td><td class="num">${fmt(d.meSup,2)}</td><td class="num">${fmt(cls.dmi,2)}</td><td class="num">${fmt(dmiAllowed(cls,readRules()),2)}</td><td class="num">${fmt(d.totalDm,3)}</td><td><div class="bar"><span class="${barClass}" style="width:${Math.min(100,Math.max(0,d.dmiUse*100))}%"></span></div><div class="tiny num">${pct(d.dmiUse,0)}</div></td><td class="num">${fmt(d.concAsFed,3)}</td><td class="num">${fmt(d.roughAsFed,3)}</td><td class="num">${fmt(d.greenAsFed||0,3)}</td><td class="num">${fmt(d.cost,2)}</td><td>${badge(d.status)}</td>`; detailBody.appendChild(tr);}); const usage=collectUsage(best); const totalCost=usage.reduce((s,u)=>s+u.cost,0); const roughageUse=usage.filter(u=>String(u.category).startsWith('roughage')).sort((a,b)=>b.kg-a.kg); const concentrateUse=usage.filter(u=>String(u.category).startsWith('concentrate')).sort((a,b)=>b.kg-a.kg); crop.innerHTML=`${focusSignal(allResults)}<div class="section-note"><strong>Annual tonnage at current head-counts:</strong> roughage: ${roughageUse.map(u=>`${u.name} ${fmt(u.kg*365/1000,2)} t/yr`).join(', ')||'none'}; concentrate ingredients: ${concentrateUse.map(u=>`${u.name} ${fmt(u.kg*365/1000,2)} t/yr`).join(', ')||'none'}.</div>`; usage.forEach(u=>{const tr=document.createElement('tr'); tr.innerHTML=`<td><strong>${u.name}</strong></td><td>${u.category}</td><td class="num">${fmt(u.kg,3)}</td><td class="num">${fmt(u.kg*365/1000,2)}</td><td class="num">${fmt(u.cost,2)}</td><td class="num">${pct(u.cost/(totalCost||1),0)}</td>`; usageBody.appendChild(tr);});} else {detailBody.innerHTML='<tr><td colspan="14">No feasible selected system. Try mixed roughage, allow different feeds in the mix selector, more DMI relaxation, lower grower ADG, a higher-energy ingredient, or changed fixed ratios.</td></tr>'; crop.innerHTML='<div class="alert warn">Crop decision is blocked under current constraints. Diagnostics above identify which mature/grower classes pass, which fail, and whether the issue is energy density, protein density, fixed ratio, DMI cap, or green-feed capacity.</div>';}
   applyResponsiveTableLabels($('resultsCard'));
   applyResponsiveTableLabels(document);
 }
 function cloneIngredients(items){return items.map(x=>({...x}));}
-function rerunForSingleRoughage(classes,ingredients,roughageId,mutator){const cloned=cloneIngredients(ingredients); if(mutator) mutator(cloned.find(x=>x.id===roughageId)); const rules=readRules(); const concItems=cloned.filter(x=>x.active&&x.category==='concentrate'); const r=cloned.find(x=>x.id===roughageId&&x.active); if(!r)return null; return optimizeCandidateSet(classes,concItems,roughageCandidates([r],'noMix',10),Math.max(.5,+$('concStep').value||1),rules)[0];}
+function rerunForSingleRoughage(classes,ingredients,roughageId,mutator,modeInfo){const cloned=cloneIngredients(ingredients); if(mutator) mutator(cloned.find(x=>x.id===roughageId)); const rules=readRules(); const concItems=cloned.filter(x=>x.active&&x.category==='concentrate'); const r=cloned.find(x=>x.id===roughageId&&x.active); if(!r)return null; return optimizeCandidateSet(classes,concItems,roughageCandidates([r],'noMix',10),Math.max(.5,+$('concStep').value||1),rules,modeInfo||readConcModeInfo())[0];}
 function setupMobileCollapsibles(){
   const mq=window.matchMedia('(max-width:1180px)');
   const cards=[...document.querySelectorAll('.mobile-collapsible')];
@@ -2081,12 +2504,12 @@ function setupMobileCollapsibles(){
   if(mq.addEventListener) mq.addEventListener('change',sync); else mq.addListener(sync);
   sync();
 }
-function renderSensitivity(classes,ingredients){const tbody=$('sensitivityTable').querySelector('tbody'); tbody.innerHTML=''; const pctVal=(+$('sensitivityPct').value||0)/100; const roughs=ingredients.filter(x=>x.active&&x.category==='roughage'); for(const r of roughs){const cur=rerunForSingleRoughage(classes,ingredients,r.id,null); const price=rerunForSingleRoughage(classes,ingredients,r.id,it=>{if(it) it.price*=1+pctVal;}); const me=rerunForSingleRoughage(classes,ingredients,r.id,it=>{if(it) it.me*=1-pctVal;}); const signal=(cur&&cur.avgCost!==undefined)?(me&&me.avgCost!==undefined? (cur.status==='strict'?'Robust candidate':'Needs relaxed DMI'):'ME-sensitive / risky'):'Not feasible: no formula meets CP + ME inside the selected rules'; const tr=document.createElement('tr'); tr.innerHTML=`<td><strong>${r.name}</strong></td><td>${cur&&cur.avgCost!==undefined?badge(cur.status):'<span class="badge bad">Fail</span>'}</td><td class="num">${cur&&cur.avgCost!==undefined?fmt(cur.avgCost,2):'—'}</td><td>${price&&price.avgCost!==undefined?badge(price.status):'<span class="badge bad">Fail</span>'}</td><td class="num">${price&&price.avgCost!==undefined?fmt(price.avgCost,2):'—'}</td><td>${me&&me.avgCost!==undefined?badge(me.status):'<span class="badge bad">Fail</span>'}</td><td class="num">${me&&me.avgCost!==undefined?fmt(me.avgCost,2):'—'}</td><td>${signal}</td>`; tbody.appendChild(tr);} applyResponsiveTableLabels($('sensitivityTable').closest('.card')); }
+function renderSensitivity(classes,ingredients,modeInfo){const tbody=$('sensitivityTable').querySelector('tbody'); tbody.innerHTML=''; const pctVal=(+$('sensitivityPct').value||0)/100; const roughs=ingredients.filter(x=>x.active&&x.category==='roughage'); for(const r of roughs){const cur=rerunForSingleRoughage(classes,ingredients,r.id,null,modeInfo); const price=rerunForSingleRoughage(classes,ingredients,r.id,it=>{if(it) it.price*=1+pctVal;},modeInfo); const me=rerunForSingleRoughage(classes,ingredients,r.id,it=>{if(it) it.me*=1-pctVal;},modeInfo); const signal=(cur&&cur.avgCost!==undefined)?(me&&me.avgCost!==undefined? (cur.status==='strict'?'Robust candidate':'Needs relaxed DMI'):'ME-sensitive / risky'):'Not feasible: no formula meets CP + ME inside the selected rules'; const tr=document.createElement('tr'); tr.innerHTML=`<td><strong>${r.name}</strong></td><td>${cur&&cur.avgCost!==undefined?badge(cur.status):'<span class="badge bad">Fail</span>'}</td><td class="num">${cur&&cur.avgCost!==undefined?fmt(cur.avgCost,2):'—'}</td><td>${price&&price.avgCost!==undefined?badge(price.status):'<span class="badge bad">Fail</span>'}</td><td class="num">${price&&price.avgCost!==undefined?fmt(price.avgCost,2):'—'}</td><td>${me&&me.avgCost!==undefined?badge(me.status):'<span class="badge bad">Fail</span>'}</td><td class="num">${me&&me.avgCost!==undefined?fmt(me.avgCost,2):'—'}</td><td>${signal}</td>`; tbody.appendChild(tr);} applyResponsiveTableLabels($('sensitivityTable').closest('.card')); }
 async function ensureHighs(){if(highsPromise) return highsPromise; if(typeof globalThis.Module!=='function') throw new Error('HiGHS loader not found'); highsPromise=globalThis.Module({locateFile:(file)=>'vendor/highs/'+file, print:()=>{}, printErr:()=>{}}); return highsPromise;}
 function lpSafe(id){return 'x_'+id.replace(/[^A-Za-z0-9_]/g,'_');}
 function term(coef,varName){if(Math.abs(coef)<1e-12) return ''; const sign=coef>=0?'+':'-'; return `${sign} ${Math.abs(coef).toFixed(8).replace(/\.0+$/,'')} ${varName}`;}
 function lpLine(name,coefs,op,rhs){const body=coefs.map(([c,v])=>term(c,v)).filter(Boolean).join(' ')||'0'; return ` ${name}: ${body} ${op} ${rhs}`;}
-function buildLpModel(cls,ingredients,rules){
+function buildLpModel(cls,ingredients,rules,modeInfo){
   const active=ingredients.filter(x=>x.active); const concs=active.filter(x=>x.category==='concentrate'); const roughs=active.filter(x=>x.category==='roughage'); const vars=active.map(it=>[it,lpSafe(it.id)]); const obj=vars.map(([it,v])=>term(it.price/it.dm,v)).filter(Boolean).join(' ');
   const lines=['Minimize',` obj: ${obj}`,'Subject To'];
   lines.push(lpLine('cp',vars.map(([it,v])=>[it.cp*10,v]),'>=',fmt(cls.cp,8)));
@@ -2095,13 +2518,22 @@ function buildLpModel(cls,ingredients,rules){
   const greens=active.filter(x=>x.isGreen); if(greens.length) lines.push(lpLine('green_feed_cap',greens.map(it=>[1/it.dm,lpSafe(it.id)]),'<=',fmt(rules.greenMaxKg,8)));
   if(cls.rule==='fixed_conc') lines.push(lpLine('conc_exact',concs.map(it=>[1/it.dm,lpSafe(it.id)]),'=',fmt(cls.concAsFed,8)));
   if(cls.rule==='fixed_ratio'){const a=cls.ratio; const coefs=[]; concs.forEach(it=>coefs.push([1-a,lpSafe(it.id)])); roughs.forEach(it=>coefs.push([-a,lpSafe(it.id)])); lines.push(lpLine('ratio_exact',coefs,'=',0));}
+  if(modeInfo && modeInfo.mode==='compound'){
+    // Molasses (and Rice Polish, if toggled on) are pinned to a fixed as-fed share of the concentrate
+    // portion — same "1/dm" coefficient trick as conc_exact/ratio_exact above, expressed as an equality.
+    for(const it of concs){
+      if(!it.fixedAsFedFrac) continue;
+      const coefs=[[1/it.dm,lpSafe(it.id)],...concs.map(c=>[-it.fixedAsFedFrac/c.dm,lpSafe(c.id)])];
+      lines.push(lpLine(`fixed_${lpSafe(it.id)}`,coefs,'=',0));
+    }
+  }
   for(const cat of ['concentrate','roughage']){const items=active.filter(x=>x.category===cat); const sum=items.map(it=>[1,lpSafe(it.id)]); for(const it of items){if(it.max<0.999999){const coefs=[[1,lpSafe(it.id)],...sum.map(([c,v])=>[-it.max*c,v])]; lines.push(lpLine(`max_${lpSafe(it.id)}`,coefs,'<=',0));} if(it.min>1e-9){const coefs=[[1,lpSafe(it.id)],...sum.map(([c,v])=>[-it.min*c,v])]; lines.push(lpLine(`min_${lpSafe(it.id)}`,coefs,'>=',0));}}}
   lines.push('Bounds'); vars.forEach(([it,v])=>lines.push(` 0 <= ${v}`)); lines.push('End'); return lines.join('\n');
 }
-async function runHighsBenchmark(classes,ingredients,best){
+async function runHighsBenchmark(classes,ingredients,best,modeInfo){
   const box=$('highsBox'); box.innerHTML='<div class="alert neutral">Loading HiGHS/WASM benchmark…</div>';
-  try{const highs=await ensureHighs(); const rules=readRules(); const rows=[]; let total=0,totalWeight=0; for(const cls of classes){if(cls.weight===0) continue; const model=buildLpModel(cls,ingredients,rules); let sol; try{sol=highs.solve(model,{presolve:'on'});}catch(e){rows.push({class:cls.label,status:'Error',cost:NaN,note:e.message}); continue;} if(sol.Status==='Optimal'){const cost=sol.ObjectiveValue; total+=cost*cls.weight; totalWeight+=cls.weight; const used=Object.entries(sol.Columns).filter(([k,v])=>v.Primal>1e-6).map(([k,v])=>`${k.replace(/^x_/,'').replace(/_/g,' ')} ${fmt(v.Primal,3)} kg DM`).join(', '); rows.push({class:cls.label,status:'Optimal',cost,note:used});} else rows.push({class:cls.label,status:sol.Status,cost:NaN,note:'LP not optimal'});}
-    const avg=total/(totalWeight||1); const gap=best&&Number.isFinite(avg)?(best.avgCost/avg-1):NaN; box.innerHTML=`<div class="kpis"><div class="kpi info"><div class="label">LP lower-bound avg cost</div><div class="value">${Number.isFinite(avg)?money(avg):'—'}</div></div><div class="kpi ${Number.isFinite(gap)&&gap>.1?'warn':'good'}"><div class="label">Cost of universal simplicity</div><div class="value">${Number.isFinite(gap)?pct(gap,1):'—'}</div></div><div class="kpi"><div class="label">HiGHS status</div><div class="value" style="font-size:1.05rem">Loaded</div></div><div class="kpi"><div class="label">Benchmark type</div><div class="value" style="font-size:1.05rem">Class-specific LP</div></div></div><div class="section-note">This lower bound allows class-specific ingredient amounts and is therefore cheaper than or equal to the practical universal production formula. It is a diagnostic, not the recommended farm formula.</div><div class="table-wrap"><table><thead><tr><th>Class</th><th>Status</th><th class="num">LP cost INR/day</th><th>Ingredient DM solution</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r.class}</td><td>${r.status==='Optimal'?badge('benchmark'):'<span class="badge bad">'+r.status+'</span>'}</td><td class="num">${Number.isFinite(r.cost)?fmt(r.cost,2):'—'}</td><td class="tiny">${r.note}</td></tr>`).join('')}</tbody></table></div>`; applyResponsiveTableLabels(box);
+  try{const highs=await ensureHighs(); const rules=readRules(); const rows=[]; let total=0,totalWeight=0; for(const cls of classes){if(cls.weight===0) continue; const model=buildLpModel(cls,ingredients,rules,modeInfo); let sol; try{sol=highs.solve(model,{presolve:'on'});}catch(e){rows.push({class:cls.label,status:'Error',cost:NaN,note:e.message}); continue;} if(sol.Status==='Optimal'){const cost=sol.ObjectiveValue; total+=cost*cls.weight; totalWeight+=cls.weight; const used=Object.entries(sol.Columns).filter(([k,v])=>v.Primal>1e-6).map(([k,v])=>`${k.replace(/^x_/,'').replace(/_/g,' ')} ${fmt(v.Primal,3)} kg DM`).join(', '); rows.push({class:cls.label,status:'Optimal',cost,note:used});} else rows.push({class:cls.label,status:sol.Status,cost:NaN,note:'LP not optimal'});}
+    const avg=total/(totalWeight||1); const gap=best&&Number.isFinite(avg)?(best.avgCost/avg-1):NaN; const grainsNote=modeInfo&&modeInfo.mode==='grains'?'<div class="section-note">Grains mode is active: this LP benchmark does not enforce the "single concentrate ingredient" rule (that would require integer variables), so treat this gap as looser than usual.</div>':''; const exploreNote=classes.some(c=>c.rule==='free_conc')?'<div class="section-note">Explore mode is active: classes with concentrate freely optimized carry no fixed-concentrate equality in this LP, so the lower bound already reflects free concentrate for those classes.</div>':''; box.innerHTML=`<div class="kpis"><div class="kpi info"><div class="label">LP lower-bound avg cost</div><div class="value">${Number.isFinite(avg)?money(avg):'—'}</div></div><div class="kpi ${Number.isFinite(gap)&&gap>.1?'warn':'good'}"><div class="label">Cost of universal simplicity</div><div class="value">${Number.isFinite(gap)?pct(gap,1):'—'}</div></div><div class="kpi"><div class="label">HiGHS status</div><div class="value" style="font-size:1.05rem">Loaded</div></div><div class="kpi"><div class="label">Benchmark type</div><div class="value" style="font-size:1.05rem">Class-specific LP</div></div></div><div class="section-note">This lower bound allows class-specific ingredient amounts and is therefore cheaper than or equal to the practical universal production formula. It is a diagnostic, not the recommended farm formula.</div>${grainsNote}${exploreNote}<div class="table-wrap"><table><thead><tr><th>Class</th><th>Status</th><th class="num">LP cost INR/day</th><th>Ingredient DM solution</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r.class}</td><td>${r.status==='Optimal'?badge('benchmark'):'<span class="badge bad">'+r.status+'</span>'}</td><td class="num">${Number.isFinite(r.cost)?fmt(r.cost,2):'—'}</td><td class="tiny">${r.note}</td></tr>`).join('')}</tbody></table></div>`; applyResponsiveTableLabels(box);
   }catch(e){box.innerHTML=`<div class="alert warn"><strong>HiGHS benchmark could not run.</strong> The production grid optimizer still ran. Reason: ${e.message}. On Netlify, make sure <code>vendor/highs/highs.js</code> and <code>vendor/highs/highs.wasm</code> are uploaded with <code>index.html</code>.</div>`;}
 }
 function clearOutputs(messageHtml=''){
@@ -2114,7 +2546,8 @@ function runOptimization(){
   const runBtn=$('runBtn'); if(runBtn){runBtn.disabled=true; runBtn.textContent='Optimizing…';}
   $('status').textContent='Optimizing production systems…';
   setTimeout(()=>{
-    const ingredients=readIngredients(); const rules=readRules();
+    const modeInfo=readConcModeInfo();
+    const ingredients=applyConcentrateModeOverrides(readIngredients(),modeInfo); const rules=readRules();
     renderRankingFeedFilters(ingredients); setupRankingControls();
     const concItems=ingredients.filter(x=>x.active&&x.category==='concentrate'); const roughItems=ingredients.filter(x=>x.active&&x.category==='roughage');
     if(!concItems.length||!roughItems.length){$('status').textContent='Select at least one allowed concentrate and one allowed roughage.'; clearOutputs('<div class="alert bad">Select at least one allowed concentrate and one allowed roughage before optimizing.</div>'); setRunButtonReady(); return;}
@@ -2123,40 +2556,77 @@ function runOptimization(){
     if($('concStep')) $('concStep').value=concStep;
     if($('roughStep')) $('roughStep').value=roughStep;
     let roughCands=roughageCandidates(roughItems,mode,roughStep);
-    let concFracs=generateFractions(concItems.length,concStep,concItems);
-    const validationIssues=validateSetup(ingredients,classes,roughCands,concFracs);
+    let concCands=concentrateCandidates(concItems,concStep,modeInfo);
+    const validationIssues=validateSetup(ingredients,classes,roughCands,concCands);
     if(validationIssues.length){
       $('status').textContent='Fix setup issues before optimizing.';
       const msg='<div class="alert bad"><strong>Setup issue(s):</strong><ul>'+validationIssues.map(x=>`<li>${x}</li>`).join('')+'</ul></div>';
       clearOutputs(msg); setRunButtonReady(); return;
     }
-    const totalCombos=concFracs.length*roughCands.length;
+    const totalCombos=concCands.length*roughCands.length;
     if(totalCombos>5000000){$('status').textContent='Too many 5% formula combinations. Disable some active/allowed feeds and run again.'; clearOutputs('<div class="alert bad"><strong>Too many 5% formula combinations.</strong> Reduce the number of active/allowed concentrates or roughages, then run again. The app no longer coarsens beyond 5% because farm formulas are locked to 5% steps.</div>'); setRunButtonReady(); return;}
-    const allResults=optimizeCandidateSet(classes,concItems,roughCands,concStep,rules);
+    const allResults=optimizeCandidateSet(classes,concItems,roughCands,concStep,rules,modeInfo);
     const feasible=allResults.filter(r=>r&&r.avgCost!==undefined).sort((a,b)=>a.avgCost-b.avgCost); const best=feasible[0]||null;
-    const diagnostics=diagnose(classes,ingredients,rules); renderResults(allResults,best,classes,diagnostics,{mode,concStep,roughStep,ingredients,concItems,roughItems,rules,classes}); renderSensitivity(classes,ingredients);
+    const diagnostics=diagnose(classes,ingredients,rules); renderResults(allResults,best,classes,diagnostics,{mode,modeInfo,concStep,roughStep,ingredients,concItems,roughItems,rules,classes}); renderSensitivity(classes,ingredients,modeInfo);
     $('status').textContent=best?`Done. Best ${best.status==='relaxed'?'relaxed':'strict'} system: ${money(best.avgCost)}/head/day. ${feasible.length} feasible system(s).`:'Done. No feasible universal production system found.';
-    runHighsBenchmark(classes,ingredients,best);
+    runHighsBenchmark(classes,ingredients,best,modeInfo);
     setRunButtonReady();
   },40);
 }
-function exportCsv(){if(!lastResult){runOptimization();return;} const rows=[]; rows.push(['Section','Animal class','Req CP g','Sup CP g','Req ME Mcal','Sup ME Mcal','NRC DMI kg','Allowed DMI kg','Diet DM kg','DMI use %','Conc kg AF','Rough kg AF','Green kg AF','Cost INR/day','Status']); if(lastResult.best){lastResult.best.classes.forEach((cls,idx)=>{const d=lastResult.best.details[idx]; rows.push(['Class ration',cls.label,fmt(cls.cp,0),fmt(d.cpSup,0),fmt(cls.me,2),fmt(d.meSup,2),fmt(cls.dmi,2),fmt(dmiAllowed(cls,readRules()),2),fmt(d.totalDm,3),fmt(d.dmiUse*100,0),fmt(d.concAsFed,3),fmt(d.roughAsFed,3),fmt(d.greenAsFed||0,3),fmt(d.cost,2),d.status]);}); rows.push([]); rows.push(['Ingredient usage','Ingredient','Category','kg AF/day','tonnes/year','INR/day']); collectUsage(lastResult.best).forEach(u=>rows.push(['Ingredient usage',u.name,u.category,fmt(u.kg,3),fmt(u.kg*365/1000,2),fmt(u.cost,2)]));}
-  rows.push([]); rows.push(['Ranked production systems','Rank','Option','Mode','Roughage','Concentrate','Conc INR/head/day','Rough INR/head/day','Total INR/head/day','Status','Worst strict DMI %','Worst relaxed DMI %','Pass/fail summary','Remarks']);
-  const ranked=rankedRowsForDisplay(lastResult.allResults);
-  ranked.forEach((r,i)=>rows.push(['Ranked production systems',i+1,candidateVariantLabel(r),r.roughMode||'',r.rough?formulaPlain(r.rough.formula):(r.roughLabel||''),r.conc?formulaPlain(r.conc.formula):'',r.avgConcCost===undefined?'':fmt(r.avgConcCost,2),r.avgRoughCost===undefined?'':fmt(r.avgRoughCost,2),r.avgCost===undefined?'':fmt(r.avgCost,2),r.avgCost===undefined?'infeasible':r.status,r.worstDmi?fmt(r.worstDmi*100,0):'',r.worstAllowed?fmt(r.worstAllowed*100,0):'',passFailSummaryPlain(r.details,r.classes||lastResult.classes),r.reason||'']));
-  const csv=rows.map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\n'); const blob=new Blob([csv],{type:'text/csv'}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='mesha_optimizer_results.csv'; a.click(); URL.revokeObjectURL(url);}
 function meshaSelfTest(){
   const report=[]; const ok=(name,cond,detail='')=>report.push({name,pass:!!cond,detail});
-  const ingredients=readIngredients(), rules=readRules(), classes=buildClasses(ingredients);
+  const modeInfo=readConcModeInfo();
+  const ingredients=applyConcentrateModeOverrides(readIngredients(),modeInfo), rules=readRules(), classes=buildClasses(ingredients);
   const concItems=ingredients.filter(x=>x.active&&x.category==='concentrate'), roughItems=ingredients.filter(x=>x.active&&x.category==='roughage');
-  const concFracs=generateFractions(concItems.length,Math.max(.5,numVal($('concStep'),1)),concItems); const roughCands=roughageCandidates(roughItems,$('roughageMode').value,Math.max(5,numVal($('roughStep'),10)));
-  const issues=validateSetup(ingredients,classes,roughCands,concFracs); ok('setup validation clean',issues.length===0,issues.join('; '));
-  const results=optimizeCandidateSet(classes,concItems,roughCands,Math.max(.5,numVal($('concStep'),1)),rules);
+  const concCands=concentrateCandidates(concItems,Math.max(.5,numVal($('concStep'),1)),modeInfo); const roughCands=roughageCandidates(roughItems,$('roughageMode').value,Math.max(5,numVal($('roughStep'),10)));
+  const issues=validateSetup(ingredients,classes,roughCands,concCands); ok('setup validation clean',issues.length===0,issues.join('; '));
+  const results=optimizeCandidateSet(classes,concItems,roughCands,Math.max(.5,numVal($('concStep'),1)),rules,modeInfo);
   ok('candidate systems generated',results.length>0,`systems=${results.length}`);
+  if(modeInfo.mode==='compound'){
+    const molErrs=[]; for(const c of concCands){const m=c.formula.find(f=>f.id===MOLASSES_ID); if(!m||Math.abs(m.asFedFrac-MOLASSES_FIXED_ASFED)>1e-6) molErrs.push(c.cost);}
+    ok('Molasses pinned at 7% as-fed in every compound-mode candidate',molErrs.length===0,`violations=${molErrs.length}`);
+    if(modeInfo.riceOn){
+      const rpErrs=[]; for(const c of concCands){const m=c.formula.find(f=>f.id===RICE_POLISH_ID); if(!m||Math.abs(m.asFedFrac-RICE_POLISH_FIXED_ASFED)>1e-6) rpErrs.push(c.cost);}
+      ok('Rice Polish pinned at 4% as-fed when toggled on',rpErrs.length===0,`violations=${rpErrs.length}`);
+    }
+  } else if(modeInfo.mode==='grains'){
+    const multiErrs=concCands.filter(c=>c.formula.filter(f=>f.dmFrac>1e-9).length!==1).length;
+    ok('Grains-mode candidates use exactly one concentrate ingredient',multiErrs===0,`violations=${multiErrs}`);
+  }
   let invariantErrors=[];
   for(const r of results){for(const [i,d] of (r.details||[]).entries()){const cls=(r.classes||classes)[i]; if(!cls||cls.weight===0) continue; if(d.status==='fail' && d.totalDm<=dmiAllowed(cls,rules)+1e-9 && (d.greenAsFed||0)<=((rules.greenMaxKg||0)+1e-9)) invariantErrors.push(`${r.roughLabel}: ${cls.label} failed inside relaxed DMI and green cap`); if(d.status!=='fail' && (d.cpSup+1e-6<cls.cp || d.meSup+1e-6<cls.me)) invariantErrors.push(`${r.roughLabel}: ${cls.label} passed with nutrient shortfall`); if(d.status==='strict' && d.totalDm>cls.dmi+1e-9) invariantErrors.push(`${r.roughLabel}: ${cls.label} strict pass over NRC DMI`); if(d.status==='relaxed' && (d.totalDm<=cls.dmi+1e-9 || d.totalDm>dmiAllowed(cls,rules)+1e-9)) invariantErrors.push(`${r.roughLabel}: ${cls.label} relaxed status outside expected DMI band`);}}
   ok('DMI/nutrient invariants',invariantErrors.length===0,invariantErrors.join('; '));
   ok('mobile cards labelled',[...document.querySelectorAll('table.responsive-table tbody td')].every(td=>td.hasAttribute('data-label')),'all table cells should have data-label for mobile card layout');
+  if($('optMode')){
+    const prevOptMode=$('optMode').value;
+    $('optMode').value='explore';
+    const exClasses=buildClasses(ingredients);
+    const opt=readOptModeInfo();
+    const ruleErrs=[];
+    for(const id of EXPLORE_FREE_CLASS_IDS){
+      const cls=exClasses.find(c=>c.id===id);
+      const expected=opt.free[id]?'free_conc':'fixed_conc';
+      if(!cls||cls.rule!==expected) ruleErrs.push(`${id}: expected ${expected}, got ${cls&&cls.rule}`);
+    }
+    ok('Explore mode assigns free_conc/fixed_conc per checkbox',ruleErrs.length===0,ruleErrs.join('; '));
+    if(concCands.length&&roughCands.length){
+      const conc=concCands[0], rough=roughCands[0].props;
+      const cmpErrs=[];
+      for(const id of EXPLORE_FREE_CLASS_IDS){
+        const freeCls=exClasses.find(c=>c.id===id);
+        if(!freeCls||freeCls.rule!=='free_conc') continue;
+        const fixedCls={...freeCls,rule:'fixed_conc'};
+        const freeEv=evaluateClass(freeCls,conc,rough,rules);
+        const fixedEv=evaluateClass(fixedCls,conc,rough,rules);
+        if(freeEv.concDm<-1e-9||freeEv.roughDm<-1e-9) cmpErrs.push(`${id}: negative decision variable`);
+        if(freeEv.feasible&&(freeEv.cpSup+1e-6<freeCls.cp||freeEv.meSup+1e-6<freeCls.me)) cmpErrs.push(`${id}: free feasible with nutrient shortfall`);
+        if(fixedEv.feasible&&!freeEv.feasible) cmpErrs.push(`${id}: fixed feasible but free infeasible`);
+        if(fixedEv.feasible&&freeEv.feasible&&freeEv.cost>fixedEv.cost+1e-6) cmpErrs.push(`${id}: free cost ${freeEv.cost} exceeds fixed cost ${fixedEv.cost}`);
+      }
+      ok('Explore free classes never cost more than the fixed rule when the fixed rule is feasible',cmpErrs.length===0,cmpErrs.join('; '));
+    }
+    $('optMode').value=prevOptMode;
+  }
   return report;
 }
 
@@ -2166,9 +2636,12 @@ const SCREEN_META={
   rules:['Ration Rules','Control fixed concentrates, C:R ratios, and class feeding rules.'],
   headcounts:['Head Counts','Set economic weights/head counts for average cost and tonnage.'],
   allowedfeeds:['Allowed Feeds','Choose which feeds are allowed in the optimizer.'],
+  classselect:['Class Selection','Choose which animal classes (adults / kids) the optimiser must feed.'],
   feasibility:['Feasibility','See constraint matrix, pass/fail summaries, and theoretical blockers.'],
   ranked:['Ranked Systems','Compare production systems and inspect the best ration snapshot.'],
   reports:['Crop Reports','Review crop-focus signals, ingredient usage, and robustness sensitivity.'],
+  herd:['Herd Projection','Start with X animals and see how the herd compounds and what grain and roughage it needs each year.'],
+  growbuy:['Grow vs Buy','Roughage crossover: when growing your own beats buying, given the projected herd.'],
   benchmark:['LP Benchmark','Compare the universal formula against the class-specific HiGHS lower bound.']
 };
 function setupScreens(){
@@ -2235,8 +2708,447 @@ function setupMobileSidebar(){
   sync();
 }
 
+// ===== Herd projection engine (pure; no DOM) =====
+const HERD_MONTH_DAYS=365/12;
+function herdDefaults(){
+  return {X:10000,startMode:'does',years:5,
+    flushM:1,earlyM:3,lateM:2,lactM:1.5,restM:0.5,
+    kidSuccess:80,litter:1.7,maleShare:50,
+    weanM:2,weanKg:10,saleKg:40,maleAdg:200,doelAdg:100,matureM:10,
+    preMort:0,postMort:0,adultMort:0,buckRatio:25};
+}
+function herdGeometry(P){
+  const d=m=>Math.max(0,Math.round(m*HERD_MONTH_DAYS));
+  const fl=Math.max(1,d(P.flushM)), ea=Math.max(1,d(P.earlyM)), la=Math.max(1,d(P.lateM)), lc=Math.max(1,d(P.lactM)), rs=d(P.restM);
+  const kp=fl+ea+la, cyc=kp+lc+rs;
+  const wean=Math.max(1,d(P.weanM));
+  const adgM=Math.max(1,P.maleAdg)/1000, adgF=Math.max(1,P.doelAdg)/1000;
+  const fatDays=Math.max(1,Math.ceil((P.saleKg-P.weanKg)/adgM));
+  const matDays=Math.max(1,d(P.matureM)-wean);
+  const b0=Math.floor(P.weanKg/5)*5;
+  const nMB=Math.max(1,Math.ceil((P.saleKg-b0)/5));
+  const doelEndKg=P.weanKg+adgF*matDays;
+  const nDB=Math.max(1,Math.ceil((doelEndKg-b0)/5));
+  return {fl,ea,la,lc,rs,kp,cyc,wean,adgM,adgF,fatDays,matDays,b0,nMB,nDB,doelEndKg};
+}
+function herdBandKey(prefix,i){return prefix+i;}
+function herdNewState(G){
+  return {does:new Array(G.cyc).fill(0),open:new Array(Math.max(1,G.cyc-G.fl)).fill(0),kids:new Array(G.wean).fill(0),males:new Array(G.fatDays).fill(0),doel:new Array(G.matDays).fill(0)};
+}
+function herdScale(S,f){for(const k in S) S[k]=S[k].map(v=>v*f); return S;}
+function herdTotal(S){let t=0; for(const k in S) for(const v of S[k]) t+=v; return t;}
+// advance one day; returns births, sold males (heads) and mutates state (returns new state)
+function herdStep(S,G,P,daily){
+  const sa=daily.adult, sp=daily.post, p=P.kidSuccess/100, ms=P.maleShare/100;
+  const d=S.does.map(v=>v*sa), o=S.open.map(v=>v*sa);
+  const nd=new Array(G.cyc).fill(0), no=new Array(o.length).fill(0);
+  for(let i=0;i<G.cyc-1;i++) nd[i+1]=d[i];
+  nd[0]+=d[G.cyc-1];
+  const toOpen=d[G.fl-1]*(1-p); nd[G.fl]=d[G.fl-1]*p;
+  no[0]=toOpen; for(let j=0;j<o.length-1;j++) no[j+1]=o[j];
+  nd[0]+=o[o.length-1];
+  const births=d[G.kp-1]*P.litter*(1-P.preMort/100);
+  const nk=new Array(G.wean).fill(0); nk[0]=births; for(let j=0;j<G.wean-1;j++) nk[j+1]=S.kids[j];
+  const weaned=S.kids[G.wean-1];
+  const m=S.males.map(v=>v*sp), f=S.doel.map(v=>v*sp);
+  const sold=m[G.fatDays-1];
+  const nm=new Array(G.fatDays).fill(0); nm[0]=weaned*ms; for(let j=0;j<G.fatDays-1;j++) nm[j+1]=m[j];
+  const nf=new Array(G.matDays).fill(0); nf[0]=weaned*(1-ms); for(let j=0;j<G.matDays-1;j++) nf[j+1]=f[j];
+  nd[0]+=f[G.matDays-1];
+  return {S:{does:nd,open:no,kids:nk,males:nm,doel:nf},births,sold};
+}
+function herdInitial(P,G,daily){
+  if(P.startMode==='does'){
+    const S=herdNewState(G); for(let i=0;i<G.cyc;i++) S.does[i]=P.X/G.cyc; return S;
+  }
+  // stable long-run mix: pre-run 1000 does for 20 years, no mortality noise, then scale to X total heads
+  let S=herdNewState(G); for(let i=0;i<G.cyc;i++) S.does[i]=1000/G.cyc;
+  for(let t=0;t<365*20;t++){S=herdStep(S,G,P,daily).S; const tot=herdTotal(S); if(tot>1e9) herdScale(S,1e6/tot);}
+  return herdScale(S,P.X/herdTotal(S));
+}
+function herdRun(P){
+  const G=herdGeometry(P);
+  const rate=r=>1-Math.pow(1-Math.min(0.99,Math.max(0,r/100)),1/365);
+  const daily={adult:1-rate(P.adultMort),post:1-rate(P.postMort)};
+  let S=herdInitial(P,G,daily); const startTotal=herdTotal(S);
+  const years=[], monthly=[];
+  const keys=['flush','early','late','lact','rest','open','kid','buck'];
+  for(let i=0;i<G.nMB;i++) keys.push('m'+i);
+  for(let i=0;i<G.nDB;i++) keys.push('f'+i);
+  const blank=()=>Object.fromEntries(keys.map(k=>[k,0]));
+  const sum=(a,i,j)=>{let s=0; for(let k=i;k<j;k++) s+=a[k]; return s;};
+  const bandIdx=(w,n)=>Math.min(n-1,Math.max(0,Math.floor((w-G.b0)/5)));
+  const groupsOf=S=>({
+    does:sum(S.does,0,G.cyc)+sum(S.open,0,S.open.length),
+    kids:sum(S.kids,0,S.kids.length),males:sum(S.males,0,S.males.length),doelings:sum(S.doel,0,S.doel.length)});
+  monthly.push({day:0,...groupsOf(S)});
+  let y=null, endOfYear=[];
+  const T=Math.round(P.years*365);
+  for(let t=0;t<T;t++){
+    if(t%365===0){y={hd:blank(),born:0,soldHead:0,soldKg:0,doeDaysCount:0}; years.push(y);}
+    const D=S.does; const hd=y.hd;
+    hd.flush+=sum(D,0,G.fl); hd.early+=sum(D,G.fl,G.fl+G.ea); hd.late+=sum(D,G.fl+G.ea,G.kp); hd.lact+=sum(D,G.kp,G.kp+G.lc); hd.rest+=sum(D,G.kp+G.lc,G.cyc);
+    hd.open+=sum(S.open,0,S.open.length); hd.kid+=sum(S.kids,0,S.kids.length);
+    const adultDoes=sum(D,0,G.cyc)+sum(S.open,0,S.open.length);
+    hd.buck+=adultDoes/Math.max(1,P.buckRatio);
+    for(let a=0;a<G.fatDays;a++) hd['m'+bandIdx(P.weanKg+G.adgM*(a+0.5),G.nMB)]+=S.males[a];
+    for(let a=0;a<G.matDays;a++) hd['f'+bandIdx(P.weanKg+G.adgF*(a+0.5),G.nDB)]+=S.doel[a];
+    const r=herdStep(S,G,P,daily); S=r.S; y.born+=r.births; y.soldHead+=r.sold; y.soldKg+=r.sold*P.saleKg;
+    if((t+1)%30===0) monthly.push({day:t+1,...groupsOf(S)});
+    if((t+1)%365===0||t===T-1) y.end={...groupsOf(S),total:herdTotal(S),adultDoes:sum(S.does,0,G.cyc)+sum(S.open,0,S.open.length),
+      stage:{flush:sum(S.does,0,G.fl),early:sum(S.does,G.fl,G.fl+G.ea),late:sum(S.does,G.fl+G.ea,G.kp),lact:sum(S.does,G.kp,G.kp+G.lc),rest:sum(S.does,G.kp+G.lc,G.cyc),open:sum(S.open,0,S.open.length)}};
+  }
+  years.forEach(y=>{y.days=365; y.avg=Object.fromEntries(keys.map(k=>[k,y.hd[k]/365]));});
+  return {G,keys,years,monthly,P,startTotal};
+}
+
+// ===== Herd projection UI (standalone: reads optimiser inputs, never writes them unless a "send/use" button is pressed) =====
+let hpLast=null;
+const HP_NUM_IDS=['X','years','flushM','earlyM','lateM','lactM','restM','kidSuccess','litter','maleShare','weanM','weanKg','saleKg','maleAdg','doelAdg','matureM','preMort','postMort','adultMort','buckRatio'];
+const HP_COLORS={does:'var(--s1)',males:'var(--s2)',doelings:'var(--s3)',kids:'var(--s4)'};
+const hpEsc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function hpReadParams(){
+  const P=herdDefaults();
+  for(const k of HP_NUM_IDS) P[k]=numVal($('hp_'+k),P[k]);
+  P.startMode=$('hp_startMode').value;
+  P.years=clamp(Math.round(P.years),1,10); P.X=Math.max(100,P.X);
+  return P;
+}
+function hpValidate(P){
+  const G=herdGeometry(P);
+  if(P.saleKg<=P.weanKg+1) return 'Sale weight must be above weaning weight.';
+  if(P.matureM*HERD_MONTH_DAYS<=G.wean+1) return 'Doelings must join breeding after weaning.';
+  if(G.cyc<G.fl+2) return 'Doe cycle is too short.';
+  return '';
+}
+// NRC lookup: at each tabulated body weight take the requested ADG row (or the highest ADG below it), then interpolate on body weight.
+function hpNrc(rows,type,bw,adg){
+  const of=rows.filter(r=>r.type===type);
+  const levels=[...new Set(of.map(r=>r.bw))].sort((a,b)=>a-b);
+  const at=b=>{const rs=of.filter(r=>r.bw===b).sort((x,y)=>y.adg-x.adg); return rs.find(r=>r.adg<=adg)||rs[rs.length-1];};
+  const c=clamp(bw,levels[0],levels[levels.length-1]);
+  let lo=levels[0]; for(const l of levels) if(l<=c) lo=l;
+  const hi=levels.find(l=>l>=c)||lo, a=at(lo), b=at(hi), t=hi===lo?0:(c-lo)/(hi-lo);
+  return {dmi:a.dmi+t*(b.dmi-a.dmi),me:a.me+t*(b.me-a.me),cp:a.cp20+t*(b.cp20-a.cp20)};
+}
+function hpBandLabel(sim,kind,i){
+  const G=sim.G, P=sim.P, top=kind==='m'?P.saleKg:G.doelEndKg;
+  const lo=Math.max(G.b0+5*i,P.weanKg), hi=Math.min(G.b0+5*i+5,top);
+  return (kind==='m'?'Males ':'Doelings ')+fmt(lo,0)+'–'+fmt(hi,0)+' kg';
+}
+function hpBandCentre(sim,kind,i){
+  const G=sim.G, P=sim.P, top=kind==='m'?P.saleKg:G.doelEndKg;
+  return (Math.max(G.b0+5*i,P.weanKg)+Math.min(G.b0+5*i+5,top))/2;
+}
+function hpReqs(sim,rules){
+  const P=sim.P, m=DATA.mature, H=DATA.herd, R={};
+  const src=r=>({dmi:+r.dmi,me:+r.me,cp:+(r.cp20!==undefined?r.cp20:r.cp)});
+  const fixed=(label,group,r,g)=>({label,group,...src(r),rule:'fixed',concG:g});
+  const ratio=(label,group,r,a)=>({label,group,...src(r),rule:'ratio',ratio:a});
+  R.flush=fixed('Doe — flushing','does',m.breeding,rules.breedConcG);
+  R.early=fixed('Doe — early gestation','does',m.earlyGestationTwins,rules.earlyGestConcG);
+  R.late=fixed('Doe — late gestation','does',m.lateGestationTwins,rules.lateGestConcG);
+  R.lact=ratio('Doe — early lactation','does',selectLactationRow(),rules.lactConcRatio);
+  R.rest=fixed('Doe — rest (maintenance)','does',m.maintenance,rules.maintConcG);
+  R.open=fixed('Doe — open, waiting to re-flush (maintenance)','does',m.maintenance,rules.maintConcG);
+  R.kid={label:'Kids 0–weaning (milk from doe)',group:'kids',dmi:0,me:0,cp:0,rule:'none'};
+  const bk=H.buckRows.find(r=>r.stage==='Prebreeding'&&r.bw===50)||H.buckRows[0];
+  R.buck=fixed('Bucks (prebreeding, 50 kg)','bucks',bk,numVal($('hp_buckConcG'),350));
+  const gt=$('growerType').value, dr=numVal($('hp_doelRatio'),50)/100;
+  for(let i=0;i<sim.G.nMB;i++) R['m'+i]=ratio(hpBandLabel(sim,'m',i),'males',hpNrc(H.maleRows,gt,hpBandCentre(sim,'m',i),P.maleAdg),rules.growerConcRatio);
+  for(let i=0;i<sim.G.nDB;i++) R['f'+i]=ratio(hpBandLabel(sim,'f',i),'doelings',hpNrc(H.doelingRows,gt,hpBandCentre(sim,'f',i),P.doelAdg),dr);
+  return R;
+}
+function hpRation(q,conc,rough,relaxPct){
+  if(q.rule==='none') return {concDm:0,roughDm:0,totalDm:0,over:false,bad:false};
+  let concDm,roughDm;
+  if(q.rule==='fixed'){
+    concDm=q.concG/1000*conc.effDm;
+    const needCp=Math.max(0,q.cp-concDm*conc.cp), needMe=Math.max(0,q.me-concDm*conc.me);
+    const rc=needCp>0?(rough.cp>0?needCp/rough.cp:Infinity):0, rm=needMe>0?(rough.me>0?needMe/rough.me:Infinity):0;
+    roughDm=Math.max(rc,rm);
+  }else{
+    const a=q.ratio, dietCp=a*conc.cp+(1-a)*rough.cp, dietMe=a*conc.me+(1-a)*rough.me;
+    const tot=Math.max(dietCp>0?q.cp/dietCp:Infinity,dietMe>0?q.me/dietMe:Infinity);
+    concDm=a*tot; roughDm=(1-a)*tot;
+  }
+  const totalDm=concDm+roughDm;
+  return {concDm,roughDm,totalDm,over:totalDm>q.dmi*(1+relaxPct/100)+1e-9,bad:!Number.isFinite(totalDm)};
+}
+function hpFeedYear(sim,y,reqs,conc,rough,relaxPct){
+  let cDm=0,rDm=0,me=0,cp=0,over=0,bad=false,heads=0; const ing={};
+  for(const k of sim.keys){
+    const q=reqs[k], h=y.hd[k]; if(!q||!(h>0)) continue;
+    heads+=h; me+=h*q.me; cp+=h*q.cp;
+    const r=hpRation(q,conc,rough,relaxPct);
+    if(r.bad){bad=true; continue;}
+    cDm+=h*r.concDm; rDm+=h*r.roughDm; if(r.over) over++;
+  }
+  for(const f of conc.formula) if(f.dmFrac>1e-9) ing[f.id]=(ing[f.id]||0)+cDm*f.dmFrac/f.dm/1000;
+  for(const f of rough.formula) if(f.dmFrac>1e-9) ing[f.id]=(ing[f.id]||0)+rDm*f.dmFrac/f.dm/1000;
+  return {bad,gDm:cDm/1000,rDm:rDm/1000,gAf:conc.effDm>0?cDm/conc.effDm/1000:0,rAf:rough.effDm>0?rDm/rough.effDm/1000:0,ing,
+    cost:cDm*conc.cost+rDm*rough.cost,gCost:cDm*conc.cost,rCost:rDm*rough.cost,meGcal:me/1000000,cpT:cp/1e6,over,headDays:heads};
+}
+// ----- feed-system resolution -----
+function hpItems(){return applyConcentrateModeOverrides(readIngredients(),readConcModeInfo());}
+function hpFixedSpecs(items){return items.filter(i=>i.active&&i.fixedAsFedFrac).map(i=>({item:i,asFedFrac:i.fixedAsFedFrac}));}
+const hpCostPerKgCp=i=>(i.price/i.dm)/(i.cp*10);
+const hpCostPerMcal=i=>(i.price/i.dm)/(i.me/1000);
+function hpResolveFeed(){
+  const mode=$('hp_feedMode').value, items=hpItems(), fixed=hpFixedSpecs(items);
+  const maize=items.find(i=>i.id==='maize'&&i.active);
+  if(mode==='opt'){
+    const all=(lastResult&&lastResult.allResults)||[];
+    const c=all.filter(r=>r&&r.avgCost!==undefined&&r.conc&&formulaShareOf(r.conc.formula,'maize')>1e-9).sort((a,b)=>a.avgCost-b.avgCost).slice(0,15);
+    if(!c.length) return {ok:false,msg:'No optimiser run with maize in the concentrate is available yet. Run the optimiser first, or choose Auto / Manual.'};
+    const sel=$('hp_optPick'), idx=clamp(+sel.value||0,0,c.length-1), r=c[idx];
+    let note='Prices are as they were at the last optimiser run.';
+    const best=lastResult.best;
+    if(best&&formulaShareOf(best.conc.formula,'maize')<=1e-9) note=`The overall cheapest system uses no maize; the cheapest with maize is shown (${money(c[0].avgCost-best.avgCost)}/head/day dearer). `+note;
+    return {ok:true,conc:r.conc,rough:r.rough,label:`${r.roughLabel} + ${formulaPlain(r.conc.formula)}`,note,options:c};
+  }
+  if(!maize) return {ok:false,msg:'Maize is not active in the Ingredients tab. The planner always includes maize in the concentrate.'};
+  if(mode==='auto'){
+    const rough=items.filter(i=>i.active&&i.category==='roughage'); if(!rough.length) return {ok:false,msg:'No active roughage in the Ingredients tab.'};
+    const rid=$('hp_autoRough').value, r=rough.find(i=>i.id===rid)||rough.slice().sort((a,b)=>hpCostPerMcal(a)-hpCostPerMcal(b))[0];
+    const prots=items.filter(i=>i.active&&i.category==='concentrate'&&!i.fixedAsFedFrac&&i.id!=='maize'&&i.cp>=20).sort((a,b)=>hpCostPerKgCp(a)-hpCostPerKgCp(b));
+    const target=clamp(numVal($('hp_autoCp'),18),5,50)*10; let conc,mShare=1;
+    if(!prots.length) conc=assembleConcentrateMix([maize],[1],fixed);
+    else{
+      const f=m=>assembleConcentrateMix([maize,prots[0]],[m,1-m],fixed).cp;
+      let lo=0.05,hi=1; if(f(lo)<target) hi=lo; else if(f(hi)>target) lo=hi; else for(let n=0;n<40;n++){const mid=(lo+hi)/2; if(f(mid)>target) lo=mid; else hi=mid;}
+      mShare=clamp(Math.round(((lo+hi)/2)*20)/20,0.05,1);
+      conc=assembleConcentrateMix([maize,prots[0]],[mShare,1-mShare],fixed);
+    }
+    return {ok:true,conc,rough:mixProps([r],[1]),label:`${r.name} + ${formulaPlain(conc.formula)}`,note:`Concentrate CP ${fmt(conc.cp/10,1)}% of DM (target ${fmt(target/10,1)}%), maize ${fmt(mShare*100,0)}% of the free part${prots.length?' with '+prots[0].name+' (cheapest per kg CP)':''}, molasses/rice polish as set on the optimiser tabs.`,roughItems:rough};
+  }
+  const rows=[...document.querySelectorAll('.hp-man')];
+  const grab=cat=>rows.filter(x=>x.dataset.cat===cat).map(x=>({it:items.find(i=>i.id===x.dataset.id),v:Math.max(0,numVal(x,0))})).filter(x=>x.it);
+  const cs=grab('concentrate'), rs=grab('roughage');
+  const cSum=cs.reduce((s,x)=>s+x.v,0), rSum=rs.reduce((s,x)=>s+x.v,0);
+  if(Math.abs(cSum-100)>0.5) return {ok:false,msg:`Concentrate percentages add to ${fmt(cSum,1)}%; they must add to 100%.`};
+  if(Math.abs(rSum-100)>0.5) return {ok:false,msg:`Roughage percentages add to ${fmt(rSum,1)}%; they must add to 100%.`};
+  const mz=cs.find(x=>x.it.id==='maize'); if(!mz||mz.v<5) return {ok:false,msg:'Maize must be at least 5% of the concentrate.'};
+  const cu=cs.filter(x=>x.v>0), ru=rs.filter(x=>x.v>0);
+  const conc=assembleConcentrateMix(cu.map(x=>x.it),cu.map(x=>x.v/cSum),fixed);
+  const rough=mixProps(ru.map(x=>x.it),ru.map(x=>x.v/rSum));
+  return {ok:true,conc,rough,label:`${formulaPlain(rough.formula)} + ${formulaPlain(conc.formula)}`,note:'Manual formulas. Percentages are DM shares of the non-fixed feeds; molasses / rice polish stay at their fixed as-fed levels.',roughItems:items.filter(i=>i.active&&i.category==='roughage')};
+}
+function hpSyncFeedUI(){
+  const mode=$('hp_feedMode').value, items=hpItems();
+  $('hp_autoBox').hidden=mode!=='auto'; $('hp_autoRoughBox').hidden=mode!=='auto'; $('hp_optBox').hidden=mode!=='opt'; $('hp_manual').hidden=mode!=='manual';
+  if(mode==='auto'){
+    const sel=$('hp_autoRough'), keep=sel.value, rough=items.filter(i=>i.active&&i.category==='roughage');
+    const cheapest=rough.slice().sort((a,b)=>hpCostPerMcal(a)-hpCostPerMcal(b))[0];
+    sel.innerHTML=rough.map(i=>`<option value="${i.id}">${hpEsc(i.name)}${cheapest&&i.id===cheapest.id?' (cheapest per Mcal)':''}</option>`).join('');
+    sel.value=rough.some(i=>i.id===keep)?keep:(cheapest?cheapest.id:'');
+  }
+  if(mode==='opt'){
+    const sel=$('hp_optPick'), keep=sel.value;
+    const all=(lastResult&&lastResult.allResults)||[];
+    const c=all.filter(r=>r&&r.avgCost!==undefined&&r.conc&&formulaShareOf(r.conc.formula,'maize')>1e-9).sort((a,b)=>a.avgCost-b.avgCost).slice(0,15);
+    sel.innerHTML=c.length?c.map((r,i)=>`<option value="${i}">${money(r.avgCost)}/head/day · ${hpEsc(r.roughLabel)} · ${hpEsc(formulaPlain(r.conc.formula))}</option>`).join(''):'<option value="0">— run the optimiser first —</option>';
+    if(keep&&+keep<c.length) sel.value=keep;
+  }
+  if(mode==='manual') hpRenderManual(items);
+}
+function hpRenderManual(items){
+  const box=$('hp_manual'), old={}; box.querySelectorAll('.hp-man').forEach(x=>old[x.dataset.id]=x.value);
+  const conc=items.filter(i=>i.active&&i.category==='concentrate'&&!i.fixedAsFedFrac), rough=items.filter(i=>i.active&&i.category==='roughage');
+  const prot=conc.filter(i=>i.id!=='maize'&&i.cp>=20).sort((a,b)=>hpCostPerKgCp(a)-hpCostPerKgCp(b))[0];
+  const cheapR=rough.slice().sort((a,b)=>hpCostPerMcal(a)-hpCostPerMcal(b))[0];
+  const def=(it,cat)=>cat==='concentrate'?(it.id==='maize'?(prot?70:100):(prot&&it.id===prot.id?30:0)):(cheapR&&it.id===cheapR.id?100:0);
+  const row=(it,cat)=>`<tr><td>${hpEsc(it.name)}</td><td>${cat}</td><td class="num"><input class="hp-man small-input" data-id="${it.id}" data-cat="${cat}" type="number" min="0" max="100" step="5" value="${old[it.id]!==undefined?old[it.id]:def(it,cat)}"></td></tr>`;
+  const fixed=items.filter(i=>i.active&&i.fixedAsFedFrac).map(i=>`${i.name} ${fmt(i.fixedAsFedFrac*100,0)}% as-fed`).join(', ');
+  box.innerHTML=`<div class="table-wrap"><table><thead><tr><th>Ingredient</th><th>Group</th><th class="num">% of DM in its group</th></tr></thead><tbody>${conc.map(i=>row(i,'concentrate')).join('')}${rough.map(i=>row(i,'roughage')).join('')}</tbody></table></div><p class="help">Each group must add to 100%. Maize must be at least 5%.${fixed?' Fixed in the concentrate: '+hpEsc(fixed)+'.':''}</p>`;
+  applyResponsiveTableLabels(box);
+}
+// ----- run + render -----
+function hpRun(){
+  const P=hpReadParams(), err=hpValidate(P);
+  if(err){$('hp_status').textContent=err; return;}
+  $('hp_status').textContent='Running…';
+  setTimeout(()=>{
+    const t0=performance.now(); const sim=herdRun(P);
+    hpLast={sim,P};
+    const sel=$('hp_stageYear'); sel.innerHTML=sim.years.map((_,i)=>`<option value="${i}">Year ${i+1}</option>`).join(''); sel.value=String(sim.years.length-1);
+    $('hp_out').hidden=false; hpRender();
+    $('hp_status').textContent=`Projected ${P.years} year(s) in ${Math.round(performance.now()-t0)} ms.`;
+  },10);
+}
+function hpRender(){
+  if(!hpLast) return;
+  const {sim,P}=hpLast, rules=readRules(), reqs=hpReqs(sim,rules), feed=hpResolveFeed();
+  const note=$('hp_feedNote');
+  if(!feed.ok){note.innerHTML=`<div class="alert warn">${hpEsc(feed.msg)}</div>`;}
+  else note.innerHTML=`<div class="alert info"><strong>Feed system:</strong> ${hpEsc(feed.label)}<br><span class="tiny">${hpEsc(feed.note||'')}</span></div>`;
+  const yf=feed.ok?sim.years.map(y=>hpFeedYear(sim,y,reqs,feed.conc,feed.rough,rules.growerRelaxPct)):null;
+  if(yf&&yf.some(f=>f.bad)) note.innerHTML+='<div class="alert bad">This feed system cannot meet CP or ME for some stages (a roughage or concentrate has zero CP/ME). Totals exclude those stages.</div>';
+  hpLast.reqs=reqs; hpLast.feed=feed; hpLast.yf=yf;
+  const n=sim.years.length, fin=sim.years[n-1], finF=yf?yf[n-1]:null;
+  const growth=sim.years.map((y,i)=>y.end.total/(i?sim.years[i-1].end.total:sim.startTotal));
+  const avgHeads=y=>sim.keys.reduce((s,k)=>s+(k==='buck'?0:y.avg[k]),0);
+  // KPIs
+  const kp=(cls,l,v)=>`<div class="kpi ${cls}"><div class="label">${l}</div><div class="value">${v}</div></div>`;
+  $('hp_kpis').innerHTML=`<div class="kpis">${kp('good',`Herd after year ${n}`,fmt(fin.end.total,0))}${kp('info','Growth, last year',fmt(growth[n-1],2)+'× / yr')}${kp('',`Grain, yr ${n}`,finF?fmt(finF.gDm,0)+' t DM':'—')}${kp('',`Roughage, yr ${n}`,finF?fmt(finF.rDm,0)+' t DM':'—')}${kp('warn','Roughage share of DM',finF?pct(finF.rDm/((finF.gDm+finF.rDm)||1),0):'—')}</div>`;
+  if(finF){
+    const y1=yf[0], doubling=growth[n-1]>1.001?Math.log(2)/Math.log(growth[n-1]):null;
+    const maizeAf=finF.ing.maize||0;
+    $('hp_verdict').innerHTML=`<div class="alert good"><strong>Reading it:</strong> the herd goes from ${fmt(sim.startTotal,0)} to ${fmt(fin.end.total,0)} head in ${n} year(s) (about ${fmt(growth[n-1],2)}× per year once settled${doubling?`, doubling every ${fmt(doubling*12,0)} months`:''}). In year ${n} it eats ${fmt(finF.gDm,0)} t DM of grain (${fmt(maizeAf,0)} t of it maize, as-fed) — a commodity you buy — and ${fmt(finF.rDm,0)} t DM of roughage (${fmt(finF.rAf,0)} t as-fed), which is ${pct(finF.rCost/(finF.cost||1),0)} of feed cost. Roughage need grows from ${fmt(y1.rDm,0)} to ${fmt(finF.rDm,0)} t DM, so that is where growing your own decides the economics — see the Grow vs Buy tab.</div>`;
+  }else $('hp_verdict').innerHTML='';
+  // year table
+  const hdr=['Year','Herd at year end','Growth','Adult does','Kids born','Males sold','ME demand Gcal','CP demand t','Grain t DM','Maize t AF','Grain t AF','Rough t DM','Rough t AF','Rough % of DM','Feed ₹ lakh','Rough % of ₹'];
+  $('hp_yearTable').querySelector('thead').innerHTML='<tr>'+hdr.map((h,i)=>`<th${i?' class="num"':''}>${h}</th>`).join('')+'</tr>';
+  $('hp_yearTable').querySelector('tbody').innerHTML=sim.years.map((y,i)=>{
+    const f=yf?yf[i]:null, d=(v,dp)=>f?fmt(v,dp):'—';
+    return `<tr><td><strong>${i+1}</strong></td><td class="num">${fmt(y.end.total,0)}</td><td class="num">${fmt(growth[i],2)}×</td><td class="num">${fmt(y.end.adultDoes,0)}</td><td class="num">${fmt(y.born,0)}</td><td class="num">${fmt(y.soldHead,0)}</td><td class="num">${fmt(feedMeGcal(reqs,sim,y),0)}</td><td class="num">${fmt(feedCpT(reqs,sim,y),1)}</td><td class="num">${d(f&&f.gDm,0)}</td><td class="num">${d(f&&(f.ing.maize||0),0)}</td><td class="num">${d(f&&f.gAf,0)}</td><td class="num">${d(f&&f.rDm,0)}</td><td class="num">${d(f&&f.rAf,0)}</td><td class="num">${f?pct(f.rDm/((f.gDm+f.rDm)||1),0):'—'}</td><td class="num">${d(f&&f.cost/1e5,1)}</td><td class="num">${f?pct(f.rCost/(f.cost||1),0):'—'}</td></tr>`;
+  }).join('');
+  // ingredient table
+  const ingT=$('hp_ingTable');
+  if(yf){
+    const ids=[...feed.conc.formula,...feed.rough.formula].filter(f=>f.dmFrac>1e-9);
+    ingT.querySelector('thead').innerHTML='<tr><th>Ingredient</th><th>Group</th>'+sim.years.map((_,i)=>`<th class="num">Year ${i+1}</th>`).join('')+'</tr>';
+    ingT.querySelector('tbody').innerHTML=ids.map(f=>`<tr><td><strong>${hpEsc(f.name)}</strong></td><td>${f.category}${f.isGreen?' / green':''}</td>${yf.map(x=>`<td class="num">${fmt(x.ing[f.id]||0,1)}</td>`).join('')}</tr>`).join('');
+  }else{ingT.querySelector('thead').innerHTML='';ingT.querySelector('tbody').innerHTML='<tr><td>Pick a working feed system above.</td></tr>';}
+  // charts
+  hpChartHerd(sim); hpChartFeed(sim,yf);
+  hpRenderStage(); hpRenderCompare();
+  applyResponsiveTableLabels($('hp_out')); gbRender();
+}
+function feedMeGcal(reqs,sim,y){let s=0; for(const k of sim.keys) if(reqs[k]) s+=y.hd[k]*reqs[k].me; return s/1e6;}
+function feedCpT(reqs,sim,y){let s=0; for(const k of sim.keys) if(reqs[k]) s+=y.hd[k]*reqs[k].cp; return s/1e6;}
+function hpNice(max){const p=Math.pow(10,Math.floor(Math.log10(max||1))), m=max/p; return (m<=1?1:m<=2?2:m<=5?5:10)*p;}
+function hpChartHerd(sim){
+  const W=640,H=300,L=54,R=90,T=14,B=34, pw=W-L-R, ph=H-T-B;
+  const order=[['does','Does'],['males','Males on feed'],['doelings','Doelings'],['kids','Kids to weaning']];
+  const pts=sim.monthly, N=pts.length, maxT=Math.max(...pts.map(p=>p.does+p.males+p.doelings+p.kids)), ymax=hpNice(maxT*1.02);
+  const X=i=>L+pw*(N>1?i/(N-1):0), Y=v=>T+ph*(1-v/ymax);
+  let acc=pts.map(()=>0), paths='', labels='';
+  order.forEach(([k,name])=>{
+    const lo=acc.slice(), hi=pts.map((p,i)=>acc[i]+p[k]); acc=hi;
+    const d=hi.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('')+lo.map((v,i)=>'L'+X(N-1-i).toFixed(1)+' '+Y(lo[N-1-i]).toFixed(1)).join('')+'Z';
+    paths+=`<path d="${d}" fill="${HP_COLORS[k]}" stroke="var(--surface)" stroke-width="2"><title>${name}</title></path>`;
+    const mid=(lo[N-1]+hi[N-1])/2; if(hi[N-1]-lo[N-1]>ymax*0.03) labels+=`<text x="${W-R+6}" y="${Y(mid)+4}">${name}</text>`;
+  });
+  let grid='',ticks=4; for(let i=0;i<=ticks;i++){const v=ymax*i/ticks; grid+=`<line class="grid" x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${fmt(v/1000,0)}k</text>`;}
+  const yrs=sim.years.length; let xt=''; for(let y=0;y<=yrs;y++){const i=Math.min(N-1,Math.round(y*365/30)); xt+=`<text x="${X(i)}" y="${H-10}" text-anchor="middle">Yr ${y}</text>`;}
+  const hover=pts.map((p,i)=>`<rect x="${X(i)-pw/N/2}" y="${T}" width="${pw/N}" height="${ph}" fill="transparent"><title>Month ${i}: does ${fmt(p.does,0)}, males ${fmt(p.males,0)}, doelings ${fmt(p.doelings,0)}, kids ${fmt(p.kids,0)} (total ${fmt(p.does+p.males+p.doelings+p.kids,0)})</title></rect>`).join('');
+  $('hp_chartHerd').innerHTML=`<div class="hp-chart"><h3>Herd by group (head)</h3><div class="hp-legend">${order.map(([k,n])=>`<span><i style="background:${HP_COLORS[k]}"></i>${n}</span>`).join('')}</div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Stacked area chart of herd size by group over the projection">${grid}${paths}${labels}${xt}${hover}</svg></div>`;
+}
+function hpChartFeed(sim,yf){
+  const el=$('hp_chartFeed'); if(!yf){el.innerHTML='';return;}
+  const W=640,H=300,L=54,R=16,T=22,B=34,pw=W-L-R,ph=H-T-B, n=yf.length;
+  const ymax=hpNice(Math.max(...yf.map(f=>Math.max(f.gDm,f.rDm)))*1.1), Y=v=>T+ph*(1-v/ymax);
+  const gw=pw/n, bw=Math.min(46,gw*0.36); let bars='',grid='',xt='';
+  for(let i=0;i<=4;i++){const v=ymax*i/4; grid+=`<line class="grid" x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${fmt(v,0)}</text>`;}
+  yf.forEach((f,i)=>{
+    const cx=L+gw*(i+0.5); xt+=`<text x="${cx}" y="${H-10}" text-anchor="middle">Yr ${i+1}</text>`;
+    [[f.gDm,'var(--s1)',-bw-1,'Grain'],[f.rDm,'var(--s3)',1,'Roughage']].forEach(([v,c,dx,name])=>{
+      const x=cx+dx, top=Y(v), h=Math.max(0,T+ph-top);
+      bars+=`<path d="M${x} ${T+ph}V${top+4}Q${x} ${top} ${x+4} ${top}H${x+bw-4}Q${x+bw} ${top} ${x+bw} ${top+4}V${T+ph}Z" fill="${c}"><title>Year ${i+1} ${name}: ${fmt(v,0)} t DM</title></path><text class="hp-tip" x="${x+bw/2}" y="${top-5}" text-anchor="middle">${fmt(v,0)}</text>`;
+    });
+  });
+  el.innerHTML=`<div class="hp-chart"><h3>Feed needed per year (t DM)</h3><div class="hp-legend"><span><i style="background:var(--s1)"></i>Grain (bought)</span><span><i style="background:var(--s3)"></i>Roughage</span></div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Bar chart of grain and roughage tonnes dry matter per year">${grid}${bars}${xt}</svg></div>`;
+}
+function hpRenderStage(){
+  const {sim,reqs,feed}=hpLast, rules=readRules(), yi=+$('hp_stageYear').value||0, y=sim.years[yi]; if(!y) return;
+  const total=sim.keys.reduce((s,k)=>s+(k==='buck'?0:y.avg[k]),0), rows=[];
+  for(const k of sim.keys){
+    const q=reqs[k], h=y.avg[k]; if(!q) continue;
+    const r=feed.ok?hpRation(q,feed.conc,feed.rough,rules.growerRelaxPct):null;
+    const chk=!r?'—':q.rule==='none'?'<span class="badge neutral">milk</span>':r.bad?'<span class="badge bad">cannot meet</span>':r.over?'<span class="badge bad">over cap</span>':r.totalDm>q.dmi+1e-9?'<span class="badge warn">relaxed</span>':'<span class="badge good">within NRC</span>';
+    rows.push(`<tr><td>${hpEsc(q.label)}</td><td class="num">${fmt(h,0)}</td><td class="num">${k==='buck'?'(bought)':pct(h/total,1)}</td><td class="num">${q.rule==='none'?'—':fmt(q.dmi,2)}</td><td class="num">${r&&!r.bad?fmt(r.concDm,3):'—'}</td><td class="num">${r&&!r.bad?fmt(r.roughDm,3):'—'}</td><td class="num">${r&&!r.bad?fmt(r.totalDm,3):'—'}</td><td>${chk}</td><td class="num">${r&&!r.bad?fmt(h*r.concDm*365/1000,1):'—'}</td><td class="num">${r&&!r.bad?fmt(h*r.roughDm*365/1000,1):'—'}</td></tr>`);
+  }
+  $('hp_stageTable').querySelector('tbody').innerHTML=rows.join('');
+}
+function hpRenderCompare(){
+  const {sim,feed,reqs}=hpLast, rules=readRules(), tb=$('hp_compareTable').querySelector('tbody');
+  if(!feed.ok){tb.innerHTML='<tr><td colspan="7">Pick a working feed system above.</td></tr>';return;}
+  const yi=+$('hp_stageYear').value||0, y=sim.years[yi]; if(!y) return;
+  const base=hpFeedYear(sim,y,reqs,feed.conc,feed.rough,rules.growerRelaxPct);
+  const perHead=f=>f.headDays>0?f.cost/f.headDays:0;
+  const rowOf=(name,f,strong)=>`<tr><td>${strong?'<strong>':''}${hpEsc(name)}${strong?'</strong>':''}</td><td class="num">${fmt(f.gAf,0)}</td><td class="num">${fmt(f.rDm,0)}</td><td class="num">${fmt(f.rAf,0)}</td><td class="num">${fmt(f.cost/1e5,1)}</td><td class="num">${fmt(perHead(f),2)}</td><td class="num">${strong?'—':(f.cost>=base.cost?'+':'')+fmt((f.cost/base.cost-1)*100,1)+'%'}</td></tr>`;
+  let out=rowOf('Selected system: '+feed.label,base,true);
+  for(const it of hpItems().filter(i=>i.active&&i.category==='roughage')){
+    const f=hpFeedYear(sim,y,reqs,feed.conc,mixProps([it],[1]),rules.growerRelaxPct);
+    out+=f.bad?`<tr><td>${hpEsc(it.name)} only</td><td colspan="6">cannot meet CP/ME</td></tr>`:rowOf(it.name+' only',f,false);
+  }
+  tb.innerHTML=out;
+}
+function hpSend(){
+  if(!hpLast) return; const {sim}=hpLast, y=sim.years[+$('hp_stageYear').value||0]; if(!y) return;
+  const W={maintenance:y.avg.rest+y.avg.open,breeding:y.avg.flush,earlyGestation:y.avg.early,lateGestation:y.avg.late,lactation:y.avg.lact,grower15:0,grower20:0,grower25:0,grower30:0,grower35:0,grower40:0};
+  for(let i=0;i<sim.G.nMB;i++){const bw=clamp(Math.round(hpBandCentre(sim,'m',i)/5)*5,15,40); W['grower'+bw]+=y.avg['m'+i];}
+  for(const [id,v] of Object.entries(W)){const el=$('w_'+id); if(el) el.value=String(Math.round(v));}
+  $('hp_sendNote').innerHTML='<strong>Sent.</strong> Head Counts tab now holds year '+((+$('hp_stageYear').value||0)+1)+' averages. Re-run the optimiser to use them. Doelings, bucks and kids to weaning were not sent.';
+  if($('status')) $('status').textContent='Head counts updated from Herd Projection. Run optimization to refresh results.';
+}
+// ----- grow vs buy -----
+const GB_DEFAULTS={maize_silage:{buyOnly:false,yieldT:12,cult:60000,lease:40000,loss:10,fixed:300000},hedge_lucerne:{buyOnly:false,yieldT:15,cult:80000,lease:40000,loss:8,fixed:100000},alfalfa:{buyOnly:false,yieldT:15,cult:90000,lease:40000,loss:8,fixed:100000},groundnut_hay:{buyOnly:true,yieldT:2,cult:0,lease:0,loss:10,fixed:0},masoor_bhusa:{buyOnly:true,yieldT:2,cult:0,lease:0,loss:10,fixed:0}};
+const gbState={};
+function gbRender(){
+  if(!hpLast||!hpLast.feed||!hpLast.feed.ok){$('gb_empty').hidden=false;$('gb_body').hidden=true;$('gb_empty').textContent=hpLast?'Pick a working feed system on the Herd Projection tab first.':'Run the Herd Projection first.';return;}
+  $('gb_empty').hidden=true;$('gb_body').hidden=false;
+  const tb=$('gb_inputs').querySelector('tbody'), items=readIngredients();
+  tb.querySelectorAll('input').forEach(x=>{gbState[x.dataset.id+'|'+x.dataset.f]=x.type==='checkbox'?x.checked:x.value;});
+  tb.innerHTML=hpLast.feed.rough.formula.filter(f=>f.dmFrac>1e-9).map(f=>{
+    const it=items.find(i=>i.id===f.id)||{price:f.price,dm:f.dm}, d=GB_DEFAULTS[f.id]||{buyOnly:false,yieldT:10,cult:50000,lease:30000,loss:10,fixed:0};
+    const v=(k,dv)=>gbState[f.id+'|'+k]!==undefined?gbState[f.id+'|'+k]:dv;
+    const num=(k,dv,st)=>`<td class="num"><input class="small-input" data-id="${f.id}" data-f="${k}" type="number" min="0" step="${st}" value="${v(k,dv)}"></td>`;
+    return `<tr><td><strong>${hpEsc(f.name)}</strong></td><td class="num">${fmt(f.dmFrac*100,0)}%</td>${num('price',it.price,0.5)}${num('transport',0,0.5)}<td class="center"><input type="checkbox" data-id="${f.id}" data-f="buy" ${v('buy',d.buyOnly)?'checked':''}></td>${num('yieldT',d.yieldT,0.5)}${num('cult',d.cult,1000)}${num('lease',d.lease,1000)}${num('loss',d.loss,1)}${num('fixed',d.fixed,10000)}</tr>`;
+  }).join('');
+  applyResponsiveTableLabels($('gb_inputs').closest('.card'));
+  gbCalc();
+}
+function gbCalc(){
+  if(!hpLast||!hpLast.feed||!hpLast.feed.ok||!hpLast.yf) return;
+  const {sim,feed,yf}=hpLast, items=readIngredients(), n=yf.length;
+  const grab=(id,f)=>{const el=document.querySelector(`#gb_inputs input[data-id="${id}"][data-f="${f}"]`); return el?(el.type==='checkbox'?el.checked:Math.max(0,numVal(el,0))):0;};
+  const finHeads=sim.keys.reduce((s,k)=>s+(k==='buck'?0:sim.years[n-1].avg[k]),0), headsPerT=yf[n-1].rDm>0?finHeads/yf[n-1].rDm:0;
+  let sum='',yr='';
+  for(const f of feed.rough.formula.filter(x=>x.dmFrac>1e-9)){
+    const it=items.find(i=>i.id===f.id)||{dm:f.dm}, dm=f.dm, price=grab(f.id,'price'), tr=grab(f.id,'transport'), buy=grab(f.id,'buy');
+    const yieldT=grab(f.id,'yieldT'), cult=grab(f.id,'cult'), lease=grab(f.id,'lease'), loss=grab(f.id,'loss')/100, fixed=grab(f.id,'fixed');
+    const market=(price+tr)/dm, net=yieldT*(1-loss), vari=net>0?(cult+lease)/(net*1000):Infinity;
+    const need=yf.map(x=>x.rDm*f.dmFrac);
+    let first=null, growRow=false;
+    const rowsY=need.map((t,i)=>{
+      const own=t>0&&net>0?vari+fixed/(t*1000):Infinity, saving=(market-own)*t*1000, pays=!buy&&Number.isFinite(own)&&saving>0;
+      if(pays&&first===null) first=i+1;
+      return {t,ha:net>0?t/net:0,own,saving,pays};
+    });
+    const tf=need[n-1], ownF=rowsY[n-1].own, be=(market>vari&&Number.isFinite(vari))?fixed/(market-vari)/1000:null;
+    const verdict=buy?'Buy only':first?`Year ${first}`:'Buying stays cheaper';
+    const cross=Number.isFinite(ownF)?(ownF*dm-tr):null;
+    sum+=`<tr><td><strong>${hpEsc(f.name)}</strong></td><td class="num">${fmt(market,2)}</td><td class="num">${buy?'—':fmt(vari,2)}</td><td class="num">${buy?'—':be===null?'never':fmt(be,0)}</td><td class="num">${buy||be===null?'—':fmt(be*headsPerT,0)}</td><td>${verdict}</td><td class="num">${buy||!Number.isFinite(ownF)?'—':fmt(ownF,2)}</td><td class="num">${buy||cross===null?'—':fmt(cross,2)}</td><td>${buy||cross===null?'—':`<button type="button" class="icon-btn gb-apply" data-id="${f.id}" data-price="${(ownF*dm).toFixed(2)}">Use ₹${fmt(ownF*dm,2)}/kg AF</button>`}</td></tr>`;
+    if(!buy) rowsY.forEach((r,i)=>{yr+=`<tr><td>${hpEsc(f.name)}</td><td>${i+1}</td><td class="num">${fmt(r.t,0)}</td><td class="num">${fmt(r.ha,0)}</td><td class="num">${Number.isFinite(r.own)?fmt(r.own,2):'—'}</td><td class="num">${fmt(market,2)}</td><td class="num">${Number.isFinite(r.own)?fmt(r.saving/1e5,1):'—'}</td><td>${r.pays?'<span class="badge good">Grow</span>':'<span class="badge neutral">Buy</span>'}</td></tr>`;});
+  }
+  $('gb_summary').querySelector('tbody').innerHTML=sum; $('gb_years').querySelector('tbody').innerHTML=yr||'<tr><td colspan="8">All roughages are set to buy-only.</td></tr>';
+  applyResponsiveTableLabels($('gb_body'));
+}
+function gbApply(id,price){
+  const tr=document.querySelector(`#ingredientTable tbody tr[data-id="${id}"]`), el=tr&&tr.querySelector('.ing-price'); if(!el) return;
+  el.value=price; if($('status')) $('status').textContent=`Ingredient price for ${id.replace(/_/g,' ')} set to ₹${price}/kg as-fed (own-grown cost). Run optimization to refresh results.`;
+}
+function hpInit(){
+  $('hp_run').addEventListener('click',hpRun);
+  $('hp_feedMode').addEventListener('change',()=>{hpSyncFeedUI(); hpRender();});
+  ['hp_autoCp','hp_autoRough','hp_optPick','hp_doelRatio','hp_buckConcG'].forEach(id=>$(id).addEventListener('change',()=>hpRender()));
+  $('hp_manual').addEventListener('change',()=>hpRender());
+  $('hp_stageYear').addEventListener('change',()=>{hpRenderStage();hpRenderCompare();});
+  $('hp_send').addEventListener('click',hpSend);
+  $('gb_calc').addEventListener('click',gbCalc);
+  $('gb_body').addEventListener('change',e=>{if(e.target.closest('#gb_inputs')) gbCalc();});
+  $('gb_summary').addEventListener('click',e=>{const b=e.target.closest('.gb-apply'); if(b) gbApply(b.dataset.id,b.dataset.price);});
+  const cyc=()=>{const t=['flushM','earlyM','lateM','lactM','restM'].reduce((s,k)=>s+numVal($('hp_'+k),0),0); $('hp_cycleTotal').value=fmt(t,1)+' months';};
+  ['flushM','earlyM','lateM','lactM','restM'].forEach(k=>$('hp_'+k).addEventListener('input',cyc)); cyc();
+  // refresh feed pick lists when the user opens the tab / after an optimiser run
+  document.querySelectorAll('[data-screen-target="herd"]').forEach(n=>n.addEventListener('click',()=>{hpSyncFeedUI(); if(hpLast) hpRender();}));
+  hpSyncFeedUI();
+}
+
 window.meshaSelfTest=meshaSelfTest;
-$('runBtn').addEventListener('click',runOptimization); $('resetBtn').addEventListener('click',()=>{setDefaults();setupMobileCollapsibles();setupIngredientSearch();setupScreens();setupMobileSidebar();setupRankingControls(); clearOutputs('<div class="alert neutral"><strong>Defaults restored.</strong> Click Run Optimization to calculate ranked systems.</div>'); $('status').textContent='Defaults restored. Ready to run.';}); $('exportBtn').addEventListener('click',exportCsv); setDefaults(); setupMobileCollapsibles(); setupIngredientSearch(); setupScreens(); setupMobileSidebar(); setupRankingControls(); clearOutputs('<div class="alert neutral"><strong>Ready.</strong> Click Run Optimization to calculate ranked systems. Auto-run is disabled so navigation stays responsive on mobile and narrow screens.</div>'); $('status').textContent='Ready. Click Run Optimization.';
+$('runBtn').addEventListener('click',runOptimization); setDefaults(); setupMobileCollapsibles(); setupIngredientSearch(); setupScreens(); setupMobileSidebar(); setupRankingControls(); setupClassPicker(); setupOptModeControl(); clearOutputs('<div class="alert neutral"><strong>Ready.</strong> Click Run Optimization to calculate ranked systems. Auto-run is disabled so navigation stays responsive on mobile and narrow screens.</div>'); $('status').textContent='Ready. Click Run Optimization.'; hpInit();
 </script>
 </body>
 </html>
