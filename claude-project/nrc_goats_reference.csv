@@ -1,0 +1,571 @@
+Table,Type,Stage,Phase,Production class,BW kg,Milk kg/d,ADG g/d,Energy conc Mcal/kg,DMI kg/d,ME Mcal/d,CP20 g/d,CP40 g/d,Ca g/d,P g/d
+Mature does,Dairy,Maintenance,,,20.0,,,1.91,0.59,1.13,40.0,38.0,1.3,0.9
+Mature does,Dairy,Maintenance,,,30.0,,,1.91,0.8,1.54,54.0,51.0,1.6,1.2
+Mature does,Dairy,Maintenance,,,40.0,,,1.91,1.0,1.91,67.0,64.0,1.9,1.5
+Mature does,Dairy,Maintenance,,,50.0,,,1.91,1.18,2.25,79.0,75.0,2.1,1.7
+Mature does,Dairy,Maintenance,,,60.0,,,1.91,1.35,2.58,90.0,86.0,2.4,2.0
+Mature does,Dairy,Maintenance,,,70.0,,,1.91,1.52,2.9,101.0,97.0,2.6,2.2
+Mature does,Dairy,Maintenance,,,80.0,,,1.91,1.68,3.2,112.0,107.0,2.8,2.4
+Mature does,Dairy,Maintenance,,,90.0,,,1.91,1.83,3.5,122.0,116.0,3.0,2.6
+Mature does,Nondairy,Maintenance,,,20.0,,,1.91,0.5,0.96,36.0,35.0,1.2,0.8
+Mature does,Nondairy,Maintenance,,,30.0,,,1.91,0.68,1.3,49.0,47.0,1.4,1.0
+Mature does,Nondairy,Maintenance,,,40.0,,,1.91,0.84,1.61,61.0,58.0,1.7,1.3
+Mature does,Nondairy,Maintenance,,,50.0,,,1.91,0.99,1.9,71.0,68.0,1.9,1.5
+Mature does,Nondairy,Maintenance,,,60.0,,,1.91,1.14,2.18,82.0,78.0,2.1,1.7
+Mature does,Nondairy,Maintenance,,,70.0,,,1.91,1.28,2.44,92.0,88.0,2.3,1.9
+Mature does,Nondairy,Maintenance,,,80.0,,,1.91,1.41,2.7,101.0,97.0,2.5,2.0
+Mature does,Nondairy,Maintenance,,,90.0,,,1.91,1.54,2.95,111.0,106.0,2.6,2.2
+Mature does,Dairy,Breeding,,,20.0,,,1.91,0.65,1.25,44.0,42.0,1.4,1.0
+Mature does,Dairy,Breeding,,,30.0,,,1.91,0.88,1.69,59.0,57.0,1.7,1.3
+Mature does,Dairy,Breeding,,,40.0,,,1.91,1.1,2.1,73.0,70.0,2.0,1.6
+Mature does,Dairy,Breeding,,,50.0,,,1.91,1.3,2.48,87.0,83.0,2.3,1.9
+Mature does,Dairy,Breeding,,,60.0,,,1.91,1.49,2.84,99.0,95.0,2.6,2.1
+Mature does,Dairy,Breeding,,,70.0,,,1.91,1.67,3.19,111.0,106.0,2.8,2.4
+Mature does,Dairy,Breeding,,,80.0,,,1.91,1.84,3.53,123.0,117.0,3.1,2.6
+Mature does,Dairy,Breeding,,,90.0,,,1.91,2.01,3.85,134.0,128.0,3.3,2.9
+Mature does,Nondairy,Breeding,,,20.0,,,1.91,0.55,1.05,40.0,38.0,1.3,0.9
+Mature does,Nondairy,Breeding,,,30.0,,,1.91,0.75,1.42,54.0,51.0,1.5,1.1
+Mature does,Nondairy,Breeding,,,40.0,,,1.91,0.92,1.77,67.0,64.0,1.8,1.4
+Mature does,Nondairy,Breeding,,,50.0,,,1.91,1.09,2.09,79.0,75.0,2.0,1.6
+Mature does,Nondairy,Breeding,,,60.0,,,1.91,1.25,2.4,90.0,86.0,2.2,1.8
+Mature does,Nondairy,Breeding,,,70.0,,,1.91,1.41,2.69,101.0,96.0,2.5,2.0
+Mature does,Nondairy,Breeding,,,80.0,,,1.91,1.55,2.97,111.0,106.0,2.7,2.2
+Mature does,Nondairy,Breeding,,,90.0,,,1.91,1.7,3.25,122.0,116.0,2.9,2.4
+Mature does,Dairy,Gestation,Early,Single kid,20.0,,9.0,1.91,0.7,1.34,62.0,59.0,3.4,1.8
+Mature does,Dairy,Gestation,Early,Single kid,30.0,,13.0,1.91,0.94,1.79,81.0,77.0,3.8,2.1
+Mature does,Dairy,Gestation,Early,Single kid,40.0,,16.0,1.91,1.15,2.2,98.0,94.0,4.1,2.4
+Mature does,Dairy,Gestation,Early,Single kid,50.0,,19.0,1.91,1.35,2.58,114.0,109.0,4.3,2.7
+Mature does,Dairy,Gestation,Early,Single kid,60.0,,21.0,1.91,1.54,2.94,129.0,123.0,4.6,3.0
+Mature does,Dairy,Gestation,Early,Single kid,70.0,,24.0,1.91,1.72,3.29,143.0,137.0,4.9,3.2
+Mature does,Dairy,Gestation,Early,Single kid,80.0,,27.0,1.91,1.89,3.62,157.0,150.0,5.1,3.4
+Mature does,Dairy,Gestation,Early,Single kid,90.0,,29.0,1.91,2.06,3.94,170.0,162.0,5.3,3.7
+Mature does,Dairy,Gestation,Early,Twin kids,20.0,,16.0,2.39,0.61,1.45,67.0,64.0,4.9,2.3
+Mature does,Dairy,Gestation,Early,Twin kids,30.0,,21.0,1.91,1.0,1.92,94.0,90.0,5.4,2.8
+Mature does,Dairy,Gestation,Early,Twin kids,40.0,,26.0,1.91,1.23,2.35,113.0,108.0,5.7,3.1
+Mature does,Dairy,Gestation,Early,Twin kids,50.0,,31.0,1.91,1.44,2.75,131.0,125.0,6.0,3.4
+Mature does,Dairy,Gestation,Early,Twin kids,60.0,,36.0,1.91,1.64,3.14,148.0,142.0,6.3,3.7
+Mature does,Dairy,Gestation,Early,Twin kids,70.0,,40.0,1.91,1.83,3.49,164.0,156.0,6.6,3.9
+Mature does,Dairy,Gestation,Early,Twin kids,80.0,,44.0,1.91,2.02,3.86,180.0,172.0,6.8,4.2
+Mature does,Dairy,Gestation,Early,Twin kids,90.0,,49.0,1.91,2.19,4.19,195.0,186.0,7.0,4.4
+Mature does,Dairy,Gestation,Early,Three or more kids,30.0,,28.0,1.91,1.04,1.99,101.0,97.0,6.8,3.4
+Mature does,Dairy,Gestation,Early,Three or more kids,40.0,,34.0,1.91,1.28,2.44,123.0,117.0,7.1,3.7
+Mature does,Dairy,Gestation,Early,Three or more kids,50.0,,41.0,1.91,1.49,2.85,141.0,135.0,7.4,4.0
+Mature does,Dairy,Gestation,Early,Three or more kids,60.0,,47.0,1.91,1.7,3.24,159.0,152.0,7.7,4.3
+Mature does,Dairy,Gestation,Early,Three or more kids,70.0,,52.0,1.91,1.89,3.62,176.0,168.0,8.0,4.5
+Mature does,Dairy,Gestation,Early,Three or more kids,80.0,,58.0,1.91,2.08,3.98,193.0,184.0,8.3,4.8
+Mature does,Dairy,Gestation,Early,Three or more kids,90.0,,63.0,1.91,2.27,4.34,209.0,200.0,8.5,5.1
+Mature does,Dairy,Gestation,Late,Single kid,20.0,,38.0,2.87,0.6,1.72,82.0,78.0,3.3,1.7
+Mature does,Dairy,Gestation,Late,Single kid,30.0,,51.0,2.39,0.95,2.26,112.0,107.0,3.8,2.2
+Mature does,Dairy,Gestation,Late,Single kid,40.0,,63.0,2.39,1.15,2.75,134.0,128.0,4.1,2.4
+Mature does,Dairy,Gestation,Late,Single kid,50.0,,75.0,1.91,1.67,3.19,166.0,159.0,4.8,3.1
+Mature does,Dairy,Gestation,Late,Single kid,60.0,,86.0,1.91,1.89,3.62,187.0,178.0,5.1,3.4
+Mature does,Dairy,Gestation,Late,Single kid,70.0,,97.0,1.91,2.11,4.03,206.0,197.0,5.4,3.7
+Mature does,Dairy,Gestation,Late,Single kid,80.0,,107.0,1.91,2.31,4.41,224.0,214.0,5.7,4.0
+Mature does,Dairy,Gestation,Late,Single kid,90.0,,117.0,1.91,2.5,4.78,241.0,230.0,5.9,4.3
+Mature does,Dairy,Gestation,Late,Twin kids,20.0,,66.0,2.87,0.68,1.96,105.0,100.0,5.0,2.4
+Mature does,Dairy,Gestation,Late,Twin kids,30.0,,85.0,2.87,0.89,2.55,133.0,127.0,5.2,2.7
+Mature does,Dairy,Gestation,Late,Twin kids,40.0,,106.0,2.39,1.28,3.07,165.0,157.0,5.8,3.2
+Mature does,Dairy,Gestation,Late,Twin kids,50.0,,125.0,2.39,1.49,3.57,189.0,181.0,6.1,3.5
+Mature does,Dairy,Gestation,Late,Twin kids,60.0,,143.0,2.39,1.69,4.05,213.0,203.0,6.4,3.7
+Mature does,Dairy,Gestation,Late,Twin kids,70.0,,161.0,2.39,1.87,4.48,233.0,222.0,6.6,4.0
+Mature does,Dairy,Gestation,Late,Twin kids,80.0,,178.0,2.39,2.06,4.93,256.0,245.0,6.9,4.3
+Mature does,Dairy,Gestation,Late,Twin kids,90.0,,194.0,1.91,2.79,5.34,298.0,284.0,7.9,5.2
+Mature does,Dairy,Gestation,Late,Three or more kids,30.0,,79.0,2.87,0.94,2.7,147.0,141.0,6.7,3.3
+Mature does,Dairy,Gestation,Late,Three or more kids,40.0,,109.0,2.87,1.14,3.28,176.0,168.0,7.0,3.5
+Mature does,Dairy,Gestation,Late,Three or more kids,50.0,,137.0,2.87,1.32,3.78,200.0,191.0,7.2,3.8
+Mature does,Dairy,Gestation,Late,Three or more kids,60.0,,163.0,2.39,1.78,4.26,235.0,224.0,7.8,4.4
+Mature does,Dairy,Gestation,Late,Three or more kids,70.0,,186.0,2.39,1.98,4.73,259.0,247.0,8.1,4.7
+Mature does,Dairy,Gestation,Late,Three or more kids,80.0,,209.0,2.39,2.17,5.19,282.0,269.0,8.4,4.9
+Mature does,Dairy,Gestation,Late,Three or more kids,90.0,,231.0,2.39,2.36,5.64,305.0,292.0,8.6,5.2
+Mature does,Nondairy,Gestation,Early,Single kid,20.0,,9.0,1.91,0.61,1.16,58.0,55.0,3.3,1.7
+Mature does,Nondairy,Gestation,Early,Single kid,30.0,,13.0,1.91,0.81,1.55,76.0,73.0,3.6,2.0
+Mature does,Nondairy,Gestation,Early,Single kid,40.0,,16.0,1.91,0.99,1.9,92.0,88.0,3.9,2.2
+Mature does,Nondairy,Gestation,Early,Single kid,50.0,,19.0,1.91,1.16,2.23,107.0,102.0,4.1,2.4
+Mature does,Nondairy,Gestation,Early,Single kid,60.0,,21.0,1.91,1.33,2.54,121.0,115.0,4.3,2.7
+Mature does,Nondairy,Gestation,Early,Single kid,70.0,,24.0,1.91,1.48,2.84,134.0,128.0,4.5,2.9
+Mature does,Nondairy,Gestation,Early,Single kid,80.0,,27.0,1.91,1.63,3.12,146.0,140.0,4.7,3.1
+Mature does,Nondairy,Gestation,Early,Single kid,90.0,,29.0,1.91,1.77,3.39,158.0,151.0,4.9,3.3
+Mature does,Nondairy,Gestation,Early,Twin kids,20.0,,16.0,1.91,0.66,1.27,69.0,66.0,4.9,2.4
+Mature does,Nondairy,Gestation,Early,Twin kids,30.0,,21.0,1.91,0.88,1.68,89.0,85.0,5.2,2.7
+Mature does,Nondairy,Gestation,Early,Twin kids,40.0,,26.0,1.91,1.07,2.05,107.0,102.0,5.5,2.9
+Mature does,Nondairy,Gestation,Early,Twin kids,50.0,,31.0,1.91,1.25,2.4,124.0,118.0,5.7,3.2
+Mature does,Nondairy,Gestation,Early,Twin kids,60.0,,36.0,1.91,1.43,2.73,140.0,134.0,6.0,3.4
+Mature does,Nondairy,Gestation,Early,Twin kids,70.0,,40.0,1.91,1.59,3.04,154.0,147.0,6.2,3.6
+Mature does,Nondairy,Gestation,Early,Twin kids,80.0,,44.0,1.91,1.75,3.35,170.0,162.0,6.4,3.8
+Mature does,Nondairy,Gestation,Early,Twin kids,90.0,,49.0,1.91,1.91,3.65,184.0,175.0,6.7,4.0
+Mature does,Nondairy,Gestation,Early,Three or more kids,30.0,,28.0,1.91,0.92,1.75,96.0,92.0,6.6,3.2
+Mature does,Nondairy,Gestation,Early,Three or more kids,40.0,,34.0,1.91,1.12,2.14,116.0,111.0,6.9,3.5
+Mature does,Nondairy,Gestation,Early,Three or more kids,50.0,,41.0,1.91,1.31,2.5,134.0,128.0,7.2,3.8
+Mature does,Nondairy,Gestation,Early,Three or more kids,60.0,,47.0,1.91,1.48,2.84,150.0,143.0,7.4,4.0
+Mature does,Nondairy,Gestation,Early,Three or more kids,70.0,,52.0,1.91,1.65,3.16,167.0,159.0,7.7,4.2
+Mature does,Nondairy,Gestation,Early,Three or more kids,80.0,,58.0,1.91,1.82,3.48,182.0,174.0,7.9,4.4
+Mature does,Nondairy,Gestation,Early,Three or more kids,90.0,,63.0,1.91,1.98,3.79,198.0,189.0,8.1,4.7
+Mature does,Nondairy,Gestation,Late,Single kid,20.0,,38.0,2.39,0.64,1.54,84.0,80.0,3.4,1.7
+Mature does,Nondairy,Gestation,Late,Single kid,30.0,,51.0,2.39,0.85,2.02,108.0,103.0,3.7,2.0
+Mature does,Nondairy,Gestation,Late,Single kid,40.0,,63.0,2.39,1.03,2.45,129.0,123.0,3.9,2.3
+Mature does,Nondairy,Gestation,Late,Single kid,50.0,,75.0,1.91,1.49,2.84,159.0,152.0,4.5,2.9
+Mature does,Nondairy,Gestation,Late,Single kid,60.0,,86.0,1.91,1.68,3.21,178.0,170.0,4.8,3.1
+Mature does,Nondairy,Gestation,Late,Single kid,70.0,,97.0,1.91,1.87,3.58,197.0,188.0,5.1,3.4
+Mature does,Nondairy,Gestation,Late,Single kid,80.0,,107.0,1.91,2.04,3.91,213.0,204.0,5.3,3.6
+Mature does,Nondairy,Gestation,Late,Single kid,90.0,,117.0,1.91,2.21,4.23,229.0,219.0,5.5,3.9
+Mature does,Nondairy,Gestation,Late,Twin kids,20.0,,66.0,2.87,0.62,1.78,102.0,98.0,4.9,2.3
+Mature does,Nondairy,Gestation,Late,Twin kids,30.0,,85.0,2.87,0.8,2.31,129.0,123.0,5.1,2.5
+Mature does,Nondairy,Gestation,Late,Twin kids,40.0,,106.0,2.39,1.16,2.77,160.0,153.0,5.6,3.0
+Mature does,Nondairy,Gestation,Late,Twin kids,50.0,,125.0,2.39,1.34,3.21,183.0,175.0,5.9,3.3
+Mature does,Nondairy,Gestation,Late,Twin kids,60.0,,143.0,2.39,1.52,3.64,206.0,197.0,6.1,3.5
+Mature does,Nondairy,Gestation,Late,Twin kids,70.0,,161.0,2.39,1.68,4.02,226.0,215.0,6.3,3.7
+Mature does,Nondairy,Gestation,Late,Twin kids,80.0,,178.0,1.91,2.32,4.43,266.0,254.0,7.2,4.6
+Mature does,Nondairy,Gestation,Late,Twin kids,90.0,,194.0,1.91,2.51,4.79,286.0,273.0,7.5,4.9
+Mature does,Nondairy,Gestation,Late,Three or more kids,30.0,,109.0,2.87,0.86,2.46,144.0,138.0,6.6,3.1
+Mature does,Nondairy,Gestation,Late,Three or more kids,40.0,,137.0,2.87,1.04,2.98,172.0,164.0,6.8,3.4
+Mature does,Nondairy,Gestation,Late,Three or more kids,50.0,,163.0,2.87,1.19,3.42,195.0,186.0,7.0,3.6
+Mature does,Nondairy,Gestation,Late,Three or more kids,60.0,,186.0,2.39,1.61,3.86,228.0,218.0,7.6,4.2
+Mature does,Nondairy,Gestation,Late,Three or more kids,70.0,,209.0,2.39,1.79,4.28,251.0,240.0,7.9,4.4
+Mature does,Nondairy,Gestation,Late,Three or more kids,80.0,,231.0,2.39,1.96,4.69,274.0,261.0,8.1,4.6
+Mature does,Nondairy,Gestation,Late,Three or more kids,90.0,,253.0,2.39,2.13,5.09,296.0,283.0,8.3,4.9
+Mature does,Dairy,Lactation,Early,Single kid,30.0,0.88,-19.0,1.91,1.21,2.32,138.0,132.0,5.3,3.3
+Mature does,Dairy,Lactation,Early,Single kid,40.0,1.03,-21.0,1.91,1.48,2.84,166.0,159.0,5.7,3.7
+Mature does,Dairy,Lactation,Early,Single kid,50.0,1.16,-23.0,1.91,1.73,3.31,191.0,182.0,6.0,4.0
+Mature does,Dairy,Lactation,Early,Single kid,60.0,1.29,-24.0,1.91,1.98,3.79,216.0,207.0,6.4,4.3
+Mature does,Dairy,Lactation,Early,Single kid,70.0,1.4,-25.0,1.91,2.21,4.23,239.0,228.0,6.7,4.7
+Mature does,Dairy,Lactation,Early,Single kid,80.0,1.51,-26.0,1.91,2.43,4.65,261.0,249.0,7.0,5.0
+Mature does,Dairy,Lactation,Early,Single kid,90.0,1.61,-27.0,1.91,2.65,5.06,282.0,269.0,7.3,5.3
+Mature does,Dairy,Lactation,Early,Twin kids,40.0,2.06,-42.0,1.91,1.97,3.77,265.0,253.0,9.5,5.9
+Mature does,Dairy,Lactation,Early,Twin kids,50.0,2.33,-45.0,1.91,2.3,4.41,305.0,292.0,9.9,6.3
+Mature does,Dairy,Lactation,Early,Twin kids,60.0,2.57,-48.0,1.91,2.61,4.98,342.0,326.0,10.3,6.7
+Mature does,Dairy,Lactation,Early,Twin kids,70.0,2.8,-50.0,1.91,2.91,5.56,377.0,360.0,10.8,7.1
+Mature does,Dairy,Lactation,Early,Twin kids,80.0,3.01,-52.0,1.91,3.18,6.09,409.0,391.0,11.1,7.5
+Mature does,Dairy,Lactation,Early,Twin kids,90.0,3.22,-54.0,1.91,3.46,6.61,442.0,422.0,11.5,7.9
+Mature does,Dairy,Lactation,Early,Three or more kids,50.0,3.49,-68.0,2.39,2.29,5.47,395.0,377.0,13.0,7.8
+Mature does,Dairy,Lactation,Early,Three or more kids,60.0,3.86,-72.0,2.39,2.59,6.19,442.0,422.0,13.4,8.2
+Mature does,Dairy,Lactation,Early,Three or more kids,70.0,4.2,-75.0,2.39,2.88,6.88,486.0,464.0,13.8,8.6
+Mature does,Dairy,Lactation,Early,Three or more kids,80.0,4.52,-78.0,1.91,3.94,7.54,559.0,533.0,15.3,10.1
+Mature does,Dairy,Lactation,Early,Three or more kids,90.0,4.82,-81.0,1.91,4.27,8.16,600.0,573.0,15.8,10.5
+Mature does,Dairy,Lactation,Early,Parlor production,50.0,4.65,-90.0,2.87,2.28,6.55,486.0,464.0,16.1,9.4
+Mature does,Dairy,Lactation,Early,Parlor production,60.0,5.14,-95.0,2.87,2.58,7.4,542.0,518.0,16.5,9.8
+Mature does,Dairy,Lactation,Early,Parlor production,70.0,5.6,-100.0,2.39,3.44,8.21,618.0,590.0,17.7,10.9
+Mature does,Dairy,Lactation,Early,Parlor production,80.0,6.03,-104.0,2.39,3.76,8.99,671.0,640.0,18.2,11.4
+Mature does,Dairy,Lactation,Early,Parlor production,90.0,6.43,-108.0,2.39,4.06,9.71,720.0,687.0,18.6,11.8
+Mature does,Dairy,Lactation,Early,Parlor production,50.0,5.82,-113.0,2.87,2.66,7.62,592.0,565.0,19.7,11.4
+Mature does,Dairy,Lactation,Early,Parlor production,60.0,6.43,-119.0,2.87,3.0,8.61,660.0,630.0,20.2,11.9
+Mature does,Dairy,Lactation,Early,Parlor production,70.0,7.0,-125.0,2.87,3.33,9.54,724.0,691.0,20.7,12.3
+Mature does,Dairy,Lactation,Early,Parlor production,80.0,7.53,-130.0,2.87,3.63,10.42,784.0,748.0,21.1,12.7
+Mature does,Dairy,Lactation,Early,Parlor production,90.0,8.04,-135.0,2.87,3.93,11.27,842.0,804.0,21.5,13.1
+Mature does,Dairy,Lactation,Early,Parlor production,50.0,6.98,-135.0,2.87,3.03,8.7,697.0,666.0,23.4,13.5
+Mature does,Dairy,Lactation,Early,Parlor production,60.0,7.72,-143.0,2.87,3.42,9.82,778.0,743.0,23.9,14.0
+Mature does,Dairy,Lactation,Early,Parlor production,70.0,8.4,-150.0,2.87,3.79,10.87,853.0,814.0,24.4,14.5
+Mature does,Dairy,Lactation,Early,Parlor production,80.0,9.04,-156.0,2.87,4.14,11.87,923.0,881.0,24.9,15.0
+Mature does,Dairy,Lactation,Early,Parlor production,90.0,9.65,-162.0,2.87,4.47,12.83,991.0,946.0,25.4,15.4
+Mature does,Dairy,Lactation,Mid,Single kid,30.0,0.63,0.0,1.91,1.21,2.32,125.0,119.0,5.3,3.3
+Mature does,Dairy,Lactation,Mid,Single kid,40.0,0.74,0.0,1.91,1.48,2.83,150.0,143.0,5.7,3.7
+Mature does,Dairy,Lactation,Mid,Single kid,50.0,0.83,0.0,1.91,1.72,3.29,172.0,164.0,6.0,4.0
+Mature does,Dairy,Lactation,Mid,Single kid,60.0,0.92,0.0,1.91,1.95,3.73,194.0,185.0,6.3,4.3
+Mature does,Dairy,Lactation,Mid,Single kid,70.0,1.0,0.0,1.91,2.17,4.15,213.0,204.0,6.6,4.6
+Mature does,Dairy,Lactation,Mid,Single kid,80.0,1.08,0.0,1.91,2.38,4.56,233.0,222.0,6.9,4.9
+Mature does,Dairy,Lactation,Mid,Single kid,90.0,1.15,0.0,1.91,2.58,4.94,251.0,240.0,7.2,5.2
+Mature does,Dairy,Lactation,Mid,Twin kids,40.0,1.47,0.0,1.91,1.96,3.74,232.0,221.0,9.4,5.9
+Mature does,Dairy,Lactation,Mid,Twin kids,50.0,1.66,0.0,1.91,2.26,4.33,265.0,253.0,9.9,6.3
+Mature does,Dairy,Lactation,Mid,Twin kids,60.0,1.84,0.0,1.91,2.55,4.88,297.0,283.0,10.3,6.7
+Mature does,Dairy,Lactation,Mid,Twin kids,70.0,2.0,0.0,1.91,2.82,5.4,326.0,311.0,10.6,7.0
+Mature does,Dairy,Lactation,Mid,Twin kids,80.0,2.15,0.0,1.91,3.08,5.89,353.0,337.0,11.0,7.4
+Mature does,Dairy,Lactation,Mid,Twin kids,90.0,2.3,0.0,1.91,3.33,6.38,380.0,363.0,11.3,7.7
+Mature does,Dairy,Lactation,Mid,Three or more kids,50.0,2.49,0.0,1.91,2.81,5.36,358.0,342.0,13.7,8.5
+Mature does,Dairy,Lactation,Mid,Three or more kids,60.0,2.76,0.0,1.91,3.15,6.03,400.0,382.0,14.2,9.0
+Mature does,Dairy,Lactation,Mid,Three or more kids,70.0,3.0,0.0,1.91,3.48,6.65,438.0,418.0,14.7,9.4
+Mature does,Dairy,Lactation,Mid,Three or more kids,80.0,3.23,0.0,1.91,3.79,7.24,474.0,453.0,15.1,9.9
+Mature does,Dairy,Lactation,Mid,Three or more kids,90.0,3.44,0.0,1.91,4.08,7.8,508.0,485.0,15.5,10.3
+Mature does,Dairy,Lactation,Mid,Parlor production,50.0,3.32,0.0,2.39,2.68,6.4,425.0,406.0,16.7,9.9
+Mature does,Dairy,Lactation,Mid,Parlor production,60.0,3.67,0.0,2.39,3.0,7.17,472.0,451.0,17.1,10.3
+Mature does,Dairy,Lactation,Mid,Parlor production,70.0,4.0,0.0,1.91,4.13,7.9,550.0,525.0,18.7,11.9
+Mature does,Dairy,Lactation,Mid,Parlor production,80.0,4.3,0.0,1.91,4.49,8.58,595.0,568.0,19.2,12.4
+Mature does,Dairy,Lactation,Mid,Parlor production,90.0,4.59,0.0,1.91,4.83,9.24,637.0,608.0,19.6,12.8
+Mature does,Dairy,Lactation,Mid,Parlor production,50.0,4.16,0.0,2.87,2.6,7.45,494.0,472.0,19.7,11.3
+Mature does,Dairy,Lactation,Mid,Parlor production,60.0,4.59,0.0,2.39,3.48,8.32,571.0,545.0,20.9,12.5
+Mature does,Dairy,Lactation,Mid,Parlor production,70.0,5.0,0.0,2.39,3.83,9.15,625.0,596.0,21.4,13.0
+Mature does,Dairy,Lactation,Mid,Parlor production,80.0,5.38,0.0,2.39,4.15,9.93,675.0,644.0,21.8,13.4
+Mature does,Dairy,Lactation,Mid,Parlor production,90.0,5.74,0.0,2.39,4.47,10.67,722.0,689.0,22.2,13.9
+Mature does,Dairy,Lactation,Mid,Parlor production,50.0,4.99,0.0,2.87,2.96,8.49,580.0,554.0,23.3,13.4
+Mature does,Dairy,Lactation,Mid,Parlor production,60.0,5.51,0.0,2.87,3.3,9.47,643.0,614.0,23.7,13.8
+Mature does,Dairy,Lactation,Mid,Parlor production,70.0,6.0,0.0,2.87,3.63,10.4,703.0,671.0,24.2,14.3
+Mature does,Dairy,Lactation,Mid,Parlor production,80.0,6.46,0.0,2.39,4.72,11.28,790.0,754.0,25.7,15.7
+Mature does,Dairy,Lactation,Mid,Parlor production,90.0,6.89,0.0,2.39,5.07,12.11,845.0,807.0,26.2,16.2
+Mature does,Dairy,Lactation,Late,Single kid,30.0,0.38,13.0,1.91,1.1,2.11,103.0,99.0,5.1,3.2
+Mature does,Dairy,Lactation,Late,Single kid,40.0,0.44,15.0,1.91,1.34,2.57,124.0,118.0,5.5,3.5
+Mature does,Dairy,Lactation,Late,Single kid,50.0,0.5,17.0,1.91,1.57,3.01,144.0,137.0,5.8,3.8
+Mature does,Dairy,Lactation,Late,Single kid,60.0,0.55,18.0,1.91,1.78,3.41,161.0,154.0,6.1,4.1
+Mature does,Dairy,Lactation,Late,Single kid,70.0,0.6,20.0,1.91,1.99,3.8,179.0,171.0,6.4,4.4
+Mature does,Dairy,Lactation,Late,Single kid,80.0,0.65,22.0,1.91,2.19,4.18,196.0,187.0,6.6,4.6
+Mature does,Dairy,Lactation,Late,Single kid,90.0,0.69,23.0,1.91,2.37,4.54,211.0,202.0,6.9,4.9
+Mature does,Dairy,Lactation,Late,Twin kids,40.0,0.88,29.0,1.91,1.69,3.23,181.0,172.0,9.1,5.5
+Mature does,Dairy,Lactation,Late,Twin kids,50.0,1.0,33.0,1.91,1.96,3.75,208.0,199.0,9.4,5.9
+Mature does,Dairy,Lactation,Late,Twin kids,60.0,1.1,37.0,1.91,2.22,4.24,233.0,222.0,9.8,6.2
+Mature does,Dairy,Lactation,Late,Twin kids,70.0,1.2,40.0,1.91,2.46,4.7,257.0,245.0,10.1,6.5
+Mature does,Dairy,Lactation,Late,Twin kids,80.0,1.29,43.0,1.91,2.69,5.14,279.0,266.0,10.5,6.8
+Mature does,Dairy,Lactation,Late,Twin kids,90.0,1.38,46.0,1.91,2.92,5.58,301.0,287.0,10.8,7.2
+Mature does,Dairy,Lactation,Late,Three or more kids,50.0,1.5,50.0,1.91,2.36,4.51,273.0,261.0,13.1,7.9
+Mature does,Dairy,Lactation,Late,Three or more kids,60.0,1.65,55.0,1.91,2.65,5.06,304.0,290.0,13.5,8.3
+Mature does,Dairy,Lactation,Late,Three or more kids,70.0,1.8,60.0,1.91,2.93,5.61,334.0,319.0,13.9,8.7
+Mature does,Dairy,Lactation,Late,Three or more kids,80.0,1.94,65.0,1.91,3.2,6.12,363.0,347.0,14.3,9.1
+Mature does,Dairy,Lactation,Late,Three or more kids,90.0,2.07,69.0,1.91,3.46,6.61,390.0,373.0,14.6,9.4
+Mature does,Dairy,Lactation,Late,Parlor production,50.0,1.99,66.0,1.91,2.74,5.24,336.0,321.0,16.7,10.0
+Mature does,Dairy,Lactation,Late,Parlor production,60.0,2.2,73.0,1.91,3.08,5.89,375.0,358.0,17.2,10.4
+Mature does,Dairy,Lactation,Late,Parlor production,70.0,2.4,80.0,1.91,3.4,6.51,412.0,393.0,17.7,10.9
+Mature does,Dairy,Lactation,Late,Parlor production,80.0,2.58,86.0,1.91,3.7,7.08,446.0,426.0,18.1,11.3
+Mature does,Dairy,Lactation,Late,Parlor production,90.0,2.76,92.0,1.91,4.0,7.65,480.0,458.0,18.5,11.7
+Mature does,Dairy,Lactation,Late,Parlor production,50.0,2.49,83.0,1.91,3.14,6.0,401.0,383.0,20.4,12.1
+Mature does,Dairy,Lactation,Late,Parlor production,60.0,2.76,92.0,1.91,3.52,6.73,448.0,427.0,20.9,12.6
+Mature does,Dairy,Lactation,Late,Parlor production,70.0,3.0,100.0,1.91,3.88,7.41,490.0,468.0,21.4,13.1
+Mature does,Dairy,Lactation,Late,Parlor production,80.0,3.23,108.0,1.91,4.22,8.06,530.0,506.0,21.9,13.5
+Mature does,Dairy,Lactation,Late,Parlor production,90.0,3.44,115.0,1.91,4.54,8.68,568.0,542.0,22.3,14.0
+Mature does,Dairy,Lactation,Late,Parlor production,50.0,2.99,100.0,2.39,2.82,6.75,438.0,418.0,23.1,13.2
+Mature does,Dairy,Lactation,Late,Parlor production,60.0,3.31,110.0,1.91,3.95,7.56,519.0,495.0,24.6,14.7
+Mature does,Dairy,Lactation,Late,Parlor production,70.0,3.6,120.0,1.91,4.35,8.31,568.0,542.0,25.2,15.2
+Mature does,Dairy,Lactation,Late,Parlor production,80.0,3.87,129.0,1.91,4.72,9.02,613.0,585.0,25.7,15.7
+Mature does,Dairy,Lactation,Late,Parlor production,90.0,4.13,138.0,1.91,5.08,9.71,657.0,627.0,26.2,16.2
+Mature does,Nondairy,Lactation,Early,Single kid,20.0,0.55,-15.0,1.91,0.73,1.39,86.0,82.0,4.6,2.7
+Mature does,Nondairy,Lactation,Early,Single kid,30.0,0.68,-19.0,1.91,0.95,1.82,110.0,105.0,4.9,2.9
+Mature does,Nondairy,Lactation,Early,Single kid,40.0,0.8,-22.0,1.91,1.17,2.24,133.0,127.0,5.2,3.2
+Mature does,Nondairy,Lactation,Early,Single kid,50.0,0.9,-25.0,1.91,1.36,2.6,153.0,146.0,5.5,3.5
+Mature does,Nondairy,Lactation,Early,Single kid,60.0,1.0,-28.0,1.91,1.55,2.96,172.0,165.0,5.8,3.8
+Mature does,Nondairy,Lactation,Early,Single kid,70.0,1.09,-30.0,1.91,1.73,3.3,191.0,182.0,6.0,4.0
+Mature does,Nondairy,Lactation,Early,Single kid,80.0,1.17,-32.0,1.91,1.9,3.62,208.0,198.0,6.2,4.2
+Mature does,Nondairy,Lactation,Early,Single kid,90.0,1.25,-35.0,1.91,2.05,3.92,224.0,214.0,6.5,4.4
+Mature does,Nondairy,Lactation,Early,Twin kids,20.0,0.91,-30.0,2.39,0.66,1.59,108.0,104.0,7.6,4.1
+Mature does,Nondairy,Lactation,Early,Twin kids,30.0,1.14,-38.0,1.91,1.09,2.08,147.0,141.0,8.2,4.7
+Mature does,Nondairy,Lactation,Early,Twin kids,40.0,1.33,-44.0,1.91,1.32,2.53,176.0,168.0,8.6,5.0
+Mature does,Nondairy,Lactation,Early,Twin kids,50.0,1.51,-50.0,1.91,1.54,2.94,202.0,193.0,8.9,5.3
+Mature does,Nondairy,Lactation,Early,Twin kids,60.0,1.67,-55.0,1.91,1.75,3.34,227.0,216.0,9.2,5.6
+Mature does,Nondairy,Lactation,Early,Twin kids,70.0,1.81,-60.0,1.91,1.93,3.69,248.0,237.0,9.4,5.8
+Mature does,Nondairy,Lactation,Early,Twin kids,80.0,1.95,-65.0,1.91,2.11,4.04,270.0,258.0,9.7,6.1
+Mature does,Nondairy,Lactation,Early,Twin kids,90.0,2.08,-69.0,1.91,2.29,4.39,291.0,277.0,9.9,6.3
+Mature does,Nondairy,Lactation,Early,Three or more kids,30.0,1.48,-57.0,2.39,0.91,2.18,162.0,154.0,11.1,6.0
+Mature does,Nondairy,Lactation,Early,Three or more kids,40.0,1.73,-66.0,1.91,1.39,2.66,204.0,194.0,11.8,6.6
+Mature does,Nondairy,Lactation,Early,Three or more kids,50.0,1.96,-75.0,1.91,1.61,3.08,233.0,223.0,12.1,6.9
+Mature does,Nondairy,Lactation,Early,Three or more kids,60.0,2.17,-83.0,1.91,1.83,3.49,261.0,249.0,12.4,7.2
+Mature does,Nondairy,Lactation,Early,Three or more kids,70.0,2.36,-90.0,1.91,2.03,3.88,287.0,274.0,12.7,7.5
+Mature does,Nondairy,Lactation,Early,Three or more kids,80.0,2.54,-97.0,1.91,2.22,4.24,311.0,297.0,12.9,7.7
+Mature does,Nondairy,Lactation,Early,Three or more kids,90.0,2.71,-104.0,1.91,2.4,4.58,334.0,319.0,13.2,8.0
+Mature does,Nondairy,Lactation,Mid,Single kid,20.0,0.37,0.0,1.91,0.74,1.42,78.0,74.0,4.6,2.7
+Mature does,Nondairy,Lactation,Mid,Single kid,30.0,0.37,0.0,1.91,0.92,1.76,90.0,86.0,4.9,2.9
+Mature does,Nondairy,Lactation,Mid,Single kid,40.0,0.54,0.0,1.91,1.19,2.28,121.0,116.0,5.3,3.3
+Mature does,Nondairy,Lactation,Mid,Single kid,50.0,0.61,0.0,1.91,1.39,2.66,140.0,134.0,5.5,3.5
+Mature does,Nondairy,Lactation,Mid,Single kid,60.0,0.67,0.0,1.91,1.58,3.02,157.0,150.0,5.8,3.8
+Mature does,Nondairy,Lactation,Mid,Single kid,70.0,0.73,0.0,1.91,1.76,3.36,174.0,166.0,6.0,4.0
+Mature does,Nondairy,Lactation,Mid,Single kid,80.0,0.78,0.0,1.91,1.92,3.68,189.0,180.0,6.3,4.3
+Mature does,Nondairy,Lactation,Mid,Single kid,90.0,0.84,0.0,1.91,2.09,4.0,205.0,196.0,6.5,4.5
+Mature does,Nondairy,Lactation,Mid,Twin kids,20.0,0.61,0.0,1.91,0.9,1.72,105.0,100.0,8.0,4.4
+Mature does,Nondairy,Lactation,Mid,Twin kids,30.0,0.76,0.0,1.91,1.17,2.25,134.0,128.0,8.4,4.8
+Mature does,Nondairy,Lactation,Mid,Twin kids,40.0,0.89,0.0,1.91,1.42,2.72,160.0,153.0,8.7,5.1
+Mature does,Nondairy,Lactation,Mid,Twin kids,50.0,1.01,0.0,1.91,1.65,3.16,185.0,176.0,9.0,5.4
+Mature does,Nondairy,Lactation,Mid,Twin kids,60.0,1.12,0.0,1.91,1.87,3.58,208.0,198.0,9.3,5.7
+Mature does,Nondairy,Lactation,Mid,Twin kids,70.0,1.22,0.0,1.91,2.08,3.97,229.0,218.0,9.6,6.0
+Mature does,Nondairy,Lactation,Mid,Twin kids,80.0,1.31,0.0,1.91,2.27,4.34,248.0,237.0,9.9,6.3
+Mature does,Nondairy,Lactation,Mid,Twin kids,90.0,1.4,0.0,1.91,2.46,4.7,268.0,256.0,10.1,6.5
+Mature does,Nondairy,Lactation,Mid,Three or more kids,30.0,0.99,0.0,1.91,1.32,2.53,160.0,153.0,11.7,6.5
+Mature does,Nondairy,Lactation,Mid,Three or more kids,40.0,1.16,0.0,1.91,1.6,3.06,191.0,182.0,12.1,6.9
+Mature does,Nondairy,Lactation,Mid,Three or more kids,50.0,1.31,0.0,1.91,1.85,3.54,219.0,209.0,12.4,7.2
+Mature does,Nondairy,Lactation,Mid,Three or more kids,60.0,1.45,0.0,1.91,2.09,3.99,245.0,233.0,12.7,7.6
+Mature does,Nondairy,Lactation,Mid,Three or more kids,70.0,1.58,0.0,1.91,2.31,4.42,269.0,257.0,13.0,7.9
+Mature does,Nondairy,Lactation,Mid,Three or more kids,80.0,1.7,0.0,1.91,2.52,4.83,292.0,279.0,13.3,8.2
+Mature does,Nondairy,Lactation,Mid,Three or more kids,90.0,1.81,0.0,1.91,2.73,5.21,314.0,300.0,13.6,8.4
+Mature does,Nondairy,Lactation,Late,Single kid,20.0,0.18,12.0,1.91,0.67,1.27,63.0,60.0,4.5,2.6
+Mature does,Nondairy,Lactation,Late,Single kid,30.0,0.23,15.0,1.91,0.89,1.7,82.0,79.0,4.8,2.9
+Mature does,Nondairy,Lactation,Late,Single kid,40.0,0.26,18.0,1.91,1.08,2.07,99.0,95.0,5.1,3.1
+Mature does,Nondairy,Lactation,Late,Single kid,50.0,0.3,20.0,1.91,1.27,2.43,116.0,110.0,5.4,3.4
+Mature does,Nondairy,Lactation,Late,Single kid,60.0,0.33,22.0,1.91,1.44,2.76,130.0,124.0,5.6,3.6
+Mature does,Nondairy,Lactation,Late,Single kid,70.0,0.36,24.0,1.91,1.61,3.08,145.0,138.0,5.8,3.8
+Mature does,Nondairy,Lactation,Late,Single kid,80.0,0.39,26.0,1.91,1.77,3.39,159.0,151.0,6.1,4.1
+Mature does,Nondairy,Lactation,Late,Single kid,90.0,0.41,28.0,1.91,1.92,3.68,171.0,163.0,6.3,4.3
+Mature does,Nondairy,Lactation,Late,Twin kids,20.0,0.3,24.0,1.91,0.79,1.51,82.0,79.0,7.8,4.3
+Mature does,Nondairy,Lactation,Late,Twin kids,30.0,0.38,30.0,1.91,1.05,2.0,107.0,102.0,8.2,4.6
+Mature does,Nondairy,Lactation,Late,Twin kids,40.0,0.44,35.0,1.91,1.27,2.42,128.0,122.0,8.5,4.9
+Mature does,Nondairy,Lactation,Late,Twin kids,50.0,0.5,40.0,1.91,1.48,2.83,148.0,142.0,8.8,5.2
+Mature does,Nondairy,Lactation,Late,Twin kids,60.0,0.55,44.0,1.91,1.67,3.2,166.0,159.0,9.0,5.5
+Mature does,Nondairy,Lactation,Late,Twin kids,70.0,0.6,48.0,1.91,1.86,3.56,184.0,176.0,9.3,5.7
+Mature does,Nondairy,Lactation,Late,Twin kids,80.0,0.64,52.0,1.91,2.04,3.9,200.0,191.0,9.6,6.0
+Mature does,Nondairy,Lactation,Late,Twin kids,90.0,0.69,55.0,1.91,2.21,4.23,217.0,207.0,9.8,6.2
+Mature does,Nondairy,Lactation,Late,Three or more kids,30.0,0.49,45.0,1.91,1.18,2.25,127.0,121.0,11.5,6.3
+Mature does,Nondairy,Lactation,Late,Three or more kids,40.0,0.57,53.0,1.91,1.42,2.72,152.0,145.0,11.8,6.7
+Mature does,Nondairy,Lactation,Late,Three or more kids,50.0,0.65,60.0,1.91,1.66,3.17,176.0,168.0,12.1,7.0
+Mature does,Nondairy,Lactation,Late,Three or more kids,60.0,0.71,66.0,1.91,1.87,3.57,196.0,187.0,12.4,7.3
+Mature does,Nondairy,Lactation,Late,Three or more kids,70.0,0.78,72.0,1.91,2.08,3.97,217.0,207.0,12.7,7.6
+Mature does,Nondairy,Lactation,Late,Three or more kids,80.0,0.84,78.0,1.91,2.27,4.35,236.0,225.0,13.0,7.8
+Mature does,Nondairy,Lactation,Late,Three or more kids,90.0,0.89,83.0,1.91,2.46,4.7,254.0,242.0,13.2,8.1
+Growing kids - intact males,Dairy,,,,10.0,,0.0,2.39,0.35,0.84,26.0,25.0,1.0,0.6
+Growing kids - intact males,Dairy,,,,10.0,,25.0,2.87,0.32,0.98,36.0,35.0,1.6,0.8
+Growing kids - intact males,Dairy,,,,10.0,,100.0,2.87,0.44,1.39,69.0,66.0,3.6,1.6
+Growing kids - intact males,Dairy,,,,10.0,,150.0,2.87,0.52,1.67,90.0,86.0,4.9,2.2
+Growing kids - intact males,Dairy,,,,10.0,,200.0,2.87,0.6,1.94,112.0,107.0,6.2,2.8
+Growing kids - intact males,Dairy,,,,15.0,,0.0,2.39,0.47,1.14,35.0,33.0,1.2,0.8
+Growing kids - intact males,Dairy,,,,15.0,,25.0,2.39,0.53,1.27,46.0,44.0,1.8,1.1
+Growing kids - intact males,Dairy,,,,15.0,,100.0,2.87,0.54,1.69,78.0,74.0,3.7,1.8
+Growing kids - intact males,Dairy,,,,15.0,,150.0,2.87,0.62,1.96,100.0,95.0,5.0,2.4
+Growing kids - intact males,Dairy,,,,15.0,,200.0,2.87,0.7,2.24,121.0,116.0,6.4,2.9
+Growing kids - intact males,Dairy,,,,20.0,,0.0,1.91,0.79,1.41,43.0,41.0,1.6,1.2
+Growing kids - intact males,Dairy,,,,20.0,,25.0,2.39,0.64,1.55,54.0,52.0,2.0,1.2
+Growing kids - intact males,Dairy,,,,20.0,,100.0,2.87,0.63,1.96,86.0,82.0,3.8,1.9
+Growing kids - intact males,Dairy,,,,20.0,,150.0,2.87,0.71,2.24,108.0,103.0,5.2,2.5
+Growing kids - intact males,Dairy,,,,20.0,,200.0,2.87,0.79,2.51,130.0,124.0,6.5,3.0
+Growing kids - intact males,Dairy,,,,20.0,,250.0,2.87,0.87,2.79,151.0,144.0,7.8,3.6
+Growing kids - intact males,Dairy,,,,25.0,,0.0,1.91,0.93,1.67,51.0,49.0,1.8,1.4
+Growing kids - intact males,Dairy,,,,25.0,,25.0,2.39,0.74,1.8,62.0,59.0,2.1,1.4
+Growing kids - intact males,Dairy,,,,25.0,,100.0,2.39,0.92,2.22,94.0,90.0,4.2,2.3
+Growing kids - intact males,Dairy,,,,25.0,,150.0,2.87,0.8,2.49,116.0,111.0,5.3,2.6
+Growing kids - intact males,Dairy,,,,25.0,,200.0,2.87,0.88,2.77,137.0,131.0,6.6,3.2
+Growing kids - intact males,Dairy,,,,25.0,,250.0,2.87,0.96,3.05,159.0,152.0,7.9,3.7
+Growing kids - intact males,Dairy,,,,30.0,,0.0,1.91,1.07,1.91,59.0,56.0,2.0,1.6
+Growing kids - intact males,Dairy,,,,30.0,,25.0,1.91,1.15,2.05,69.0,66.0,2.7,1.9
+Growing kids - intact males,Dairy,,,,30.0,,100.0,2.39,1.02,2.46,102.0,97.0,4.4,2.4
+Growing kids - intact males,Dairy,,,,30.0,,150.0,2.39,1.13,2.74,123.0,118.0,5.7,3.0
+Growing kids - intact males,Dairy,,,,30.0,,200.0,2.87,0.96,3.01,145.0,138.0,6.7,3.3
+Growing kids - intact males,Dairy,,,,30.0,,250.0,2.87,1.04,3.29,166.0,159.0,8.1,3.8
+Growing kids - intact males,Dairy,,,,30.0,,300.0,2.87,1.12,3.57,188.0,179.0,9.4,4.4
+Growing kids - intact males,Dairy,,,,35.0,,0.0,1.91,1.2,2.14,66.0,63.0,2.2,1.7
+Growing kids - intact males,Dairy,,,,35.0,,25.0,1.91,1.28,2.28,77.0,73.0,2.9,2.1
+Growing kids - intact males,Dairy,,,,35.0,,100.0,2.39,1.12,2.7,109.0,104.0,4.5,2.6
+Growing kids - intact males,Dairy,,,,35.0,,150.0,2.39,1.23,2.97,130.0,125.0,5.9,3.2
+Growing kids - intact males,Dairy,,,,35.0,,200.0,2.39,1.35,3.25,152.0,145.0,7.3,3.8
+Growing kids - intact males,Dairy,,,,35.0,,250.0,2.87,1.12,3.52,174.0,166.0,8.2,4.0
+Growing kids - intact males,Dairy,,,,35.0,,300.0,2.87,1.2,3.8,195.0,186.0,9.5,4.5
+Growing kids - intact males,Dairy,,,,40.0,,0.0,1.91,1.32,2.37,73.0,69.0,2.3,1.9
+Growing kids - intact males,Dairy,,,,40.0,,25.0,1.91,1.41,2.51,83.0,80.0,3.1,2.3
+Growing kids - intact males,Dairy,,,,40.0,,100.0,2.39,1.21,2.92,116.0,111.0,4.6,2.7
+Growing kids - intact males,Dairy,,,,40.0,,150.0,2.39,1.32,3.2,137.0,131.0,6.0,3.3
+Growing kids - intact males,Dairy,,,,40.0,,200.0,2.39,1.44,3.47,159.0,152.0,7.4,3.9
+Growing kids - intact males,Dairy,,,,40.0,,250.0,2.39,1.56,3.75,181.0,172.0,8.8,4.5
+Growing kids - intact males,Dairy,,,,40.0,,300.0,2.87,1.28,4.03,202.0,193.0,9.6,4.6
+Growing kids - intact males,Boer,,,,10.0,,0.0,1.91,0.4,0.71,26.0,25.0,1.1,0.7
+Growing kids - intact males,Boer,,,,10.0,,25.0,2.39,0.35,0.85,41.0,39.0,1.6,0.8
+Growing kids - intact males,Boer,,,,10.0,,100.0,2.87,0.4,1.26,86.0,82.0,3.5,1.6
+Growing kids - intact males,Boer,,,,10.0,,150.0,2.87,0.48,1.54,116.0,111.0,4.8,2.2
+Growing kids - intact males,Boer,,,,10.0,,200.0,2.87,0.55,1.81,146.0,139.0,6.2,2.7
+Growing kids - intact males,Boer,,,,15.0,,0.0,1.91,0.54,0.96,35.0,33.0,1.2,0.9
+Growing kids - intact males,Boer,,,,15.0,,25.0,2.39,0.45,1.1,50.0,48.0,1.7,1.0
+Growing kids - intact males,Boer,,,,15.0,,100.0,2.87,0.48,1.51,95.0,91.0,3.6,1.7
+Growing kids - intact males,Boer,,,,15.0,,150.0,2.87,0.56,1.79,125.0,119.0,5.0,2.3
+Growing kids - intact males,Boer,,,,15.0,,200.0,2.87,0.64,2.06,155.0,148.0,6.3,2.8
+Growing kids - intact males,Boer,,,,20.0,,0.0,1.91,0.67,1.19,43.0,41.0,1.4,1.0
+Growing kids - intact males,Boer,,,,20.0,,25.0,1.91,0.75,1.33,58.0,56.0,2.2,1.4
+Growing kids - intact males,Boer,,,,20.0,,100.0,2.39,0.72,1.74,103.0,99.0,4.0,2.0
+Growing kids - intact males,Boer,,,,20.0,,150.0,2.87,0.64,2.02,133.0,127.0,5.1,2.4
+Growing kids - intact males,Boer,,,,20.0,,200.0,2.87,0.72,2.3,163.0,156.0,6.4,2.9
+Growing kids - intact males,Boer,,,,20.0,,250.0,2.87,0.8,2.57,194.0,185.0,7.7,3.5
+Growing kids - intact males,Boer,,,,25.0,,0.0,1.91,0.79,1.41,51.0,49.0,1.6,1.2
+Growing kids - intact males,Boer,,,,25.0,,25.0,1.91,0.87,1.55,66.0,63.0,2.3,1.5
+Growing kids - intact males,Boer,,,,25.0,,100.0,2.39,0.81,1.96,111.0,106.0,4.1,2.1
+Growing kids - intact males,Boer,,,,25.0,,150.0,2.39,0.93,2.24,141.0,135.0,5.5,2.8
+Growing kids - intact males,Boer,,,,25.0,,200.0,2.87,0.79,2.51,171.0,164.0,6.5,3.0
+Growing kids - intact males,Boer,,,,25.0,,250.0,2.87,0.87,2.79,201.0,192.0,7.8,3.6
+Growing kids - intact males,Boer,,,,30.0,,0.0,1.91,0.9,1.62,59.0,56.0,1.8,1.3
+Growing kids - intact males,Boer,,,,30.0,,25.0,1.91,0.98,1.75,74.0,70.0,2.5,1.7
+Growing kids - intact males,Boer,,,,30.0,,100.0,2.39,0.9,2.17,119.0,113.0,4.2,2.3
+Growing kids - intact males,Boer,,,,30.0,,150.0,2.39,1.01,2.44,149.0,142.0,5.6,2.9
+Growing kids - intact males,Boer,,,,30.0,,200.0,2.39,1.13,2.72,179.0,171.0,7.0,3.5
+Growing kids - intact males,Boer,,,,30.0,,250.0,2.87,0.94,3.0,209.0,199.0,7.9,3.7
+Growing kids - intact males,Boer,,,,30.0,,300.0,2.87,1.02,3.27,239.0,228.0,9.3,4.3
+Growing kids - intact males,Boer,,,,35.0,,0.0,1.91,1.01,1.81,66.0,63.0,1.9,1.5
+Growing kids - intact males,Boer,,,,35.0,,25.0,1.91,1.09,1.95,81.0,77.0,2.6,1.8
+Growing kids - intact males,Boer,,,,35.0,,100.0,1.91,1.34,2.37,126.0,120.0,4.8,2.9
+Growing kids - intact males,Boer,,,,35.0,,150.0,2.39,1.09,2.64,156.0,149.0,5.7,3.0
+Growing kids - intact males,Boer,,,,35.0,,200.0,2.39,1.21,2.92,186.0,178.0,7.1,3.6
+Growing kids - intact males,Boer,,,,35.0,,250.0,2.39,1.33,3.19,216.0,206.0,8.5,4.2
+Growing kids - intact males,Boer,,,,35.0,,300.0,2.87,1.09,3.47,246.0,235.0,9.3,4.4
+Growing kids - intact males,Boer,,,,40.0,,0.0,1.91,1.12,2.0,73.0,69.0,2.1,1.6
+Growing kids - intact males,Boer,,,,40.0,,25.0,1.91,1.2,2.14,88.0,84.0,2.8,2.0
+Growing kids - intact males,Boer,,,,40.0,,100.0,1.91,1.45,2.56,133.0,127.0,5.0,3.0
+Growing kids - intact males,Boer,,,,40.0,,150.0,2.39,1.17,2.83,163.0,155.0,5.8,3.1
+Growing kids - intact males,Boer,,,,40.0,,200.0,2.39,1.29,3.11,193.0,184.0,7.2,3.7
+Growing kids - intact males,Boer,,,,40.0,,250.0,2.39,1.41,3.38,223.0,213.0,8.6,4.3
+Growing kids - intact males,Boer,,,,40.0,,300.0,2.39,1.52,3.66,253.0,242.0,9.9,5.0
+Growing kids - intact males,Indigenous Local,,,,10.0,,0.0,1.91,0.4,0.71,26.0,25.0,1.1,0.7
+Growing kids - intact males,Indigenous Local,,,,10.0,,25.0,2.39,0.34,0.83,36.0,35.0,1.6,0.8
+Growing kids - intact males,Indigenous Local,,,,10.0,,50.0,2.87,0.38,1.18,69.0,66.0,2.2,1.1
+Growing kids - intact males,Indigenous Local,,,,10.0,,150.0,2.87,0.44,1.42,90.0,86.0,4.8,2.1
+Growing kids - intact males,Indigenous Local,,,,10.0,,200.0,2.87,0.51,1.65,112.0,107.0,6.1,2.7
+Growing kids - intact males,Indigenous Local,,,,15.0,,0.0,1.91,0.54,0.96,35.0,33.0,1.2,0.9
+Growing kids - intact males,Indigenous Local,,,,15.0,,25.0,2.39,0.45,1.08,46.0,44.0,1.7,1.0
+Growing kids - intact males,Indigenous Local,,,,15.0,,100.0,2.39,0.59,1.43,78.0,74.0,3.8,1.9
+Growing kids - intact males,Indigenous Local,,,,15.0,,150.0,2.87,0.53,1.67,100.0,95.0,4.9,2.2
+Growing kids - intact males,Indigenous Local,,,,15.0,,200.0,2.87,0.6,1.91,121.0,116.0,6.2,2.8
+Growing kids - intact males,Indigenous Local,,,,20.0,,0.0,1.91,0.67,1.19,43.0,41.0,1.4,1.0
+Growing kids - intact males,Indigenous Local,,,,20.0,,25.0,1.91,0.74,1.31,54.0,52.0,2.1,1.4
+Growing kids - intact males,Indigenous Local,,,,20.0,,100.0,2.39,0.69,1.66,86.0,82.0,3.9,2.0
+Growing kids - intact males,Indigenous Local,,,,20.0,,150.0,2.39,0.79,1.9,108.0,103.0,5.3,2.6
+Growing kids - intact males,Indigenous Local,,,,20.0,,200.0,2.87,0.68,2.14,130.0,124.0,6.3,2.9
+Growing kids - intact males,Indigenous Local,,,,20.0,,250.0,2.87,0.74,2.37,151.0,144.0,7.6,3.4
+Growing kids - intact males,Indigenous Local,,,,25.0,,0.0,1.91,0.79,1.41,51.0,49.0,1.6,1.2
+Growing kids - intact males,Indigenous Local,,,,25.0,,25.0,1.91,0.86,1.53,62.0,59.0,2.3,1.5
+Growing kids - intact males,Indigenous Local,,,,25.0,,100.0,2.39,0.78,1.88,94.0,90.0,4.0,2.1
+Growing kids - intact males,Indigenous Local,,,,25.0,,150.0,2.39,0.88,2.12,116.0,111.0,5.4,2.7
+Growing kids - intact males,Indigenous Local,,,,25.0,,200.0,2.39,0.98,2.35,137.0,131.0,6.7,3.3
+Growing kids - intact males,Indigenous Local,,,,25.0,,250.0,2.87,0.82,2.59,159.0,152.0,7.7,3.5
+Growing kids - intact males,Indigenous Local,,,,30.0,,0.0,1.91,0.9,1.62,59.0,56.0,1.8,1.3
+Growing kids - intact males,Indigenous Local,,,,30.0,,25.0,1.91,0.97,1.73,69.0,66.0,2.5,1.7
+Growing kids - intact males,Indigenous Local,,,,30.0,,100.0,1.91,1.19,2.09,102.0,97.0,4.6,2.7
+Growing kids - intact males,Indigenous Local,,,,30.0,,150.0,2.39,0.96,2.32,123.0,118.0,5.5,2.8
+Growing kids - intact males,Indigenous Local,,,,30.0,,200.0,2.39,1.06,2.56,145.0,138.0,6.9,3.4
+Growing kids - intact males,Indigenous Local,,,,30.0,,250.0,2.39,1.16,2.8,166.0,159.0,8.2,4.0
+Growing kids - intact males,Indigenous Local,,,,30.0,,300.0,2.87,0.96,3.03,188.0,179.0,9.2,4.2
+Growing kids - intact males,Indigenous Local,,,,35.0,,0.0,1.91,1.01,1.81,66.0,63.0,1.9,1.5
+Growing kids - intact males,Indigenous Local,,,,35.0,,25.0,1.91,1.08,1.93,77.0,73.0,2.6,1.8
+Growing kids - intact males,Indigenous Local,,,,35.0,,100.0,1.91,1.3,2.29,109.0,104.0,4.7,2.8
+Growing kids - intact males,Indigenous Local,,,,35.0,,150.0,2.39,1.05,2.52,130.0,125.0,5.6,2.9
+Growing kids - intact males,Indigenous Local,,,,35.0,,200.0,2.39,1.14,2.76,152.0,145.0,7.0,3.5
+Growing kids - intact males,Indigenous Local,,,,35.0,,250.0,2.39,1.24,3.0,174.0,166.0,8.3,4.1
+Growing kids - intact males,Indigenous Local,,,,35.0,,300.0,2.39,1.34,3.23,195.0,186.0,9.7,4.7
+Growing kids - intact males,Indigenous Local,,,,40.0,,0.0,1.91,1.12,2.0,73.0,69.0,2.1,1.6
+Growing kids - intact males,Indigenous Local,,,,40.0,,25.0,1.91,1.19,2.12,83.0,80.0,2.8,2.0
+Growing kids - intact males,Indigenous Local,,,,40.0,,100.0,1.91,1.4,2.48,116.0,111.0,4.9,2.9
+Growing kids - intact males,Indigenous Local,,,,40.0,,150.0,1.91,1.55,2.71,137.0,131.0,6.3,3.6
+Growing kids - intact males,Indigenous Local,,,,40.0,,200.0,2.39,1.22,2.95,159.0,152.0,7.1,3.6
+Growing kids - intact males,Indigenous Local,,,,40.0,,250.0,2.39,1.32,3.19,181.0,172.0,8.4,4.2
+Growing kids - intact males,Indigenous Local,,,,40.0,,300.0,2.39,1.42,3.42,202.0,193.0,9.8,4.8
+Kids - doelings & castrates,Dairy,,,,10.0,,0.0,2.39,0.3,0.72,26.0,25.0,0.9,0.5
+Kids - doelings & castrates,Dairy,,,,10.0,,25.0,2.39,0.35,0.86,36.0,35.0,1.6,0.8
+Kids - doelings & castrates,Dairy,,,,10.0,,100.0,2.87,0.4,1.27,69.0,66.0,3.5,1.6
+Kids - doelings & castrates,Dairy,,,,10.0,,150.0,2.87,0.48,1.55,90.0,86.0,4.8,2.2
+Kids - doelings & castrates,Dairy,,,,10.0,,200.0,2.87,0.56,1.82,112.0,107.0,6.2,2.7
+Kids - doelings & castrates,Dairy,,,,15.0,,0.0,1.91,0.54,0.98,35.0,33.0,1.3,0.9
+Kids - doelings & castrates,Dairy,,,,15.0,,25.0,2.39,0.46,1.11,46.0,44.0,1.8,1.0
+Kids - doelings & castrates,Dairy,,,,15.0,,100.0,2.87,0.49,1.53,78.0,74.0,3.6,1.7
+Kids - doelings & castrates,Dairy,,,,15.0,,150.0,2.87,0.57,1.8,100.0,95.0,5.0,2.3
+Kids - doelings & castrates,Dairy,,,,15.0,,200.0,2.87,0.65,2.08,121.0,116.0,6.3,2.8
+Kids - doelings & castrates,Dairy,,,,20.0,,0.0,1.91,0.68,1.21,43.0,41.0,1.4,1.0
+Kids - doelings & castrates,Dairy,,,,20.0,,25.0,1.91,0.76,1.35,54.0,52.0,2.2,1.4
+Kids - doelings & castrates,Dairy,,,,20.0,,100.0,2.39,0.73,1.76,86.0,82.0,4.0,2.0
+Kids - doelings & castrates,Dairy,,,,20.0,,150.0,2.87,0.65,2.04,108.0,103.0,5.1,2.4
+Kids - doelings & castrates,Dairy,,,,20.0,,200.0,2.87,0.73,2.31,130.0,124.0,6.4,3.0
+Kids - doelings & castrates,Dairy,,,,20.0,,250.0,2.87,0.81,2.59,151.0,144.0,7.7,3.5
+Kids - doelings & castrates,Dairy,,,,25.0,,0.0,1.91,0.8,1.43,51.0,49.0,1.6,1.2
+Kids - doelings & castrates,Dairy,,,,25.0,,25.0,1.91,0.88,1.57,62.0,59.0,2.3,1.5
+Kids - doelings & castrates,Dairy,,,,25.0,,100.0,2.39,0.82,1.98,94.0,90.0,4.1,2.2
+Kids - doelings & castrates,Dairy,,,,25.0,,150.0,2.39,0.94,2.26,116.0,111.0,5.5,2.8
+Kids - doelings & castrates,Dairy,,,,25.0,,200.0,2.87,0.8,2.54,137.0,131.0,6.5,3.1
+Kids - doelings & castrates,Dairy,,,,25.0,,250.0,2.87,0.88,2.81,159.0,152.0,7.8,3.6
+Kids - doelings & castrates,Dairy,,,,30.0,,0.0,1.91,0.92,1.64,59.0,56.0,1.8,1.4
+Kids - doelings & castrates,Dairy,,,,30.0,,25.0,1.91,1.0,1.78,69.0,66.0,2.5,1.7
+Kids - doelings & castrates,Dairy,,,,30.0,,100.0,2.39,0.91,2.19,102.0,97.0,4.2,2.3
+Kids - doelings & castrates,Dairy,,,,30.0,,150.0,2.39,1.02,2.47,123.0,118.0,5.6,2.9
+Kids - doelings & castrates,Dairy,,,,30.0,,200.0,2.39,1.14,2.74,145.0,138.0,7.0,3.5
+Kids - doelings & castrates,Dairy,,,,30.0,,250.0,2.87,0.95,3.02,166.0,159.0,7.9,3.7
+Kids - doelings & castrates,Dairy,,,,30.0,,300.0,2.87,1.03,3.3,188.0,179.0,9.3,4.3
+Kids - doelings & castrates,Dairy,,,,35.0,,0.0,1.91,1.03,1.84,66.0,63.0,1.9,1.5
+Kids - doelings & castrates,Dairy,,,,35.0,,25.0,1.91,1.11,1.98,77.0,73.0,2.7,1.9
+Kids - doelings & castrates,Dairy,,,,35.0,,100.0,1.91,1.36,2.39,109.0,104.0,4.8,2.9
+Kids - doelings & castrates,Dairy,,,,35.0,,150.0,2.39,1.11,2.67,130.0,125.0,5.7,3.0
+Kids - doelings & castrates,Dairy,,,,35.0,,200.0,2.39,1.22,2.95,152.0,145.0,7.1,3.6
+Kids - doelings & castrates,Dairy,,,,35.0,,250.0,2.39,1.34,3.22,174.0,166.0,8.5,4.2
+Kids - doelings & castrates,Dairy,,,,35.0,,300.0,2.87,1.1,3.5,195.0,186.0,9.4,4.4
+Kids - doelings & castrates,Dairy,,,,40.0,,0.0,1.91,1.14,2.04,73.0,69.0,2.1,1.7
+Kids - doelings & castrates,Dairy,,,,40.0,,25.0,1.91,1.22,2.17,83.0,80.0,2.8,2.0
+Kids - doelings & castrates,Dairy,,,,40.0,,100.0,1.91,1.47,2.59,116.0,111.0,5.0,3.0
+Kids - doelings & castrates,Dairy,,,,40.0,,150.0,2.39,1.19,2.86,137.0,131.0,5.8,3.1
+Kids - doelings & castrates,Dairy,,,,40.0,,200.0,2.39,1.3,3.14,159.0,152.0,7.2,3.7
+Kids - doelings & castrates,Dairy,,,,40.0,,250.0,2.39,1.42,3.42,181.0,172.0,8.6,4.4
+Kids - doelings & castrates,Dairy,,,,40.0,,300.0,2.39,1.54,3.69,202.0,193.0,10.0,5.0
+Kids - doelings & castrates,Boer,,,,10.0,,0.0,1.91,0.34,0.61,26.0,25.0,1.0,0.6
+Kids - doelings & castrates,Boer,,,,10.0,,25.0,2.39,0.31,0.75,41.0,39.0,1.5,0.8
+Kids - doelings & castrates,Boer,,,,10.0,,100.0,2.87,0.36,1.16,86.0,82.0,3.5,1.5
+Kids - doelings & castrates,Boer,,,,10.0,,150.0,2.87,0.44,1.44,116.0,111.0,4.8,2.1
+Kids - doelings & castrates,Boer,,,,10.0,,200.0,2.87,0.52,1.71,146.0,139.0,6.1,2.7
+Kids - doelings & castrates,Boer,,,,15.0,,0.0,1.91,0.46,0.82,35.0,33.0,1.1,0.7
+Kids - doelings & castrates,Boer,,,,15.0,,25.0,1.91,0.54,0.96,50.0,48.0,1.9,1.1
+Kids - doelings & castrates,Boer,,,,15.0,,100.0,2.39,0.57,1.38,95.0,91.0,3.7,1.8
+Kids - doelings & castrates,Boer,,,,15.0,,150.0,2.87,0.52,1.65,125.0,119.0,4.9,2.2
+Kids - doelings & castrates,Boer,,,,15.0,,200.0,2.87,0.59,1.93,155.0,148.0,6.2,2.8
+Kids - doelings & castrates,Boer,,,,20.0,,0.0,1.91,0.57,1.02,43.0,41.0,1.3,0.9
+Kids - doelings & castrates,Boer,,,,20.0,,25.0,1.91,0.65,1.16,58.0,56.0,2.0,1.2
+Kids - doelings & castrates,Boer,,,,20.0,,100.0,2.39,0.65,1.57,103.0,99.0,3.9,1.9
+Kids - doelings & castrates,Boer,,,,20.0,,150.0,2.39,0.77,1.85,133.0,127.0,5.2,2.6
+Kids - doelings & castrates,Boer,,,,20.0,,200.0,2.87,0.66,2.13,163.0,156.0,6.3,2.9
+Kids - doelings & castrates,Boer,,,,20.0,,250.0,2.87,0.74,2.4,194.0,185.0,7.6,3.4
+Kids - doelings & castrates,Boer,,,,25.0,,0.0,1.91,0.67,1.21,51.0,49.0,1.4,1.0
+Kids - doelings & castrates,Boer,,,,25.0,,25.0,1.91,0.76,1.35,66.0,63.0,2.2,1.4
+Kids - doelings & castrates,Boer,,,,25.0,,100.0,2.39,0.73,1.76,111.0,106.0,4.0,2.0
+Kids - doelings & castrates,Boer,,,,25.0,,150.0,2.39,0.85,2.04,141.0,135.0,5.3,2.7
+Kids - doelings & castrates,Boer,,,,25.0,,200.0,2.39,0.96,2.31,171.0,164.0,6.7,3.3
+Kids - doelings & castrates,Boer,,,,25.0,,250.0,2.87,0.8,2.59,201.0,192.0,7.7,3.5
+Kids - doelings & castrates,Boer,,,,30.0,,0.0,1.91,0.77,1.38,59.0,56.0,1.6,1.2
+Kids - doelings & castrates,Boer,,,,30.0,,25.0,1.91,0.86,1.52,74.0,70.0,2.3,1.5
+Kids - doelings & castrates,Boer,,,,30.0,,100.0,1.91,1.11,1.94,119.0,113.0,4.5,2.5
+Kids - doelings & castrates,Boer,,,,30.0,,150.0,2.39,0.92,2.21,149.0,142.0,5.4,2.8
+Kids - doelings & castrates,Boer,,,,30.0,,200.0,2.39,1.04,2.49,179.0,171.0,6.8,3.4
+Kids - doelings & castrates,Boer,,,,30.0,,250.0,2.39,1.15,2.76,209.0,199.0,8.2,4.0
+Kids - doelings & castrates,Boer,,,,30.0,,300.0,2.87,0.94,3.04,239.0,228.0,9.1,4.2
+Kids - doelings & castrates,Boer,,,,35.0,,0.0,1.91,0.87,1.55,66.0,63.0,1.7,1.3
+Kids - doelings & castrates,Boer,,,,35.0,,25.0,1.91,0.95,1.69,81.0,77.0,2.4,1.6
+Kids - doelings & castrates,Boer,,,,35.0,,100.0,1.91,1.2,2.11,126.0,120.0,4.6,2.7
+Kids - doelings & castrates,Boer,,,,35.0,,150.0,1.91,1.37,2.38,156.0,149.0,6.1,3.4
+Kids - doelings & castrates,Boer,,,,35.0,,200.0,2.39,1.1,2.66,186.0,178.0,6.9,3.5
+Kids - doelings & castrates,Boer,,,,35.0,,250.0,2.39,1.22,2.93,216.0,206.0,8.3,4.1
+Kids - doelings & castrates,Boer,,,,35.0,,300.0,2.39,1.34,3.21,246.0,235.0,9.7,4.7
+Kids - doelings & castrates,Boer,,,,40.0,,0.0,1.91,0.96,1.72,73.0,69.0,1.8,1.4
+Kids - doelings & castrates,Boer,,,,40.0,,25.0,1.91,1.04,1.86,88.0,84.0,2.6,1.8
+Kids - doelings & castrates,Boer,,,,40.0,,100.0,1.91,1.29,2.27,133.0,127.0,4.7,2.8
+Kids - doelings & castrates,Boer,,,,40.0,,150.0,1.91,1.46,2.55,163.0,155.0,6.2,3.5
+Kids - doelings & castrates,Boer,,,,40.0,,200.0,2.39,1.17,2.82,193.0,184.0,7.0,3.6
+Kids - doelings & castrates,Boer,,,,40.0,,250.0,2.39,1.29,3.1,223.0,213.0,8.4,4.2
+Kids - doelings & castrates,Boer,,,,40.0,,300.0,2.39,1.41,3.37,253.0,242.0,9.8,4.8
+Kids - doelings & castrates,Indigenous Local,,,,10.0,,0.0,1.91,0.34,0.61,26.0,25.0,1.0,0.6
+Kids - doelings & castrates,Indigenous Local,,,,10.0,,25.0,2.39,0.3,0.73,36.0,35.0,1.5,0.8
+Kids - doelings & castrates,Indigenous Local,,,,10.0,,50.0,2.87,0.34,1.08,69.0,66.0,2.2,1.0
+Kids - doelings & castrates,Indigenous Local,,,,10.0,,150.0,2.87,0.41,1.32,90.0,86.0,4.7,2.1
+Kids - doelings & castrates,Indigenous Local,,,,10.0,,200.0,2.87,0.47,1.55,112.0,107.0,6.1,2.6
+Kids - doelings & castrates,Indigenous Local,,,,15.0,,0.0,1.91,0.46,0.82,35.0,33.0,1.1,0.7
+Kids - doelings & castrates,Indigenous Local,,,,15.0,,25.0,1.91,0.53,0.94,46.0,44.0,1.9,1.1
+Kids - doelings & castrates,Indigenous Local,,,,15.0,,100.0,2.39,0.54,1.3,78.0,74.0,3.7,1.8
+Kids - doelings & castrates,Indigenous Local,,,,15.0,,150.0,2.87,0.48,1.53,100.0,95.0,4.8,2.2
+Kids - doelings & castrates,Indigenous Local,,,,15.0,,200.0,2.87,0.55,1.77,121.0,116.0,6.2,2.7
+Kids - doelings & castrates,Indigenous Local,,,,20.0,,0.0,1.91,0.57,1.02,43.0,41.0,1.3,0.9
+Kids - doelings & castrates,Indigenous Local,,,,20.0,,25.0,1.91,0.64,1.14,54.0,52.0,2.0,1.2
+Kids - doelings & castrates,Indigenous Local,,,,20.0,,100.0,2.39,0.62,1.49,86.0,82.0,3.8,1.9
+Kids - doelings & castrates,Indigenous Local,,,,20.0,,150.0,2.39,0.72,1.73,108.0,103.0,5.2,2.5
+Kids - doelings & castrates,Indigenous Local,,,,20.0,,200.0,2.87,0.62,1.97,130.0,124.0,6.3,2.8
+Kids - doelings & castrates,Indigenous Local,,,,20.0,,250.0,2.87,0.68,2.2,151.0,144.0,7.6,3.4
+Kids - doelings & castrates,Indigenous Local,,,,25.0,,0.0,1.91,0.67,1.21,51.0,49.0,1.4,1.0
+Kids - doelings & castrates,Indigenous Local,,,,25.0,,25.0,1.91,0.74,1.33,62.0,59.0,2.1,1.4
+Kids - doelings & castrates,Indigenous Local,,,,25.0,,100.0,1.91,0.96,1.68,94.0,90.0,4.3,2.3
+Kids - doelings & castrates,Indigenous Local,,,,25.0,,150.0,2.39,0.8,1.92,116.0,111.0,5.3,2.6
+Kids - doelings & castrates,Indigenous Local,,,,25.0,,200.0,2.39,0.9,2.15,137.0,131.0,6.6,3.2
+Kids - doelings & castrates,Indigenous Local,,,,25.0,,250.0,2.39,1.0,2.39,159.0,152.0,8.0,3.8
+Kids - doelings & castrates,Indigenous Local,,,,30.0,,0.0,1.91,0.77,1.38,59.0,56.0,1.6,1.2
+Kids - doelings & castrates,Indigenous Local,,,,30.0,,25.0,1.91,0.84,1.5,69.0,66.0,2.3,1.5
+Kids - doelings & castrates,Indigenous Local,,,,30.0,,100.0,1.91,1.06,1.86,102.0,97.0,4.4,2.5
+Kids - doelings & castrates,Indigenous Local,,,,30.0,,150.0,2.39,0.87,2.09,123.0,118.0,5.4,2.7
+Kids - doelings & castrates,Indigenous Local,,,,30.0,,200.0,2.39,0.97,2.33,145.0,138.0,6.7,3.3
+Kids - doelings & castrates,Indigenous Local,,,,30.0,,250.0,2.39,1.07,2.57,166.0,159.0,8.1,3.9
+Kids - doelings & castrates,Indigenous Local,,,,30.0,,300.0,2.39,1.17,2.8,188.0,179.0,9.5,4.5
+Kids - doelings & castrates,Indigenous Local,,,,35.0,,0.0,1.91,0.87,1.55,66.0,63.0,1.7,1.3
+Kids - doelings & castrates,Indigenous Local,,,,35.0,,25.0,1.91,0.94,1.67,77.0,73.0,2.4,1.6
+Kids - doelings & castrates,Indigenous Local,,,,35.0,,100.0,1.91,1.15,2.03,109.0,104.0,4.5,2.6
+Kids - doelings & castrates,Indigenous Local,,,,35.0,,150.0,1.91,1.3,2.26,130.0,125.0,6.0,3.3
+Kids - doelings & castrates,Indigenous Local,,,,35.0,,200.0,2.39,1.04,2.5,152.0,145.0,6.8,3.4
+Kids - doelings & castrates,Indigenous Local,,,,35.0,,250.0,2.39,1.14,2.74,174.0,166.0,8.2,4.0
+Kids - doelings & castrates,Indigenous Local,,,,35.0,,300.0,2.39,1.24,2.97,195.0,186.0,9.6,4.6
+Kids - doelings & castrates,Indigenous Local,,,,40.0,,0.0,1.91,0.96,1.72,73.0,69.0,1.8,1.4
+Kids - doelings & castrates,Indigenous Local,,,,40.0,,25.0,1.91,1.03,1.84,83.0,80.0,2.5,1.7
+Kids - doelings & castrates,Indigenous Local,,,,40.0,,100.0,1.91,1.24,2.19,116.0,111.0,4.7,2.7
+Kids - doelings & castrates,Indigenous Local,,,,40.0,,150.0,1.91,1.39,2.43,137.0,131.0,6.1,3.4
+Kids - doelings & castrates,Indigenous Local,,,,40.0,,200.0,1.91,1.53,2.66,159.0,152.0,7.5,4.0
+Kids - doelings & castrates,Indigenous Local,,,,40.0,,250.0,2.39,1.21,2.9,181.0,172.0,8.3,4.1
+Kids - doelings & castrates,Indigenous Local,,,,40.0,,300.0,2.39,1.31,3.14,202.0,193.0,9.6,4.7
+Mature bucks,Dairy,Maintenance,,,50.0,,,1.91,1.36,2.59,86.0,82.0,2.4,2.0
+Mature bucks,Dairy,Maintenance,,,75.0,,,1.91,1.84,3.51,116.0,111.0,3.0,2.6
+Mature bucks,Dairy,Maintenance,,,100.0,,,1.91,2.28,4.36,144.0,137.0,3.7,3.2
+Mature bucks,Dairy,Maintenance,,,125.0,,,1.91,2.69,5.15,170.0,162.0,4.2,3.8
+Mature bucks,Dairy,Maintenance,,,150.0,,,1.91,3.09,5.91,195.0,186.0,4.8,4.3
+Mature bucks,Dairy,Prebreeding,,,50.0,,,1.91,1.49,2.85,94.0,90.0,2.6,2.1
+Mature bucks,Dairy,Prebreeding,,,75.0,,,1.91,2.02,3.86,128.0,122.0,3.3,2.9
+Mature bucks,Dairy,Prebreeding,,,100.0,,,1.91,2.51,4.79,158.0,151.0,4.0,3.5
+Mature bucks,Dairy,Prebreeding,,,125.0,,,1.91,2.96,5.67,187.0,178.0,4.6,4.1
+Mature bucks,Dairy,Prebreeding,,,150.0,,,1.91,3.4,6.5,214.0,204.0,5.2,4.7
+Mature bucks,Nondairy,Maintenance,,,50.0,,,1.91,1.14,2.18,77.0,74.0,2.1,1.7
+Mature bucks,Nondairy,Maintenance,,,75.0,,,1.91,1.55,2.96,105.0,100.0,2.7,2.2
+Mature bucks,Nondairy,Maintenance,,,100.0,,,1.91,1.92,3.67,130.0,124.0,3.2,2.7
+Mature bucks,Nondairy,Maintenance,,,125.0,,,1.91,2.27,4.34,153.0,146.0,3.7,3.2
+Mature bucks,Nondairy,Maintenance,,,150.0,,,1.91,2.6,4.98,175.0,167.0,4.1,3.7
+Mature bucks,Nondairy,Prebreeding,,,50.0,,,1.91,1.26,2.4,85.0,81.0,2.2,1.8
+Mature bucks,Nondairy,Prebreeding,,,75.0,,,1.91,1.7,3.26,115.0,110.0,2.9,2.4
+Mature bucks,Nondairy,Prebreeding,,,100.0,,,1.91,2.11,4.04,143.0,136.0,3.4,3.0
+Mature bucks,Nondairy,Prebreeding,,,125.0,,,1.91,2.5,4.78,168.0,161.0,4.0,3.5
+Mature bucks,Nondairy,Prebreeding,,,150.0,,,1.91,2.86,5.48,193.0,184.0,4.5,4.0
